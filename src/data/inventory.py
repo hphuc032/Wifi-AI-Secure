@@ -31,6 +31,12 @@ def csv_encoding(path: Path, encoding: str | None) -> str:
     return "utf-8-sig" if prefix.startswith(codecs.BOM_UTF8) else "utf-8"
 
 
+def read_error(error):
+    if isinstance(error, OSError):
+        return error.strerror or type(error).__name__
+    return str(error)
+
+
 def read_csv(path: Path, *, encoding: str | None = None, chunk_size: int = 4096,
              on_chunk=None) -> dict:
     if chunk_size < 1:
@@ -68,7 +74,7 @@ def read_csv(path: Path, *, encoding: str | None = None, chunk_size: int = 4096,
                         on_chunk(header, chunk)
     except (OSError, UnicodeError, csv.Error, LookupError) as error:
         line = f" near line {reader.line_num}" if reader is not None else ""
-        report["errors"].append(f"{type(error).__name__}{line}: {error}")
+        report["errors"].append(f"{type(error).__name__}{line}: {read_error(error)}")
     report["elapsed_seconds"] = perf_counter() - started
     return report
 
@@ -91,7 +97,7 @@ def build_inventory(root: Path, *, encoding: str | None = None,
                 entry["sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
             checksums[entry["sha256"]].append(relative)
         except OSError as error:
-            entry["errors"].append(str(error))
+            entry["errors"].append(read_error(error))
         if entry["format"] == "csv":
             report = read_csv(path, encoding=encoding, chunk_size=chunk_size)
             report["columns"] = [

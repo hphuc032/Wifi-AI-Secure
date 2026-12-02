@@ -10,6 +10,14 @@ from .inventory import DEFAULT_PATH, build_inventory
 from .profiling import build_profile
 
 
+def remove_timings(result):
+    result.pop("elapsed_seconds", None)
+    for entry in result["files"]:
+        entry.pop("elapsed_seconds", None)
+        if "csv" in entry:
+            entry["csv"].pop("elapsed_seconds", None)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("inventory", "profile"))
@@ -21,6 +29,7 @@ def main(argv=None):
     parser.add_argument("--label-column", action="append", default=[])
     parser.add_argument("--scratch-dir", type=Path)
     parser.add_argument("--output", type=Path, help="New JSON file. Defaults to standard output.")
+    parser.add_argument("--omit-timing", action="store_true", help="Omit elapsed times for reproducible JSON.")
     args = parser.parse_args(argv)
     if args.chunk_size < 1:
         parser.error("--chunk-size must be positive")
@@ -30,6 +39,8 @@ def main(argv=None):
         parser.error("--output must be outside the source dataset folder")
     if args.scratch_dir and args.scratch_dir.resolve().is_relative_to(args.dataset_path.resolve()):
         parser.error("--scratch-dir must be outside the source dataset folder")
+    if args.output and (args.output.exists() or not args.output.parent.is_dir()):
+        parser.error("--output must name a new file in an existing directory")
     options = dict(encoding=args.encoding, chunk_size=args.chunk_size,
                    source=args.source, version=args.version)
     try:
@@ -38,6 +49,8 @@ def main(argv=None):
         else:
             result = build_profile(args.dataset_path, label_columns=tuple(args.label_column),
                                    scratch_dir=args.scratch_dir, **options)
+        if args.omit_timing:
+            remove_timings(result)
         if args.output:
             with args.output.open("x", encoding="utf-8") as stream:
                 json.dump(result, stream, ensure_ascii=False, indent=2)

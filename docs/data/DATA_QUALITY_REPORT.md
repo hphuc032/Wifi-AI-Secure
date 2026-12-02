@@ -18,3 +18,5 @@ python -m src.data.cli profile --dataset-path <thu-muc-csv> --chunk-size 4096 --
 So trùng dựa trên giá trị CSV nguyên văn, kể cả khoảng trắng, sau khi ghép cột theo tên. Không so hàng giữa các schema có tập tên cột khác nhau. Cờ định danh dựa trên tên trường và cần review. Giá trị text trong cột mixed là ứng viên lỗi kiểu, chưa đủ để kết luận sai dữ liệu. Nhãn, thiếu dữ liệu và gần hằng là phép đo mô tả, chưa quyết định cách làm sạch.
 
 Profiler dùng SQLite tạm cho đếm chính xác, có thể cần nhiều dung lượng đĩa vì lưu giá trị để so khớp. Dùng `--scratch-dir` trỏ tới thư mục local đủ dung lượng. Bộ nhớ tăng theo kích thước khối và kích thước đầu ra tần suất nhãn. Phép đo không điền dữ liệu, xoá duplicate, mã hoá nhãn, chọn feature hay tạo split. Báo cáo có lỗi đọc hoặc sai độ rộng chỉ phản ánh phần được đọc hợp lệ.
+
+**Đích bàn giao local:** `data/processed/awid3/quality_report.json`. Chạy sau khi inventory được rà soát. Chưa tạo báo cáo JSON AWID3 vì chưa có dữ liệu thực tế.

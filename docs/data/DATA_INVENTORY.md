@@ -17,3 +17,5 @@ python -m src.data.cli inventory --dataset-path <thu-muc-csv> --source AWID3-CSV
 | Nguồn và bản phát hành | Tham số metadata `--source` và `--version` do người vận hành cung cấp | Chờ gói chính thức |
 
 CSV nhiều dòng trong dấu nháy được tính là một bản ghi. Với dấu nháy hỏng hoặc lỗi giải mã, công cụ báo lỗi và số đếm có thể chỉ là phần đã đọc. Có thể chỉ định `--encoding` sau khi xác minh encoding. Archive được ghi như tệp thường nếu có trong thư mục, không tự giải nén. Kho dữ liệu và báo cáo JSON chứa metadata nội bộ nên được giữ ngoài Git.
+
+**Đích bàn giao local:** `data/processed/awid3/inventory.json`. Xem [README DATA](../../src/data/README.md) để chạy với gói đã duyệt. Chưa tạo manifest AWID3 vì chưa có dữ liệu thực tế.

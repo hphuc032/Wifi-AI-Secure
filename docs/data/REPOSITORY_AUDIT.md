@@ -24,3 +24,7 @@ Không phát hiện tệp cần xoá trong phạm vi DATA. Kế hoạch 8 tuần
 **Phối hợp với APP.** Dùng một `.gitignore` chung qua PR #5. Bản APP hiện có quy tắc cache, venv, database và secrets. Đề xuất thêm phạm vi `/data/raw/`, `/data/processed/`, `/data/external/` và các vị trí model artifacts sau khi thống nhất với AI. Trước khi quy tắc được tích hợp, giữ dữ liệu thật ngoài worktree và truyền `--dataset-path`. Thống nhất cách README chung hướng dẫn cài dependency theo từng module.
 
 **Phối hợp với AI.** Sau khi nhận AWID3, xác minh header, nhãn, nguồn capture và phiên bản dữ liệu rồi review schema trước G1. Giữ nguyên hợp đồng hiện hành. Công cụ chỉ quan sát dữ liệu, chưa thực hiện preprocessing, feature selection hoặc split.
+
+## Cập nhật 02/12/2026
+
+Checkout cũ chuyển vị trí. Dùng checkout riêng từ remote để bảo toàn bản local đã di chuyển. Trước thay đổi, nhánh DATA là `5b97ac5`, đã chứa `develop` tại `f9e3a47`, working tree của checkout riêng sạch. PR #4 vẫn mở. Không tìm thấy gói AWID3 trong các thư mục dự án đã kiểm tra.

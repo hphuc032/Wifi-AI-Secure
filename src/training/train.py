@@ -28,10 +28,17 @@ class TrainingConfig:
 def train_and_validate(*, config: TrainingConfig, train: Split, validation: Split,
                        mock_factory: Callable[[], Classifier]) -> dict:
     """Validate both splits before fitting. The interface has no Test input."""
+    if not isinstance(config, TrainingConfig):
+        raise ValueError("config must be a TrainingConfig")
     x_train, y_train = validate_split(train, config.feature_names, config.class_order)
     x_validation, y_validation = validate_split(
         validation, config.feature_names, config.class_order
     )
+    train_labels = set(y_train)
+    missing_train = [label for label in config.class_order if label not in train_labels]
+    if missing_train:
+        raise ValueError(f"Train is missing configured classes: {missing_train}")
+    validation_labels = set(y_validation)
     metadata = {
         "data_source": "synthetic",
         "model_kind": "mock",
@@ -42,6 +49,9 @@ def train_and_validate(*, config: TrainingConfig, train: Split, validation: Spli
         "n_classes": len(config.class_order),
         "train_rows": len(x_train),
         "validation_rows": len(x_validation),
+        "validation_missing_classes": [
+            label for label in config.class_order if label not in validation_labels
+        ],
     }
     logger.info("Fitting synthetic mock with %d training rows", len(x_train))
     model = mock_factory()

@@ -21,7 +21,7 @@ page = st.sidebar.radio(
 
 st.sidebar.divider()
 st.sidebar.caption("Version 0.1.0")
-st.sidebar.caption("Development mode - APP-00")
+st.sidebar.caption("Development mode - APP-01")
 
 st.title(page)
 

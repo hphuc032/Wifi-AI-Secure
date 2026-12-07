@@ -57,7 +57,7 @@ class ClassificationTests(unittest.TestCase):
         config, train, valid = training_inputs((*dataset[:2], object(), *dataset[3:5],
                                                object(), dataset[-1]))
         model, baseline = train_random_forest(config=config, train=train, validation=valid,
-                                              git_sha="test")
+                                              git_sha="02194ef0f3ecc64109622a1ccda5312bbc62b7f8")
         predict = Mock(wraps=model.predict)
         score = Mock(wraps=model.predict_proba)
         with TemporaryDirectory() as tmp:

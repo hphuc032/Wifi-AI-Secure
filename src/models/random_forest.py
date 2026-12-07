@@ -41,6 +41,7 @@ class RandomForest:
         if not isinstance(self.config, RandomForestConfig):
             raise ValueError("config must be a RandomForestConfig")
         self._model = None
+        self.fitted_seed: int | None = None
 
     def fit(self, features, labels, *, seed: int) -> None:
         if type(seed) is not int or not 0 <= seed < 2**32:
@@ -53,6 +54,7 @@ class RandomForest:
         model = RandomForestClassifier(random_state=seed, **asdict(self.config))
         model.fit(features, labels)
         self._model = model
+        self.fitted_seed = seed
 
     def _prediction_input(self, features):
         if self._model is None:

@@ -7,6 +7,8 @@ from src.models.random_forest import RandomForest, RandomForestConfig
 from src.training.random_forest import train_random_forest
 from src.training.validation import Split
 
+SHA = "48edc0e2ec277f888fe24511805badc6ac135c34"
+
 
 class RandomForestTests(unittest.TestCase):
     def setUp(self):
@@ -20,7 +22,7 @@ class RandomForestTests(unittest.TestCase):
 
     def run_forest(self):
         return train_random_forest(config=self.config, train=self.train, validation=self.valid,
-                                   git_sha="test", forest_config=RandomForestConfig(
+                                   git_sha=SHA, forest_config=RandomForestConfig(
                                        class_weight="balanced"))
 
     def test_real_model_and_alignment_are_reproducible(self):
@@ -59,4 +61,4 @@ class RandomForestTests(unittest.TestCase):
         ):
             with self.subTest(split=split), self.assertRaises(ValueError):
                 train_random_forest(config=self.config, train=self.train, validation=split,
-                                    git_sha="test")
+                                    git_sha=SHA)

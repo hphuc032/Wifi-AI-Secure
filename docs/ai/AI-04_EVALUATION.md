@@ -28,10 +28,17 @@ sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 model, baseline = train_random_forest(config=config, train=train, validation=valid, git_sha=sha)
 result = evaluate_validation(model=model, validation=valid, metadata=baseline["metadata"],
                              normal_label="synthetic_class_0", score_predictor=model.predict_proba,
-                             score_class_order=config.class_order)
+                             score_class_order=config.class_order, score_kind="probability",
+                             prediction_rule="argmax")
 print(json.dumps(result, allow_nan=False))
 ```
 
 Với seed 42 và config RF mặc định, Validation 20 hàng cho accuracy và weighted F1 bằng 1, macro Precision/Recall/F1 bằng 2/3, FPR 0 và ROC-AUC/AP 1 trên hai lớp đủ điều kiện. Lớp thứ ba có support 0. Latency một batch thay đổi theo máy và từng lượt chạy. Không có model artifact trong thử nghiệm.
 
 Fixture tạo các khoảng feature phân tách theo lớp, nên điểm số chỉ kiểm tra luồng và quy ước metric. Trước khi dùng AWID3 cần schema, mapping Normal, split manifest, transformer và kiểm tra leakage đã được DATA bàn giao. Classifier mới có thể tái sử dụng hàm này với score columns được căn chỉnh. Isolation Forest cần pipeline anomaly riêng.
+
+### Quy ước ở branch hardening
+
+- `score_kind="probability"` yêu cầu mỗi giá trị trong [0, 1] và tổng mỗi hàng bằng 1 trong sai số tuyệt đối 1e-6. `score_kind="decision"` nhận điểm số hữu hạn theo từng lớp, gồm cả điểm âm. Caller cũ không khai báo loại score được ghi là `unspecified` và giữ hành vi tính AUC từ điểm xếp hạng.
+- Mặc định `prediction_rule="provided"` cho phép threshold và policy bên ngoài. Khi khai báo `argmax`, dự đoán phải khớp cột có điểm cao nhất, lấy lớp xuất hiện trước theo class order nếu đồng điểm.
+- Evaluator kiểm tra JSON và provenance trước khi gọi model. Với Random Forest, kiểm tra thêm schema, seed đã fit và config. SHA do runner cung cấp được kiểm tra định dạng, việc xác minh checkout thuộc runner. `latency_measurement="single_predict_batch_smoke"` mô tả đúng phép đo một batch.

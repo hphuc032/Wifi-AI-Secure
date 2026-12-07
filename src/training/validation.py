@@ -2,8 +2,14 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from math import isfinite
+from re import fullmatch
 
 from src.models.base import Matrix
+
+
+def validate_git_sha(git_sha: str) -> None:
+    if not isinstance(git_sha, str) or not fullmatch(r"[0-9a-f]{40}", git_sha):
+        raise ValueError("git_sha must be a full lowercase Git commit SHA")
 
 
 def require_sequence(values: object, field: str) -> Sequence:

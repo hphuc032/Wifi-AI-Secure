@@ -7,3 +7,5 @@ Config mặc định 64 trees, max_depth 12, min_samples_leaf 1, class_weight No
 Trong môi trường Python 3.11.9 riêng, cài `python -m pip install scikit-learn==1.7.2 numpy==2.4.6 scipy==1.16.3 joblib==1.5.3 threadpoolctl==3.6.0`, rồi chạy từ root `python -B -m unittest discover -s tests/models -v`. Python 3.11.9 đạt 22/22 test. Fixture test dùng 5 feature, Train 60/24/12 và Validation 12/8/0. Score tái lập cùng seed và được kiểm tra với thứ tự canonical đảo so với sklearn. Không xuất confidence hiệu chuẩn hoặc lưu model binary.
 
 Trước khi dùng AWID3, DATA bàn giao schema, mapping, split manifest và preprocessor đã xác minh. Cần quyết định dependency chung và nghiệm thu các gate theo master plan.
+
+Ở branch hardening, `git_sha` phải là SHA đầy đủ 40 ký tự hex chữ thường. Runner truyền SHA đã xác minh cho lần chạy. Adapter ghi seed sau khi fit thành công để evaluator đối chiếu với run metadata.

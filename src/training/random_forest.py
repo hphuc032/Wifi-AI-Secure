@@ -5,11 +5,12 @@ from importlib.metadata import version
 from src.evaluation.evaluate import evaluate
 from src.models.random_forest import RandomForest, RandomForestConfig
 from src.training.train import TrainingConfig, prepare_splits
-from src.training.validation import Split
+from src.training.validation import Split, validate_git_sha
 
 
 def train_random_forest(*, config: TrainingConfig, train: Split, validation: Split,
                         git_sha: str, forest_config: RandomForestConfig | None = None):
+    validate_git_sha(git_sha)
     x_train, y_train, x_valid, y_valid, metadata = prepare_splits(
         config=config, train=train, validation=validation
     )

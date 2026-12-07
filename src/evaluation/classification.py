@@ -1,15 +1,19 @@
 """Classifier evaluation on synthetic Validation, separate from AI-01 mock reports."""
+from dataclasses import asdict
+from math import isclose
 from pathlib import Path
 from time import perf_counter_ns
 
 from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_score
 
-from src.evaluation.evaluate import evaluate
-from src.training.validation import Split, validate_split
+from src.evaluation.evaluate import _snapshot_metadata, evaluate
+from src.models.random_forest import RandomForest
+from src.training.validation import Split, names, validate_git_sha, validate_split
 
 
 def classification_metrics(*, truth, predictions, class_order, metadata,
-                           scores=None, score_class_order=None, normal_label=None):
+                           scores=None, score_class_order=None, normal_label=None,
+                           score_kind=None, prediction_rule="provided"):
     report = evaluate(truth=truth, predictions=predictions, class_order=class_order,
                       metadata=metadata, scores=scores)
     classes = report["class_order"]
@@ -18,6 +22,25 @@ def classification_metrics(*, truth, predictions, class_order, metadata,
         raise ValueError("score_class_order must match canonical class_order")
     if scores is None and score_class_order is not None:
         raise ValueError("score_class_order requires scores")
+    if score_kind not in (None, "probability", "decision"):
+        raise ValueError("score_kind must be probability or decision")
+    if prediction_rule not in ("provided", "argmax"):
+        raise ValueError("prediction_rule must be provided or argmax")
+    if scores is None and (score_kind is not None or prediction_rule == "argmax"):
+        raise ValueError("score_kind and argmax require scores")
+    if scores is not None:
+        for i, row in enumerate(scores):
+            if score_kind == "probability" and (
+                any(not 0 <= value <= 1 for value in row)
+                or not isclose(sum(row), 1.0, rel_tol=0, abs_tol=1e-6)
+            ):
+                raise ValueError(f"scores[{i}] must be probabilities summing to one")
+            if prediction_rule == "argmax":
+                winner = max(range(len(classes)), key=row.__getitem__)
+                if predictions[i] != classes[winner]:
+                    raise ValueError(f"predictions[{i}] disagrees with canonical argmax")
+    report["score_kind"] = score_kind or ("unspecified" if scores is not None else None)
+    report["prediction_rule"] = prediction_rule
     if normal_label is not None and normal_label not in classes:
         raise ValueError("normal_label must belong to class_order")
 
@@ -88,21 +111,56 @@ def classification_metrics(*, truth, predictions, class_order, metadata,
     return report
 
 
-def evaluate_validation(*, model, validation: Split, metadata, normal_label=None,
-                        score_predictor=None, score_class_order=None,
-                        artifact: Path | None = None):
-    """Measure one predict batch. Optional scores are produced outside that timing."""
+def _validation_metadata(model, metadata):
+    metadata = _snapshot_metadata(metadata)
     required = {"model_name", "seed", "feature_names", "class_order", "label_mapping",
                 "data_source", "split", "config", "git_sha", "dependencies"}
     if required - metadata.keys():
         raise ValueError("incomplete run metadata")
     if metadata["data_source"] != "synthetic" or metadata["split"] != "validation":
         raise ValueError("prototype only evaluates synthetic Validation")
-    features = tuple(metadata["feature_names"])
-    classes = tuple(metadata["class_order"])
-    if metadata["label_mapping"] != {label: i for i, label in enumerate(classes)}:
+    validate_git_sha(metadata["git_sha"])
+    if type(metadata["seed"]) is not int or not 0 <= metadata["seed"] < 2**32:
+        raise ValueError("invalid metadata seed")
+    if not isinstance(metadata["model_name"], str) or not metadata["model_name"].strip():
+        raise ValueError("model_name must be a nonempty string")
+    if not isinstance(metadata["config"], dict):
+        raise ValueError("metadata config must be an object")
+    dependencies = metadata["dependencies"]
+    if not isinstance(dependencies, dict) or not dependencies or any(
+        not key.strip() or not isinstance(value, str) or not value.strip()
+        for key, value in dependencies.items()
+    ):
+        raise ValueError("metadata dependencies must contain version strings")
+    features = names(metadata["feature_names"], "feature_names")
+    classes = names(metadata["class_order"], "class_order")
+    mapping = metadata["label_mapping"]
+    if (not isinstance(mapping, dict) or any(type(code) is not int for code in mapping.values())
+            or mapping != {label: i for i, label in enumerate(classes)}):
         raise ValueError("label_mapping does not match canonical class_order")
+    for key, size in (("n_features", len(features)), ("n_classes", len(classes))):
+        if key in metadata and (type(metadata[key]) is not int or metadata[key] != size):
+            raise ValueError(f"metadata {key} does not match schema")
+    if isinstance(model, RandomForest):
+        if features != model.feature_names or classes != model.class_order:
+            raise ValueError("run metadata schema differs from Random Forest schema")
+        if metadata["seed"] != model.fitted_seed:
+            raise ValueError("run metadata seed differs from fitted Random Forest seed")
+        if metadata["model_name"] != "random_forest" or metadata["config"] != asdict(model.config):
+            raise ValueError("run metadata model or config differs from Random Forest")
+    return metadata, features, classes
+
+
+def evaluate_validation(*, model, validation: Split, metadata, normal_label=None,
+                        score_predictor=None, score_class_order=None,
+                        artifact: Path | None = None, score_kind=None,
+                        prediction_rule="provided"):
+    """Smoke timing for one predict batch, excluding the optional score call."""
+    metadata, features, classes = _validation_metadata(model, metadata)
     rows, truth = validate_split(validation, features, classes)
+    if "validation_rows" in metadata and (type(metadata["validation_rows"]) is not int
+                                          or metadata["validation_rows"] != len(rows)):
+        raise ValueError("metadata validation_rows does not match Validation")
     start = perf_counter_ns()
     predictions = model.predict(rows)
     elapsed_ms = (perf_counter_ns() - start) / 1_000_000
@@ -110,9 +168,11 @@ def evaluate_validation(*, model, validation: Split, metadata, normal_label=None
     report = classification_metrics(
         truth=truth, predictions=predictions, class_order=classes, metadata=metadata,
         scores=scores, score_class_order=score_class_order, normal_label=normal_label,
+        score_kind=score_kind, prediction_rule=prediction_rule,
     )
     report["metrics"]["inference_latency_ms"] = elapsed_ms
     report["latency_batch_rows"] = len(rows)
+    report["latency_measurement"] = "single_predict_batch_smoke"
     del report["unavailable_reasons"]["inference_latency_ms"]
     if artifact is not None:
         path = Path(artifact)

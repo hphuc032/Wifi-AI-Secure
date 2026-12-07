@@ -103,3 +103,24 @@ class XGBoostTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
                 evaluate_validation(model=model, validation=valid,
                                     metadata=report["metadata"] | {field: value})
+
+    def test_provenance_required_and_boolean_config_rejected(self):
+        from unittest.mock import Mock
+
+        for field in XGBoostConfig.__dataclass_fields__:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                XGBoostConfig(**{field: True})
+        config, train, valid = self.inputs(2)
+        model, report = train_xgboost(config=config, train=train, validation=valid,
+                                      git_sha=SHA, normal_label="synthetic_class_0")
+        impostor = Mock()
+        with self.assertRaisesRegex(ValueError, "EvaluationProvenance"):
+            evaluate_validation(model=impostor, validation=valid, metadata=report["metadata"])
+        impostor.predict.assert_not_called()
+        for updates, message in (({"model_kind": "mock"}, "EvaluationProvenance"),
+                                 ({"source_label_mapping": {
+                                     label: False for label in config.class_order
+                                 }}, "source_label_mapping")):
+            with self.subTest(updates=updates), self.assertRaisesRegex(ValueError, message):
+                evaluate_validation(model=model, validation=valid,
+                                    metadata=report["metadata"] | updates)

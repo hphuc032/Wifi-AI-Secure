@@ -141,8 +141,25 @@ def _validation_metadata(model, metadata):
     for key, size in (("n_features", len(features)), ("n_classes", len(classes))):
         if key in metadata and (type(metadata[key]) is not int or metadata[key] != size):
             raise ValueError(f"metadata {key} does not match schema")
-    if issubclass(type(model), EvaluationProvenance):
-        for field, actual in model.evaluation_provenance().items():
+    has_provenance = issubclass(type(model), EvaluationProvenance)
+    kind = metadata.get("model_kind")
+    if kind not in ("trained", "mock"):
+        raise ValueError("model_kind must be declared as trained or mock")
+    if (kind == "trained") != has_provenance:
+        raise ValueError("trained models require EvaluationProvenance; mocks must be declared explicitly")
+    source = metadata.get("source_label_mapping")
+    if source is not None and (
+        not isinstance(source, dict) or set(source) != set(classes)
+        or any(type(code) is not int or code < 0 for code in source.values())
+        or len(set(source.values())) != len(source)
+    ):
+        raise ValueError("source_label_mapping must have unique nonnegative IDs for all classes")
+    if has_provenance:
+        provenance = model.evaluation_provenance()
+        required_model_fields = {"feature_names", "class_order", "seed", "model_name", "config"}
+        if not isinstance(provenance, dict) or required_model_fields - provenance.keys():
+            raise ValueError("incomplete EvaluationProvenance from trained model")
+        for field, actual in provenance.items():
             if field not in metadata or metadata[field] != actual:
                 raise ValueError(f"run metadata {field} differs from fitted model")
     return metadata, features, classes

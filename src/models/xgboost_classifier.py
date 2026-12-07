@@ -1,6 +1,6 @@
 """CPU XGBoost adapter with canonical string labels."""
 from dataclasses import asdict, dataclass
-from math import isfinite
+from math import isclose, isfinite
 
 from sklearn.exceptions import NotFittedError
 from xgboost import XGBClassifier
@@ -85,7 +85,15 @@ class XGBoost:
         rows = tuple(numeric_row(row, len(self.feature_names), f"features[{i}]")
                      for i, row in enumerate(rows))
         scores = self._model.predict_proba(rows)
-        return tuple(tuple(float(value) for value in row) for row in scores)
+        if scores.shape != (len(rows), len(self.class_order)):
+            raise ValueError("XGBoost probability shape differs from canonical schema")
+        result = tuple(tuple(float(value) for value in row) for row in scores)
+        for row in result:
+            if any(not 0 <= value <= 1 for value in row) or not isclose(
+                sum(row), 1.0, rel_tol=0, abs_tol=1e-6
+            ):
+                raise ValueError("XGBoost returned invalid probabilities")
+        return result
 
     def predict(self, features):
         return tuple(self.class_order[max(range(len(row)), key=row.__getitem__)]

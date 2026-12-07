@@ -1,5 +1,4 @@
 """Classifier evaluation on synthetic Validation, separate from AI-01 mock reports."""
-from dataclasses import asdict
 from math import isclose
 from pathlib import Path
 from time import perf_counter_ns
@@ -7,7 +6,7 @@ from time import perf_counter_ns
 from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_score
 
 from src.evaluation.evaluate import _snapshot_metadata, evaluate
-from src.models.random_forest import RandomForest
+from src.models.base import EvaluationProvenance
 from src.training.validation import Split, names, validate_git_sha, validate_split
 
 
@@ -41,6 +40,7 @@ def classification_metrics(*, truth, predictions, class_order, metadata,
                     raise ValueError(f"predictions[{i}] disagrees with canonical argmax")
     report["score_kind"] = score_kind or ("unspecified" if scores is not None else None)
     report["prediction_rule"] = prediction_rule
+    report["normal_label"] = normal_label
     if normal_label is not None and normal_label not in classes:
         raise ValueError("normal_label must belong to class_order")
 
@@ -141,13 +141,10 @@ def _validation_metadata(model, metadata):
     for key, size in (("n_features", len(features)), ("n_classes", len(classes))):
         if key in metadata and (type(metadata[key]) is not int or metadata[key] != size):
             raise ValueError(f"metadata {key} does not match schema")
-    if isinstance(model, RandomForest):
-        if features != model.feature_names or classes != model.class_order:
-            raise ValueError("run metadata schema differs from Random Forest schema")
-        if metadata["seed"] != model.fitted_seed:
-            raise ValueError("run metadata seed differs from fitted Random Forest seed")
-        if metadata["model_name"] != "random_forest" or metadata["config"] != asdict(model.config):
-            raise ValueError("run metadata model or config differs from Random Forest")
+    if issubclass(type(model), EvaluationProvenance):
+        for field, actual in model.evaluation_provenance().items():
+            if field not in metadata or metadata[field] != actual:
+                raise ValueError(f"run metadata {field} differs from fitted model")
     return metadata, features, classes
 
 

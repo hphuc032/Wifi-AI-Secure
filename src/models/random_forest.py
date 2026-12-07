@@ -56,6 +56,12 @@ class RandomForest:
         self._model = model
         self.fitted_seed = seed
 
+    def evaluation_provenance(self):
+        return {
+            "feature_names": list(self.feature_names), "class_order": list(self.class_order),
+            "seed": self.fitted_seed, "model_name": "random_forest", "config": asdict(self.config),
+        }
+
     def _prediction_input(self, features):
         if self._model is None:
             raise NotFittedError("fit RandomForest before prediction")

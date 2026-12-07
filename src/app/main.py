@@ -1,6 +1,9 @@
 
 import streamlit as st
 
+from src.app.mock_dashboard import render_mock_overview
+from src.app.mock_events import load_mock_events
+
 st.set_page_config(
     page_title="Wifi-AI Secure",
     page_icon="🛡️",
@@ -21,7 +24,7 @@ page = st.sidebar.radio(
 
 st.sidebar.divider()
 st.sidebar.caption("Version 0.1.0")
-st.sidebar.caption("Development mode - APP-01")
+st.sidebar.caption("Development mode - APP-02")
 
 st.title(page)
 
@@ -31,13 +34,7 @@ st.info(
 )
 
 if page == "Tổng quan":
-    st.subheader("Tổng quan hệ thống")
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric("Sự kiện đã phân tích", "—")
-    col2.metric("Cảnh báo", "—")
-    col3.metric("Mô hình AI", "Chưa tích hợp")
+    render_mock_overview(load_mock_events())
 
 elif page == "AI Detection":
     st.subheader("Phát hiện tấn công Wi-Fi")

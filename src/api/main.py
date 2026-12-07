@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from src.api.routes import router
+from src.api.services import EventNotFound
 from src.database.repository import (
     DatabaseError,
     DatabaseUnavailable,
@@ -33,6 +34,10 @@ async def database_error_response(request: Request, error: DatabaseError) -> JSO
 
 async def invalid_event_response(request: Request, error: InvalidEventError) -> JSONResponse:
     return JSONResponse({"detail": "Event cannot be stored"}, status_code=422)
+
+
+async def event_not_found_response(request: Request, error: EventNotFound) -> JSONResponse:
+    return JSONResponse({"detail": "Event not found"}, status_code=404)
 
 
 async def validation_error_response(
@@ -74,6 +79,7 @@ def create_app(database_path: Path | None = None) -> FastAPI:
     application.state.event_repository = repository
     application.add_exception_handler(DatabaseError, database_error_response)
     application.add_exception_handler(InvalidEventError, invalid_event_response)
+    application.add_exception_handler(EventNotFound, event_not_found_response)
     application.add_exception_handler(RequestValidationError, validation_error_response)
     application.include_router(router)
     return application

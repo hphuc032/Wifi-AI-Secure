@@ -1,8 +1,9 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, Query, Request
 
 from src.api.schemas import DetectionEvent
+from src.api.services import EventService
 from src.database.repository import (
     DEFAULT_LIMIT,
     MAX_LIMIT,
@@ -38,28 +39,31 @@ def get_event_repository(request: Request) -> EventRepository:
     return request.app.state.event_repository
 
 
-Repository = Annotated[EventRepository, Depends(get_event_repository)]
+def get_event_service(
+    repository: Annotated[EventRepository, Depends(get_event_repository)],
+) -> EventService:
+    return EventService(repository)
+
+
+Service = Annotated[EventService, Depends(get_event_service)]
 
 
 @router.post("/events", status_code=201, responses={409: {"description": "Duplicate event ID"}})
-def create_event(event: DetectionEvent, repository: Repository) -> DetectionEvent:
-    return repository.insert_event(event)
+def create_event(event: DetectionEvent, service: Service) -> DetectionEvent:
+    return service.create_event(event)
 
 
 @router.get("/events", response_model=list[DetectionEvent])
 def list_events(
-    repository: Repository,
+    service: Service,
     limit: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT,
     offset: Annotated[int, Query(ge=0, le=MAX_OFFSET)] = 0,
     predicted_label: Annotated[str | None, Query(pattern=r"\S")] = None,
     alert: bool | None = None,
 ) -> list[DetectionEvent]:
-    return repository.list_events(limit, offset, predicted_label=predicted_label, alert=alert)
+    return service.list_events(limit, offset, predicted_label=predicted_label, alert=alert)
 
 
 @router.get("/events/{event_id:path}", responses={404: {"description": "Event not found"}})
-def get_event(event_id: str, repository: Repository) -> DetectionEvent:
-    event = repository.get_event(event_id)
-    if event is None:
-        raise HTTPException(status_code=404, detail="Event not found")
-    return event
+def get_event(event_id: str, service: Service) -> DetectionEvent:
+    return service.get_event(event_id)

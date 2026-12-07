@@ -2,6 +2,7 @@
 import streamlit as st
 
 from src.app.dashboard_views import render_attack_history, render_detection, render_evaluation
+from src.app.history import render_history
 from src.app.mock_dashboard import render_mock_overview
 from src.app.mock_events import load_mock_events
 
@@ -20,12 +21,16 @@ page = st.sidebar.radio(
         "AI Detection",
         "Model Evaluation",
         "Attack History",
+        "Detection History",
     ],
 )
 
 st.sidebar.divider()
 st.sidebar.caption("Version 0.1.0")
-st.sidebar.caption("APP-03 · MOCK / DEMO")
+if page == "Detection History":
+    st.sidebar.caption("APP-05 · Dữ liệu đã lưu")
+else:
+    st.sidebar.caption("APP-03 · MOCK / DEMO")
 
 st.title(page)
 
@@ -40,3 +45,6 @@ elif page == "Model Evaluation":
 
 elif page == "Attack History":
     render_attack_history(load_mock_events())
+
+elif page == "Detection History":
+    render_history()

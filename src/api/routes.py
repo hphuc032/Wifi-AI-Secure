@@ -51,8 +51,10 @@ def list_events(
     repository: Repository,
     limit: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT,
     offset: Annotated[int, Query(ge=0, le=MAX_OFFSET)] = 0,
+    predicted_label: Annotated[str | None, Query(pattern=r"\S")] = None,
+    alert: bool | None = None,
 ) -> list[DetectionEvent]:
-    return repository.list_events(limit, offset)
+    return repository.list_events(limit, offset, predicted_label=predicted_label, alert=alert)
 
 
 @router.get("/events/{event_id:path}", responses={404: {"description": "Event not found"}})

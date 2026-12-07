@@ -142,16 +142,31 @@ class EventRepository:
             return None if row is None else _decode(row)
 
     def list_events(
-        self, limit: int = DEFAULT_LIMIT, offset: int = 0
+        self,
+        limit: int = DEFAULT_LIMIT,
+        offset: int = 0,
+        *,
+        predicted_label: str | None = None,
+        alert: bool | None = None,
     ) -> list[DetectionEvent]:
         if not 1 <= limit <= MAX_LIMIT or not 0 <= offset <= MAX_OFFSET:
             raise ValueError("Invalid event page")
+
+        conditions = []
+        parameters: list[str | int] = []
+        if predicted_label is not None:
+            conditions.append("predicted_label = ?")
+            parameters.append(predicted_label)
+        if alert is not None:
+            conditions.append("alert = ?")
+            parameters.append(int(alert))
+        where = "WHERE " + " AND ".join(conditions) if conditions else ""
         with self._connect() as db:
             rows = db.execute(
-                """
-                SELECT * FROM detection_events
+                f"""
+                SELECT * FROM detection_events {where}
                 ORDER BY timestamp DESC, event_id DESC LIMIT ? OFFSET ?
                 """,
-                (limit, offset),
+                (*parameters, limit, offset),
             )
             return [_decode(row) for row in rows]

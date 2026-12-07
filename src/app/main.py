@@ -1,6 +1,7 @@
 
 import streamlit as st
 
+from src.app.dashboard_views import render_attack_history, render_detection, render_evaluation
 from src.app.mock_dashboard import render_mock_overview
 from src.app.mock_events import load_mock_events
 
@@ -24,26 +25,18 @@ page = st.sidebar.radio(
 
 st.sidebar.divider()
 st.sidebar.caption("Version 0.1.0")
-st.sidebar.caption("Development mode - APP-02")
+st.sidebar.caption("APP-03 · MOCK / DEMO")
 
 st.title(page)
-
-st.info(
-    "Hệ thống đang trong giai đoạn phát triển. "
-    "Chưa tích hợp mô hình AI thật."
-)
 
 if page == "Tổng quan":
     render_mock_overview(load_mock_events())
 
 elif page == "AI Detection":
-    st.subheader("Phát hiện tấn công Wi-Fi")
-    st.caption("Chức năng đang được phát triển.")
+    render_detection(load_mock_events())
 
 elif page == "Model Evaluation":
-    st.subheader("Đánh giá mô hình AI")
-    st.caption("Chưa có kết quả thực nghiệm.")
+    render_evaluation()
 
 elif page == "Attack History":
-    st.subheader("Lịch sử phát hiện")
-    st.caption("Chưa kết nối cơ sở dữ liệu.")
+    render_attack_history(load_mock_events())

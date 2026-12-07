@@ -5,6 +5,7 @@ from datetime import timezone
 import streamlit as st
 
 from src.api.schemas import DetectionEvent
+from src.app.event_table import newest_first, render_event_table
 
 
 def render_mock_overview(events: Sequence[DetectionEvent]) -> None:
@@ -49,5 +50,4 @@ def render_mock_overview(events: Sequence[DetectionEvent]) -> None:
     )
 
     st.subheader("Sự kiện gần đây")
-    recent_events = sorted(events, key=lambda event: (event.timestamp, event.event_id), reverse=True)[:10]
-    st.dataframe([event.model_dump(mode="json", exclude={"details"}) for event in recent_events], hide_index=True)
+    render_event_table(newest_first(events)[:10])

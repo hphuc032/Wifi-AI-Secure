@@ -38,3 +38,13 @@ Review file errors and malformed row counts before trusting the reports.
 Keep default timings for performance assessment. Add `--omit-timing` for
 byte-stable output on the same input and settings. Choose a fresh name for
 a rerun. Record available scratch disk before profiling a large release.
+
+## Loader, cleaning and preprocessing foundation
+
+Use the Python APIs with synthetic CSVs until the approved AWID3 files
+are available. Inventory and profile commands retain their existing interface.
+
+- [Strict CSV loader](../../docs/data/DATA_LOADER.md)
+- [Batch cleaning](../../docs/data/DATA_CLEANING.md)
+- [Versioned feature schema](../../docs/data/FEATURE_SCHEMA.md)
+- [Train-only preprocessing foundation](../../docs/data/PREPROCESSING_DESIGN.md)

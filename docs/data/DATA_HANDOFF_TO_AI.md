@@ -11,3 +11,7 @@
 Khi có gói được duyệt, giải nén vào thư mục local giữ nguyên cấu trúc. Chạy inventory, xử lý lỗi đọc, rồi chạy profile. Dùng đường dẫn tương đối và SHA-256 trong inventory để truy nguyên dữ liệu. Đọc `schema_groups` để xem khác biệt header, `files[].columns` và `label_totals` để rà soát kiểu và nhãn ứng viên. Thống nhất schema, ánh xạ nhãn và chiến lược split trước khi huấn luyện với dữ liệu thật.
 
 Trong lúc chờ dữ liệu, dùng fixture tổng hợp theo hợp đồng để kiểm tra đường tích hợp. Xem [cách chạy](../../src/data/README.md) và [kiểm soát rò rỉ](DATA_LEAKAGE_PREVENTION.md).
+
+## API dành cho tích hợp bằng fixture
+
+Dùng loader để lấy batch có provenance, cleaning để lấy feature và nhãn tách riêng, rồi fit preprocessor trên Train đã được cung cấp. Validation và Test chỉ gọi transform. `feature_names` của kết quả là thứ tự ma trận đầu vào cho model. Xem [schema](FEATURE_SCHEMA.md) và [thiết kế preprocessing](PREPROCESSING_DESIGN.md). Các minh họa là synthetic, schema chính thức và split vẫn đang chờ dữ liệu thật.

@@ -1,4 +1,14 @@
-from fastapi import APIRouter
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+
+from src.api.schemas import DetectionEvent
+from src.database.repository import (
+    DEFAULT_LIMIT,
+    MAX_LIMIT,
+    MAX_OFFSET,
+    EventRepository,
+)
 
 
 router = APIRouter()
@@ -20,3 +30,34 @@ def health_check():
         "status": "ok",
         "service": "wifi-ai-secure-api",
     }
+
+
+def get_event_repository(request: Request) -> EventRepository:
+    if error_type := getattr(request.app.state, "database_startup_error", None):
+        raise error_type("Event storage initialization failed")
+    return request.app.state.event_repository
+
+
+Repository = Annotated[EventRepository, Depends(get_event_repository)]
+
+
+@router.post("/events", status_code=201, responses={409: {"description": "Duplicate event ID"}})
+def create_event(event: DetectionEvent, repository: Repository) -> DetectionEvent:
+    return repository.insert_event(event)
+
+
+@router.get("/events", response_model=list[DetectionEvent])
+def list_events(
+    repository: Repository,
+    limit: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT,
+    offset: Annotated[int, Query(ge=0, le=MAX_OFFSET)] = 0,
+) -> list[DetectionEvent]:
+    return repository.list_events(limit, offset)
+
+
+@router.get("/events/{event_id:path}", responses={404: {"description": "Event not found"}})
+def get_event(event_id: str, repository: Repository) -> DetectionEvent:
+    event = repository.get_event(event_id)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+    return event

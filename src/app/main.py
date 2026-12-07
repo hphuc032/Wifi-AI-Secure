@@ -1,6 +1,7 @@
 
 import streamlit as st
 
+from src.app.alerts import render_alerts
 from src.app.dashboard_views import render_attack_history, render_detection, render_evaluation
 from src.app.history import render_history
 from src.app.mock_dashboard import render_mock_overview
@@ -22,6 +23,7 @@ page = st.sidebar.radio(
         "Model Evaluation",
         "Attack History",
         "Detection History",
+        "Alert Management",
     ],
 )
 
@@ -29,6 +31,8 @@ st.sidebar.divider()
 st.sidebar.caption("Version 0.1.0")
 if page == "Detection History":
     st.sidebar.caption("APP-05 · Dữ liệu đã lưu")
+elif page == "Alert Management":
+    st.sidebar.caption("APP-06 · Cảnh báo đã lưu")
 else:
     st.sidebar.caption("APP-03 · MOCK / DEMO")
 
@@ -48,3 +52,6 @@ elif page == "Attack History":
 
 elif page == "Detection History":
     render_history()
+
+elif page == "Alert Management":
+    render_alerts()

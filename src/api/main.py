@@ -1,6 +1,8 @@
 
 from fastapi import FastAPI
 
+from src.api.routes import router
+
 app = FastAPI(
     title="Wifi-AI Secure API",
     description="AI-assisted Wi-Fi attack detection system",
@@ -8,19 +10,4 @@ app = FastAPI(
 )
 
 
-@app.get("/")
-def root():
-    return {
-        "name": "Wifi-AI Secure",
-        "version": "0.1.0",
-        "status": "running",
-        "mode": "development",
-    }
-
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "ok",
-        "service": "wifi-ai-secure-api",
-    }
+app.include_router(router)

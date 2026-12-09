@@ -1,6 +1,10 @@
 # DATA-02 Báo cáo chất lượng AWID3
 
-**Trạng thái kiểm tra thực tế: BLOCKED.** Chưa có kiểm kê AWID3 để làm đầu vào. Bộ test dùng CSV tổng hợp và không cung cấp số liệu AWID3.
+**AWID3 CSV chính thức: BLOCKED.** Cần kiểm kê gói CSV được phê duyệt.
+
+Kết quả trên gói **PKL dẫn xuất Zenodo v1** nằm trong
+[báo cáo thực nghiệm](REAL_DATA_PROFILING_REPORT.md) và
+`data/processed/awid3_feature_fusion/quality_report.json`. Bộ test CSV và PKL dùng fixture tổng hợp.
 
 ```text
 python -m src.data.cli profile --dataset-path <thu-muc-csv> --chunk-size 4096 --source AWID3-CSV --version <dinh-danh-goi> --output <bao-cao-moi.json>

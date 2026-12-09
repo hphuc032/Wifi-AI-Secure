@@ -1,6 +1,10 @@
 # DATA-01 Kiểm kê AWID3
 
-**Trạng thái kiểm kê thực tế: BLOCKED.** Chưa tìm thấy AWID3 trong workspace. Ảnh trang AWID xác nhận yêu cầu đã gửi và chờ duyệt, chưa xác định được gói từ ảnh.
+**AWID3 CSV chính thức: BLOCKED.** Gói CSV của University of the Aegean vẫn chờ xác minh tại workspace.
+
+**Gói dẫn xuất Zenodo v1:** xem [kiểm kê thực nghiệm](REAL_DATA_PROFILING_REPORT.md)
+và `data/processed/awid3_feature_fusion/inventory.json` để tra cứu SHA-256,
+kích thước, schema và số mẫu của từng tệp thuộc ba nhóm block.
 
 Từ thư mục gốc, chạy lệnh dưới đây với đường dẫn local đã cấp quyền. Nếu bỏ `--dataset-path`, công cụ dùng `data/raw/awid3`.
 

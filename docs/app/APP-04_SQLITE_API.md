@@ -6,7 +6,7 @@ APP-04 (Wave 1.2) lưu và truy xuất `DetectionEvent` đã được Applicatio
 
 - `src/api/main.py` cấu hình app, khởi tạo storage qua lifespan và ánh xạ lỗi HTTP.
 - `src/api/routes.py` khai báo endpoint và dependency `get_event_repository`.
-- `src/api/schemas.py` cung cấp schema `DetectionEvent` dùng cho request, response và kiểm tra dữ liệu repository.
+- `src/api/schemas.py` cung cấp `CreateDetectionEvent` cho request tạo mới và kiểm tra trước khi ghi; `DetectionEvent` dùng cho response và đọc dữ liệu đã lưu.
 - `src/database/repository.py` thực hiện initialize, insert, get và list qua `sqlite3`.
 - `src/database/schema.sql` cung cấp DDL tương thích APP-01.
 - `tests/api/test_event_persistence.py` kiểm tra repository và HTTP qua SQLite file tạm.
@@ -32,6 +32,10 @@ Insert dùng tham số SQL và trả hàng vừa lưu sau khi commit. Lỗi ghi 
 - `GET /events/{event_id}` trả 200 và một DetectionEvent nếu tìm thấy.
 - `GET /events?limit=50&offset=0` trả 200 và mảng DetectionEvent. Limit hợp lệ từ 1 đến 100. Offset là số nguyên từ 0 đến giới hạn SQLite signed 64-bit. Trang rỗng trả `[]`. Event mới ghi giữa các lần đọc có thể làm thay đổi vị trí trang.
 - `GET /docs` và `GET /openapi.json` cung cấp mô tả API.
+
+Khi tạo mới, `event_id` phải là chuỗi không rỗng, không chứa whitespace, gồm các ký tự chữ/số Unicode, dấu kết hợp Unicode hoặc `-`, `_`, `.`, `~`; dấu `/` được phép phân cách các segment, ví dụ `event/a` và `fixture/1`. Segment rỗng, `.` và `..` không hợp lệ. Backslash, ký tự điều khiển/format, dấu `%`, khoảng trắng và punctuation URL khác cũng bị từ chối. UUID không bắt buộc. Các ID hợp lệ được giữ nguyên khi lưu; client HTTP cần percent-encode ký tự Unicode trong path. `CreateDetectionEvent` áp dụng policy này ở POST (trả 422 cho request không hợp lệ) và được repository dùng để validate lại mọi event trước khi mở connection ghi, kể cả instance đã bị sửa hoặc tạo không qua validation. Giới hạn này giúp một ID mới có cùng ý nghĩa sau khi client và HTTP stack chuẩn hóa URL.
+
+Khi đọc, `DetectionEvent` giữ contract chuỗi ID không rỗng hiện có và tiếp tục validate các trường dữ liệu khác; policy path-safe chỉ dành cho ghi mới. Database legacy chứa ID `.` hoặc `..` vẫn mở lại được, đọc qua repository và `GET /events` (gồm lọc/phân trang) trả đầy đủ dữ liệu, không làm hỏng cả trang. Không đổi tên, xóa hoặc migrate ID cũ; bước chuẩn hóa timestamp hiện hành vẫn giữ nguyên. GET chi tiết ID legacy có thể chịu chuẩn hóa URL của client/proxy, nên dùng danh sách hoặc repository khi không thể giữ nguyên path. Nếu cần chuẩn hóa legacy IDs, hãy thiết kế migration riêng có kiểm kê va chạm khóa và cập nhật tham chiếu trước khi chạy.
 
 Ví dụ body cho `POST /events`.
 

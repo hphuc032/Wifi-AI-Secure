@@ -7,7 +7,7 @@ from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from src.api.schemas import DetectionEvent
+from src.api.schemas import CreateDetectionEvent, DetectionEvent
 
 DEFAULT_LIMIT = 50
 MAX_LIMIT = 100
@@ -102,7 +102,8 @@ class EventRepository:
 
     def insert_event(self, event: DetectionEvent) -> DetectionEvent:
         try:
-            event = DetectionEvent.model_validate(dict(event))
+            # Revalidate even constructed or mutated instances before opening SQLite.
+            event = CreateDetectionEvent.model_validate(dict(event))
             values = event.model_dump()
             values["timestamp"] = _utc_text(event.timestamp)
             values["details"] = json.dumps(event.details, ensure_ascii=False, allow_nan=False)

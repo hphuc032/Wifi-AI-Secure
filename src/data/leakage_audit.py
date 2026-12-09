@@ -20,7 +20,7 @@ SPLITS = {"train", "validation", "test"}
 
 
 def audit_split(blocks, label_index, *, minimum_overlap, scratch_dir=None,
-                partition_checks=False):
+                partition_checks=False, strict_labels=False):
     """Consume (split, BlockProvenance, array) records; retain witnesses on disk."""
     if minimum_overlap < 1:
         raise ValueError("minimum_overlap must be positive")
@@ -39,6 +39,7 @@ def audit_split(blocks, label_index, *, minimum_overlap, scratch_dir=None,
                 ) WITHOUT ROWID;
                 CREATE TABLE contexts (
                     kind TEXT, key BLOB, split TEXT, size INTEGER, label BLOB,
+                    file TEXT, block INTEGER,
                     PRIMARY KEY (kind, key, split, size, label)
                 ) WITHOUT ROWID;
             """)
@@ -50,13 +51,20 @@ def audit_split(blocks, label_index, *, minimum_overlap, scratch_dir=None,
                         or not 0 <= label_index < block.shape[1] or block.shape[1] < 2
                         or (width is not None and width != block.shape[1])):
                     raise ValueError("Invalid block shape or label index")
+                if minimum_overlap > len(block):
+                    raise ValueError("Overlap window exceeds block length; audit would be incomplete")
+                if partition_checks and (not np.isfinite(block[0, label_index])
+                                         or not np.all(block[:, label_index] == block[0, label_index])):
+                    raise ValueError("Partition audit requires one finite label per block")
                 width = block.shape[1]
                 counts[split] += 1
                 capture = provenance.source_capture_id
                 session = provenance.source_session_id
-                if provenance.provenance_status != VERIFIED or not (capture or session):
+                if (provenance.provenance_status != VERIFIED or not provenance.evidence
+                        or not any(isinstance(value, str) and value.strip() for value in (capture, session))):
                     unknown_capture += 1
                 rows = row_hashes(np.delete(block, label_index, axis=1))
+                location = (split, provenance.source_file, provenance.block_index)
                 keys = {
                     "release_block": {json.dumps([
                         provenance.source_dataset, provenance.dataset_version,
@@ -77,24 +85,28 @@ def audit_split(blocks, label_index, *, minimum_overlap, scratch_dir=None,
                     keys["source_sequence"] = {provenance.source_sequence_id.encode()}
                 if partition_checks:
                     keys["exact_row"] = {row.tobytes() for row in row_hashes(block)}
-                    label = digest(block[:1, label_index])
+                    label = digest(np.asarray([float(block[0, label_index]) or 0.0], dtype="<f8"))
                     contextual = {
                         "conflicting_label": ({row.tobytes() for row in rows}, "label", label),
                         "cross_configuration": (keys["overlap"], "size", len(block)),
                     }
                     for kind, (values, column, value) in contextual.items():
-                        found = False
-                        for key in values:
-                            if not found:
-                                found = db.execute(
-                                    f"SELECT 1 FROM contexts WHERE kind=? AND key=? AND split<>? AND {column}<>? LIMIT 1",
-                                    (kind, key, split, value),
-                                ).fetchone() is not None
-                            db.execute("INSERT OR IGNORE INTO contexts VALUES (?, ?, ?, ?, ?)",
-                                       (kind, key, split, len(block), label))
-                        if found:
+                        witness = None
+                        partition_clause = "" if strict_labels and kind == "conflicting_label" else " AND split<>?"
+                        for key in sorted(values):
+                            if witness is None:
+                                bound = (kind, key, value) + ((split,) if partition_clause else ())
+                                witness = db.execute(
+                                    f"SELECT split, file, block FROM contexts WHERE kind=? AND key=? "
+                                    f"AND {column}<>?{partition_clause} ORDER BY split, size, label LIMIT 1",
+                                    bound,
+                                ).fetchone()
+                            db.execute("INSERT OR IGNORE INTO contexts VALUES (?, ?, ?, ?, ?, ?, ?)",
+                                       (kind, key, split, len(block), label, *location[1:]))
+                        if witness is not None:
                             violations[kind] += 1
-                location = (split, provenance.source_file, provenance.block_index)
+                            if len(examples) < 30:
+                                examples.append({"kind": kind, "first": list(witness), "conflicting": list(location)})
                 for kind, values in keys.items():
                     witness = None
                     for key in sorted(values):
@@ -131,7 +143,8 @@ def audit_split(blocks, label_index, *, minimum_overlap, scratch_dir=None,
         "blocks_with_unverified_capture_or_session": unknown_capture,
         "conflicting_blocks_by_check": dict(sorted(violations.items())),
         "examples": examples,
-        "count_method": "Per check, subsequent input blocks with a key first observed in another split",
+        "count_method": ("Per check, subsequent blocks with matching evidence; label conflicts include the same split"
+                         if strict_labels else "Per check, subsequent input blocks with a key first observed in another split"),
     }
 
 

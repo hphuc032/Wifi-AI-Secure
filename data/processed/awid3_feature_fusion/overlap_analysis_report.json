@@ -1,0 +1,399 @@
+{
+  "audit_configuration": {
+    "minority_threshold_percent": 1,
+    "official_overlap_rows": 25,
+    "overlap_checks": {
+      "exact_block": "SHA-256 of canonical float64 rows with label in source position",
+      "label_categories": "Same-label and different-label matches can both occur for one smaller block",
+      "matching": "All contained starts in larger blocks; rolling filter confirmed by SHA-256 of ordered row fingerprints",
+      "near_only": "At least 90% prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "partial_only": "Half-length prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "row_fingerprint": "SHA-256 of canonical little-endian float64 feature rows"
+    },
+    "representative_blocks_per_file": 2,
+    "representative_examples_per_kind": 4
+  },
+  "blocks_examined": 149481,
+  "configurations": [
+    {
+      "adjacent_pairs": 85414,
+      "block_size": 50,
+      "blocks": 85427,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 85414,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4271350
+    },
+    {
+      "adjacent_pairs": 42694,
+      "block_size": 100,
+      "blocks": 42707,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 42694,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4270700
+    },
+    {
+      "adjacent_pairs": 21334,
+      "block_size": 200,
+      "blocks": 21347,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 21334,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4269400
+    }
+  ],
+  "content_sha256": "bd916ac05523e4124d21871e85a4dd1d6a208d29a9e7c49b8573e307919b9143",
+  "created_at": "2026-12-09T17:56:25+00:00",
+  "dataset_name": "awid3_feature_fusion",
+  "dataset_version": "zenodo_v1",
+  "examples": {
+    "adjacent_100": [
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 50,
+        "source_file": "data_blocks_w_100_rows/100_10_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 50,
+        "source_file": "data_blocks_w_100_rows/100_11_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 50,
+        "source_file": "data_blocks_w_100_rows/100_12_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 50,
+        "source_file": "data_blocks_w_100_rows/100_13_attack.pkl"
+      }
+    ],
+    "adjacent_200": [
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 100,
+        "source_file": "data_blocks_w_200_rows/200_10_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 100,
+        "source_file": "data_blocks_w_200_rows/200_11_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 100,
+        "source_file": "data_blocks_w_200_rows/200_12_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 100,
+        "source_file": "data_blocks_w_200_rows/200_13_attack.pkl"
+      }
+    ],
+    "adjacent_50": [
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 25,
+        "source_file": "data_blocks_w_50_rows/50_10_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 25,
+        "source_file": "data_blocks_w_50_rows/50_11_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 25,
+        "source_file": "data_blocks_w_50_rows/50_12_attack.pkl"
+      },
+      {
+        "block_indices": [
+          0,
+          1
+        ],
+        "overlap_rows": 25,
+        "source_file": "data_blocks_w_50_rows/50_13_attack.pkl"
+      }
+    ],
+    "containment_100_200": [
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_10_attack.pkl"
+        },
+        "larger_row_offset": 0,
+        "smaller": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_10_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_10_attack.pkl"
+        },
+        "larger_row_offset": 50,
+        "smaller": {
+          "block_index": 1,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_10_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_11_attack.pkl"
+        },
+        "larger_row_offset": 0,
+        "smaller": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_11_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_11_attack.pkl"
+        },
+        "larger_row_offset": 50,
+        "smaller": {
+          "block_index": 1,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_11_attack.pkl"
+        }
+      }
+    ],
+    "containment_50_100": [
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_10_attack.pkl"
+        },
+        "larger_row_offset": 0,
+        "smaller": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_10_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_10_attack.pkl"
+        },
+        "larger_row_offset": 25,
+        "smaller": {
+          "block_index": 1,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_10_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_11_attack.pkl"
+        },
+        "larger_row_offset": 0,
+        "smaller": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_11_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_100_rows/100_11_attack.pkl"
+        },
+        "larger_row_offset": 25,
+        "smaller": {
+          "block_index": 1,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_11_attack.pkl"
+        }
+      }
+    ],
+    "containment_50_200": [
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_10_attack.pkl"
+        },
+        "larger_row_offset": 0,
+        "smaller": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_10_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_10_attack.pkl"
+        },
+        "larger_row_offset": 25,
+        "smaller": {
+          "block_index": 1,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_10_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_11_attack.pkl"
+        },
+        "larger_row_offset": 0,
+        "smaller": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_11_attack.pkl"
+        }
+      },
+      {
+        "larger": {
+          "block_index": 0,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_200_rows/200_11_attack.pkl"
+        },
+        "larger_row_offset": 25,
+        "smaller": {
+          "block_index": 1,
+          "label_value": 0.0,
+          "source_file": "data_blocks_w_50_rows/50_11_attack.pkl"
+        }
+      }
+    ]
+  },
+  "feature_mapping_sha256": "8a2bf97cbde0ed447e130c9c2174d3dc3fd575f6ddab246ecc6bdf92726cd109",
+  "feature_mapping_version": "1.0",
+  "files_examined": 39,
+  "fingerprint_method": "SHA-256 of compact UTF-8 JSON with keys sorted; created_at excluded from report digest",
+  "inventory_sha256": "8ab502a462721712807ee2300f5dffd67e3d5a3b70eb4b7d1ac8525103afe8d9",
+  "limitations": [
+    "Original capture/session/PCAP and source-sequence identity are unresolved.",
+    "Feature equality establishes content dependence only.",
+    "Partial/near matches test the smaller block's prefix or suffix; label categories may overlap."
+  ],
+  "methodology": {
+    "exact_block": "SHA-256 of canonical float64 rows with label in source position",
+    "label_categories": "Same-label and different-label matches can both occur for one smaller block",
+    "matching": "All contained starts in larger blocks; rolling filter confirmed by SHA-256 of ordered row fingerprints",
+    "near_only": "At least 90% prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+    "partial_only": "Half-length prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+    "row_fingerprint": "SHA-256 of canonical little-endian float64 feature rows"
+  },
+  "pairs": [
+    {
+      "counts": {
+        "near_only": 3,
+        "partial_only": 16,
+        "same_features": 68963,
+        "same_features_different_label": 1304,
+        "same_features_same_label": 68159
+      },
+      "larger_block_size": 100,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0035117702833998617,
+        "partial_only": 0.01872944151146593,
+        "same_features": 80.72740468470155,
+        "same_features_different_label": 1.5264494831844733,
+        "same_features_same_label": 79.78625024875039
+      },
+      "smaller_block_count": 85427,
+      "smaller_block_size": 50
+    },
+    {
+      "counts": {
+        "near_only": 3,
+        "partial_only": 16,
+        "same_features": 68963,
+        "same_features_different_label": 2175,
+        "same_features_same_label": 67391
+      },
+      "larger_block_size": 200,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0035117702833998617,
+        "partial_only": 0.01872944151146593,
+        "same_features": 80.72740468470155,
+        "same_features_different_label": 2.5460334554649,
+        "same_features_same_label": 78.88723705620004
+      },
+      "smaller_block_count": 85427,
+      "smaller_block_size": 50
+    },
+    {
+      "counts": {
+        "near_only": 0,
+        "partial_only": 0,
+        "same_features": 42707,
+        "same_features_different_label": 522,
+        "same_features_same_label": 42394
+      },
+      "larger_block_size": 200,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0,
+        "partial_only": 0.0,
+        "same_features": 100.0,
+        "same_features_different_label": 1.2222820614887488,
+        "same_features_same_label": 99.26709907041
+      },
+      "smaller_block_count": 42707,
+      "smaller_block_size": 100
+    }
+  ],
+  "report_version": "1.0",
+  "reproduce": "python -m src.data.data08_audit <extracted-root> <input-evidence-dir> <new-output-dir>",
+  "status": "PARTIAL"
+}

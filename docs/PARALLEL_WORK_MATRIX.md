@@ -1,5 +1,9 @@
 # Wifi-AI Secure — Wave & Dependency Master Plan
 
+DATA-08 đã triển khai và xác minh các phép đo nội dung trên Zenodo v1.
+Chứng nhận leakage theo partition và G2 vẫn **BLOCKED** do thiếu lineage
+capture/session đã xác minh. [Báo cáo DATA-08](data/DATA08_COMPLETION_REPORT.md)
+
 > Mục tiêu: 3 thành viên phát triển song song theo từng Wave, giảm tối đa việc sửa trùng file/module và chỉ chuyển giai đoạn khi các dependency gate đã đạt.
 
 ## Quy ước thành viên

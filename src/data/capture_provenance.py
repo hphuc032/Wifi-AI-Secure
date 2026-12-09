@@ -118,7 +118,7 @@ def _compare(smaller_paths, larger_paths, size, larger_size):
     }
 
 
-def scan_blocks(root, label_index, *, inventory=None, scratch_dir=None):
+def scan_blocks(root, label_index, *, inventory=None, scratch_dir=None, observe_file=None):
     """Inspect one source file at a time; stage only row fingerprints on disk."""
     root = Path(root)
     known = {item["path"]: item for item in inventory["files"] if item["format"] == "pkl"} if inventory else {}
@@ -152,6 +152,8 @@ def scan_blocks(root, label_index, *, inventory=None, scratch_dir=None):
                 raise ValueError(f"Expected one finite label per block: {relative}")
             feature_rows = np.delete(cube, label_index, axis=2)
             hashed = row_hashes(feature_rows.reshape(count * size, columns - 1)).reshape(count, size, 4)
+            if observe_file is not None:
+                observe_file(relative, cube, hashed)
             file_blocks = Counter(map(digest, cube))
             file_features = Counter(map(digest, hashed))
             block_keys[size].update(file_blocks)

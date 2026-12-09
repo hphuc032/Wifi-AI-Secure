@@ -1,99 +1,184 @@
 {
-  "decision": "REJECTED",
-  "capture_based_split": "BLOCKED",
-  "minimum_overlap_rows": 25,
-  "assigned_blocks_by_split": {
-    "test": 2,
-    "train": 1,
-    "validation": 2
+  "audit_configuration": {
+    "minority_threshold_percent": 1,
+    "official_overlap_rows": 25,
+    "overlap_checks": {
+      "exact_block": "SHA-256 of canonical float64 rows with label in source position",
+      "label_categories": "Same-label and different-label matches can both occur for one smaller block",
+      "matching": "All contained starts in larger blocks; rolling filter confirmed by SHA-256 of ordered row fingerprints",
+      "near_only": "At least 90% prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "partial_only": "Half-length prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "row_fingerprint": "SHA-256 of canonical little-endian float64 feature rows"
+    },
+    "representative_blocks_per_file": 2,
+    "representative_examples_per_kind": 4
   },
-  "missing_splits": [],
-  "blocks_with_unverified_capture_or_session": 5,
-  "conflicting_blocks_by_check": {
-    "exact_block": 1,
-    "overlap": 3,
-    "release_block": 1,
-    "same_feature_block": 1
-  },
-  "examples": [
-    {
-      "kind": "overlap",
-      "first": [
-        "test",
-        "data_blocks_w_100_rows/100_4_attack.pkl",
-        0
-      ],
-      "conflicting": [
-        "validation",
-        "data_blocks_w_200_rows/200_4_attack.pkl",
-        0
-      ]
-    },
-    {
-      "kind": "overlap",
-      "first": [
-        "test",
-        "data_blocks_w_100_rows/100_4_attack.pkl",
-        0
-      ],
-      "conflicting": [
-        "train",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ]
-    },
-    {
-      "kind": "release_block",
-      "first": [
-        "train",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ],
-      "conflicting": [
-        "validation",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ]
-    },
-    {
-      "kind": "exact_block",
-      "first": [
-        "train",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ],
-      "conflicting": [
-        "validation",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ]
-    },
-    {
-      "kind": "same_feature_block",
-      "first": [
-        "train",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ],
-      "conflicting": [
-        "validation",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ]
-    },
-    {
-      "kind": "overlap",
-      "first": [
-        "test",
-        "data_blocks_w_100_rows/100_4_attack.pkl",
-        0
-      ],
-      "conflicting": [
-        "validation",
-        "data_blocks_w_50_rows/50_4_attack.pkl",
-        0
-      ]
-    }
+  "blocks_examined": 149481,
+  "content_sha256": "8ec440b7d1e694946d8ff6550ad683d93098254898b5e126fd211b8b31af0b7d",
+  "created_at": "2026-12-09T17:56:25+00:00",
+  "dataset_name": "awid3_feature_fusion",
+  "dataset_version": "zenodo_v1",
+  "feature_mapping_sha256": "8a2bf97cbde0ed447e130c9c2174d3dc3fd575f6ddab246ecc6bdf92726cd109",
+  "feature_mapping_version": "1.0",
+  "files_examined": 39,
+  "fingerprint_method": "SHA-256 of compact UTF-8 JSON with keys sorted; created_at excluded from report digest",
+  "inventory_sha256": "8ab502a462721712807ee2300f5dffd67e3d5a3b70eb4b7d1ac8525103afe8d9",
+  "limits": [
+    "Original capture/session/PCAP and source-sequence identity are unresolved.",
+    "The rejected probe is intentionally unsafe; no official assignment was generated."
   ],
-  "count_method": "Per check, subsequent input blocks with a key first observed in another split"
+  "methodology": "Audit only admissible DATA-06 partitions; separate release measurements and earlier probe.",
+  "provenance": {
+    "INFERRED": {
+      "alternate_representations": {
+        "confidence": "high",
+        "evidence": "Adjacent half-stride matches and cross-size ordered containment support related source sequences at release level"
+      },
+      "scenario": {
+        "confidence": "high",
+        "evidence": "INFO.pdf scenario numbering and per-file block counts match release filenames"
+      }
+    },
+    "UNRESOLVED": {
+      "original_csv_pcap": null,
+      "reason": "Release provides arrays and scenario totals without per-block original-record keys. Feature equality cannot uniquely identify a capture.",
+      "source_capture_id": null,
+      "source_end_row": null,
+      "source_sequence_id": null,
+      "source_session_id": null,
+      "source_start_row": null,
+      "source_timestamp": null
+    },
+    "VERIFIED": {
+      "block_generation": "Paper §3.2 describes chronological sorting, timestamp removal, half-block stride and block-level labels",
+      "coordinates": "Release relative PKL path, zero-based block ordinal and within-block row ordinal",
+      "source_release": "Zenodo v1, DOI 10.5281/zenodo.17406710"
+    }
+  },
+  "release_checks": {
+    "capture_session_identity_collisions": "BLOCKED",
+    "class_imbalance": "PASS",
+    "content_duplicates": "PASS",
+    "content_overlap": "PASS",
+    "source_sequence_identity": "BLOCKED"
+  },
+  "report_version": "1.0",
+  "representative_rejected_probe": {
+    "assigned_blocks_by_split": {
+      "test": 2,
+      "train": 1,
+      "validation": 2
+    },
+    "blocks_with_unverified_capture_or_session": 5,
+    "capture_based_split": "BLOCKED",
+    "conflicting_blocks_by_check": {
+      "exact_block": 1,
+      "overlap": 3,
+      "release_block": 1,
+      "same_feature_block": 1
+    },
+    "count_method": "Per check, subsequent input blocks with a key first observed in another split",
+    "decision": "REJECTED",
+    "examples": [
+      {
+        "conflicting": [
+          "validation",
+          "data_blocks_w_200_rows/200_4_attack.pkl",
+          0
+        ],
+        "first": [
+          "test",
+          "data_blocks_w_100_rows/100_4_attack.pkl",
+          0
+        ],
+        "kind": "overlap"
+      },
+      {
+        "conflicting": [
+          "train",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "first": [
+          "test",
+          "data_blocks_w_100_rows/100_4_attack.pkl",
+          0
+        ],
+        "kind": "overlap"
+      },
+      {
+        "conflicting": [
+          "validation",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "first": [
+          "train",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "kind": "release_block"
+      },
+      {
+        "conflicting": [
+          "validation",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "first": [
+          "train",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "kind": "exact_block"
+      },
+      {
+        "conflicting": [
+          "validation",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "first": [
+          "train",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "kind": "same_feature_block"
+      },
+      {
+        "conflicting": [
+          "validation",
+          "data_blocks_w_50_rows/50_4_attack.pkl",
+          0
+        ],
+        "first": [
+          "test",
+          "data_blocks_w_100_rows/100_4_attack.pkl",
+          0
+        ],
+        "kind": "overlap"
+      }
+    ],
+    "minimum_overlap_rows": 25,
+    "missing_splits": []
+  },
+  "reproduce": "python -m src.data.data08_audit <extracted-root> <input-evidence-dir> <new-output-dir>",
+  "split_certification": {
+    "checks": {
+      "block_identity": "BLOCKED",
+      "capture": "BLOCKED",
+      "cross_configuration": "BLOCKED",
+      "exact_blocks": "BLOCKED",
+      "exact_rows": "BLOCKED",
+      "label_conflict": "BLOCKED",
+      "overlap": "BLOCKED",
+      "required_provenance": "BLOCKED",
+      "same_feature_blocks": "BLOCKED",
+      "session": "BLOCKED",
+      "source_sequence": "BLOCKED"
+    },
+    "reason": "No admissible DATA-06 split",
+    "status": "BLOCKED"
+  },
+  "status": "BLOCKED"
 }

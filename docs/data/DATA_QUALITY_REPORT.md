@@ -6,6 +6,10 @@ Kết quả trên gói **PKL dẫn xuất Zenodo v1** nằm trong
 [báo cáo thực nghiệm](REAL_DATA_PROFILING_REPORT.md) và
 `data/processed/awid3_feature_fusion/quality_report.json`. Bộ test CSV và PKL dùng fixture tổng hợp.
 
+DATA-08 đối chiếu lại số block theo file và cấu hình, cùng bằng chứng
+trùng lặp và overlap của bản phát hành. Xem [mất cân bằng lớp](DATA_IMBALANCE_REPORT.md)
+và [phạm vi audit leakage](DATA08_COMPLETION_REPORT.md).
+
 ```text
 python -m src.data.cli profile --dataset-path <thu-muc-csv> --chunk-size 4096 --source AWID3-CSV --version <dinh-danh-goi> --output <bao-cao-moi.json>
 ```

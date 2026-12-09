@@ -1,5 +1,5 @@
--- APP-01 draft. Apply manually to an isolated database for schema tests.
-CREATE TABLE detection_events (
+-- APP-04 uses the APP-01 table layout and constraints.
+CREATE TABLE IF NOT EXISTS detection_events (
     event_id TEXT NOT NULL PRIMARY KEY CHECK (length(trim(event_id)) > 0),
     timestamp TEXT NOT NULL CHECK (length(trim(timestamp)) > 0),
     source TEXT NOT NULL CHECK (length(trim(source)) > 0),

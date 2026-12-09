@@ -37,16 +37,31 @@ def _distribution(scores):
 
 def evaluate_anomaly(*, labels, scores, normal_label, threshold):
     scores = tuple(scores)
+    if not isfinite(threshold):
+        raise ValueError("anomaly threshold must be finite")
+    return binary_detection_metrics(
+        labels=labels, scores=scores, normal_label=normal_label,
+        decisions=tuple(score > threshold for score in scores),
+    )
+
+
+def binary_detection_metrics(*, labels, scores, normal_label, decisions):
+    """Evaluate binary decisions with independent continuous ranking scores."""
+    scores = tuple(scores)
     labels = tuple(labels)
-    if not labels or len(labels) != len(scores):
-        raise ValueError("expected one anomaly score per nonempty Validation label sequence")
-    if not isfinite(threshold) or not all(isfinite(score) for score in scores):
-        raise ValueError("anomaly scores and threshold must be finite")
+    decisions = tuple(decisions)
+    if not labels or len(labels) != len(scores) or len(labels) != len(decisions):
+        raise ValueError("expected one score and decision per nonempty Validation label sequence")
+    if not all(isfinite(score) for score in scores):
+        raise ValueError("scores must be finite")
+    if any(type(decision) is not bool for decision in decisions):
+        raise ValueError("binary decisions must be booleans")
     truth = [label != normal_label for label in labels]
     normal = [score for attack, score in zip(truth, scores, strict=True) if not attack]
     attacks = [score for attack, score in zip(truth, scores, strict=True) if attack]
-    fp = sum(score > threshold for score in normal)
-    tp = sum(score > threshold for score in attacks)
+    pairs = tuple(zip(truth, decisions, strict=True))
+    fp = sum(decision and not attack for attack, decision in pairs)
+    tp = sum(decision and attack for attack, decision in pairs)
     tn, fn = len(normal) - fp, len(attacks) - tp
     both = bool(normal and attacks)
     return {

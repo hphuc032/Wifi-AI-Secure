@@ -1,5 +1,7 @@
 # AI-INT-01–06 preparation
 
+Experimental preprocessor follow-up: both official JSON artifacts remain unavailable. See [artifact status and regression](AI_EXPERIMENTAL_PREPROCESSOR_INTEGRATION.md).
+
 Base AI: `780208f9bf7a8eaa479448b5ed6ceb9a8b62b1f1`, the cumulative AI-10 code plus AI-11 design and S0 docs. Observed DATA #4 head: `50081665eb43c47d9e6edab2d5ef934c4e2ab310`. This ref documents the earlier synthetic CSV loader and preprocessing foundation. It does not establish a Feature Fusion handoff revision.
 
 | Task | Evidence and remaining work |

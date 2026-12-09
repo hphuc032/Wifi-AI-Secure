@@ -7,6 +7,7 @@ from math import isfinite
 
 import torch
 from sklearn.exceptions import NotFittedError
+from sklearn.metrics import f1_score
 from torch import nn
 
 from src.training.validation import Split, names, numeric_row, require_sequence, validate_split
@@ -101,10 +102,16 @@ class FeedForward:
         return nn.Sequential(*layers)
 
     @staticmethod
-    def _validation_loss(model, features, labels):
+    def _validation_metrics(model, features, labels):
         model.eval()
         with torch.inference_mode():
-            return nn.functional.cross_entropy(model(features), labels).item()
+            logits = model(features)
+            loss = nn.functional.cross_entropy(logits, labels).item()
+            macro_f1 = f1_score(
+                labels.tolist(), logits.softmax(dim=1).argmax(dim=1).tolist(),
+                labels=list(range(logits.shape[1])), average="macro", zero_division=0,
+            )
+            return float(macro_f1), loss
 
     def fit(self, train: Split, validation: Split, *, seed: int):
         if type(seed) is not int or not 0 <= seed < 2**32:
@@ -132,8 +139,8 @@ class FeedForward:
             generator = torch.Generator(device="cpu").manual_seed(seed)
             model = self._network()
             optimizer = torch.optim.Adam(model.parameters(), lr=self.config.learning_rate)
-            best_loss, best_epoch, checkpoint = float("inf"), 0, None
-            history = []
+            best_f1, best_loss, best_epoch, checkpoint = -1.0, float("inf"), 0, None
+            loss_history, f1_history = [], []
             for epoch in range(1, self.config.epochs + 1):
                 model.train()
                 order = torch.randperm(len(x_train), generator=generator, device="cpu")
@@ -149,12 +156,13 @@ class FeedForward:
                         raise ValueError("nonfinite training loss")
                     loss.backward()
                     optimizer.step()
-                value = self._validation_loss(model, x_valid, y_valid)
-                if not isfinite(value):
+                macro_f1, loss = self._validation_metrics(model, x_valid, y_valid)
+                if not isfinite(loss):
                     raise ValueError("nonfinite validation loss")
-                history.append(value)
-                if value < best_loss:
-                    best_loss, best_epoch = value, epoch
+                loss_history.append(loss)
+                f1_history.append(macro_f1)
+                if (macro_f1, -loss) > (best_f1, -best_loss):
+                    best_f1, best_loss, best_epoch = macro_f1, loss, epoch
                     checkpoint = {name: tensor.detach().clone() for name, tensor in model.state_dict().items()}
                 if epoch - best_epoch >= self.config.patience:
                     break
@@ -167,9 +175,12 @@ class FeedForward:
             "label_mapping": mapping,
         }
         self.training_summary = {
-            "best_epoch": best_epoch, "epochs_run": len(history),
-            "validation_loss": history, "best_validation_loss": best_loss,
-            "early_stopped": len(history) < self.config.epochs,
+            "best_epoch": best_epoch, "epochs_run": len(loss_history),
+            "checkpoint_policy": "macro_f1_then_loss_then_earliest_epoch",
+            "min_delta": 0.0,
+            "validation_loss": loss_history, "best_validation_loss": best_loss,
+            "validation_macro_f1": f1_history, "best_validation_macro_f1": best_f1,
+            "early_stopped": len(loss_history) < self.config.epochs,
             "class_weights": None if weights is None else weights.tolist(),
         }
 

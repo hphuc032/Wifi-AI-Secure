@@ -45,3 +45,9 @@ Python 3.11.9 Windows và PyTorch 2.8.0+cpu đạt 36/36 test, exit 0. AI-07 bas
 - overlap, feedforward. Confusion matrix `[[30,6,0],[6,10,0],[0,4,4]]`. P/R/F1/support theo class order: 0.8333/0.8333/0.8333/36, 0.5000/0.6250/0.5556/16, 1.0000/0.5000/0.6667/8. Khôi phục epoch 7/13.
 
 Tập tin báo cáo dùng hàng nhãn thật và cột dự đoán theo class order. Fit lần đầu bao gồm chi phí khởi tạo runtime, đặc biệt khi Adam được gọi lần đầu. Các lượt chạy là smoke, chưa đo warm-up lặp hoặc benchmark.
+
+## Hardening checkpoint
+
+Từ bản hardening, checkpoint chọn theo Macro F1 Validation trên toàn bộ canonical class order, kể cả lớp thiếu support (F1 bằng 0). Khi Macro F1 bằng nhau, chọn loss Validation thấp hơn. Nếu cả hai bằng nhau, giữ epoch sớm nhất. Min delta bằng 0, patience giữ nguyên. Các mô tả và số đo loss-only ở trên lưu lịch sử của baseline preparation.
+
+Cấu hình synthetic 32/16, BatchNorm cả hai lớp, dropout 0.10, Adam 0.01 và batch 16 được giữ nguyên. Ứng viên AWID3 trong AI-00 là 512/256/128, BatchNorm hai lớp đầu, dropout 0.30/0.30/0.20, Adam 0.001 và batch 256. Ứng viên này cần schema và preprocessing do DATA bàn giao. Prototype hiện giới hạn 256 node mỗi lớp.

@@ -70,7 +70,7 @@ class FeedForwardTests(unittest.TestCase):
         model = FeedForward(config.feature_names, config.class_order,
                             FeedForwardConfig(epochs=10, patience=2))
         snapshots = []
-        real_loss = FeedForward._validation_loss
+        real_metrics = FeedForward._validation_metrics
 
         def observe(network, x, y):
             before = {name: tensor.clone() for name, tensor in network.state_dict().items()}
@@ -79,7 +79,7 @@ class FeedForwardTests(unittest.TestCase):
                 lambda module, _: calls.append((module.training, torch.is_grad_enabled()))
             )
             try:
-                real_loss(network, x, y)
+                real_metrics(network, x, y)
             finally:
                 hook.remove()
             self.assertEqual(calls, [(False, False)])
@@ -87,15 +87,18 @@ class FeedForwardTests(unittest.TestCase):
             self.assertTrue(all(torch.equal(before[key], val)
                                 for key, val in network.state_dict().items()))
             snapshots.append(before)
-            return (0.2, 0.3, 0.4)[len(snapshots) - 1]
+            return ((0.5, 0.1), (0.7, 0.4), (0.7, 0.3),
+                    (0.7, 0.3), (0.6, 0.05))[len(snapshots) - 1]
 
-        with patch.object(model, "_validation_loss", side_effect=observe):
+        with patch.object(model, "_validation_metrics", side_effect=observe):
             model.fit(train, valid, seed=config.seed)
-        self.assertEqual(model.training_summary["best_epoch"], 1)
-        self.assertEqual(model.training_summary["epochs_run"], 3)
+        self.assertEqual(model.training_summary["best_epoch"], 3)
+        self.assertEqual(model.training_summary["epochs_run"], 5)
+        self.assertEqual(model.training_summary["best_validation_macro_f1"], 0.7)
+        self.assertEqual(model.training_summary["best_validation_loss"], 0.3)
         self.assertTrue(model.training_summary["early_stopped"])
         final = model._model.state_dict()
-        self.assertTrue(all(torch.equal(final[key], val) for key, val in snapshots[0].items()))
+        self.assertTrue(all(torch.equal(final[key], val) for key, val in snapshots[2].items()))
         self.assertTrue(any(not torch.equal(final[key], val) for key, val in snapshots[-1].items()))
 
     def test_validation_before_fit_and_bad_features(self):

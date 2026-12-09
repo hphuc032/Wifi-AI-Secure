@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request
 
-from src.api.schemas import DetectionEvent
+from src.api.schemas import CreateDetectionEvent, DetectionEvent
 from src.api.services import EventService
 from src.database.repository import (
     DEFAULT_LIMIT,
@@ -49,8 +49,8 @@ Service = Annotated[EventService, Depends(get_event_service)]
 
 
 @router.post("/events", status_code=201, responses={409: {"description": "Duplicate event ID"}})
-def create_event(event: DetectionEvent, service: Service) -> DetectionEvent:
-    return service.create_event(event)
+def create_event(event: CreateDetectionEvent, service: Service) -> DetectionEvent:
+    return service.create_event(DetectionEvent.model_validate(dict(event)))
 
 
 @router.get("/events", response_model=list[DetectionEvent])

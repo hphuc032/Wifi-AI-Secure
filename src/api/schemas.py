@@ -30,6 +30,17 @@ class DetectionEvent(_PredictionFields):
     alert: Annotated[bool, Field(strict=True)]
     details: dict[str, JsonValue]
 
+    @field_validator("timestamp", mode="before")
+    @classmethod
+    def require_iso_timestamp(cls, value: object) -> object:
+        if isinstance(value, datetime) or (isinstance(value, str) and "T" in value):
+            return value
+        raise ValueError("timestamp must be an ISO-8601 datetime with an explicit offset")
+
+
+class CreateDetectionEvent(DetectionEvent):
+    """Validate new writes without imposing the ID policy on stored events."""
+
     @field_validator("event_id")
     @classmethod
     def require_path_safe_event_id(cls, value: str) -> str:
@@ -42,10 +53,3 @@ class DetectionEvent(_PredictionFields):
         ):
             raise ValueError("event_id contains characters unsafe for a URL path")
         return value
-
-    @field_validator("timestamp", mode="before")
-    @classmethod
-    def require_iso_timestamp(cls, value: object) -> object:
-        if isinstance(value, datetime) or (isinstance(value, str) and "T" in value):
-            return value
-        raise ValueError("timestamp must be an ISO-8601 datetime with an explicit offset")

@@ -1,0 +1,99 @@
+{
+  "decision": "REJECTED",
+  "capture_based_split": "BLOCKED",
+  "minimum_overlap_rows": 25,
+  "assigned_blocks_by_split": {
+    "test": 2,
+    "train": 1,
+    "validation": 2
+  },
+  "missing_splits": [],
+  "blocks_with_unverified_capture_or_session": 5,
+  "conflicting_blocks_by_check": {
+    "exact_block": 1,
+    "overlap": 3,
+    "release_block": 1,
+    "same_feature_block": 1
+  },
+  "examples": [
+    {
+      "kind": "overlap",
+      "first": [
+        "test",
+        "data_blocks_w_100_rows/100_4_attack.pkl",
+        0
+      ],
+      "conflicting": [
+        "validation",
+        "data_blocks_w_200_rows/200_4_attack.pkl",
+        0
+      ]
+    },
+    {
+      "kind": "overlap",
+      "first": [
+        "test",
+        "data_blocks_w_100_rows/100_4_attack.pkl",
+        0
+      ],
+      "conflicting": [
+        "train",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ]
+    },
+    {
+      "kind": "release_block",
+      "first": [
+        "train",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ],
+      "conflicting": [
+        "validation",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ]
+    },
+    {
+      "kind": "exact_block",
+      "first": [
+        "train",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ],
+      "conflicting": [
+        "validation",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ]
+    },
+    {
+      "kind": "same_feature_block",
+      "first": [
+        "train",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ],
+      "conflicting": [
+        "validation",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ]
+    },
+    {
+      "kind": "overlap",
+      "first": [
+        "test",
+        "data_blocks_w_100_rows/100_4_attack.pkl",
+        0
+      ],
+      "conflicting": [
+        "validation",
+        "data_blocks_w_50_rows/50_4_attack.pkl",
+        0
+      ]
+    }
+  ],
+  "count_method": "Per check, subsequent input blocks with a key first observed in another split"
+}

@@ -1,5 +1,6 @@
 import sqlite3
 import sys
+from urllib.parse import quote
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import timezone
@@ -167,6 +168,30 @@ def test_http_round_trip_and_isolation(tmp_path, payload, monkeypatch):
         assert other.get("/events").json() == []
     with TestClient(create_app(first)) as restarted:
         assert restarted.get("/events/event/a").json() == expected
+
+
+@pytest.mark.parametrize(
+    "event_id", [".", "..", "a/../b", "a//b", "a\\b", "a?b", "a#b", "a%2Fb", "a b", "a\x00b"]
+)
+def test_http_rejects_unsafe_event_ids_without_persisting(tmp_path, payload, event_id):
+    database = tmp_path / "events.sqlite3"
+    with TestClient(create_app(database)) as client:
+        response = client.post("/events", json=payload | {"event_id": event_id})
+        assert response.status_code == 422
+        assert client.get("/events").json() == []
+    with closing(sqlite3.connect(database)) as db:
+        assert db.execute("SELECT COUNT(*) FROM detection_events").fetchone() == (0,)
+
+
+def test_http_normal_uuid_and_unicode_event_ids_round_trip(tmp_path, payload):
+    with TestClient(create_app(tmp_path / "events.sqlite3")) as client:
+        for event_id in ("normal-id", "550e8400-e29b-41d4-a716-446655440000", "sự-kiện-01"):
+            created = client.post("/events", json=payload | {"event_id": event_id})
+            assert created.status_code == 201
+            found = client.get(f"/events/{quote(event_id, safe='')}")
+            assert found.status_code == 200
+            assert found.json()["event_id"] == event_id
+        assert len(client.get("/events").json()) == 3
 
 
 @pytest.mark.parametrize(

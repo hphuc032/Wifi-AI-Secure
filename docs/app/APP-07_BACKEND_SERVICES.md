@@ -30,6 +30,8 @@ FastAPI lifespan tiếp tục khởi tạo database qua thread pool. Repository 
 
 APP-07 thêm bước điều phối giữa HTTP và repository. `GET /`, `GET /health`, `POST /events` (201), `GET /events/{event_id}` (200 hoặc 404, hỗ trợ ID chứa `/`) và `GET /events` giữ response APP-04. `limit` mặc định 50, phạm vi 1–100. `offset` mặc định 0, phạm vi 0–`2**63 - 1`. Query `predicted_label` và `alert` giữ validation hiện hành. Health tiếp tục trả 200 khi startup storage thất bại. Dashboard, History và Alerts tiếp tục dùng contract hiện có.
 
+Validation `event_id` tại schema API áp dụng quy tắc path-safe của [APP-04](APP-04_SQLITE_API.md#http-api). ID không hợp lệ trong POST trả 422 trước khi service hoặc repository được gọi. ID SQLite legacy vẫn được bảo toàn; xem giới hạn truy xuất và phương án migration riêng tại APP-04.
+
 ## Bàn giao APP-08 và APP-09
 
 - APP-08 sở hữu cấu hình alert rules và metrics placeholder. Event service hiện lưu `alert` đã được cung cấp. Nhóm xác nhận severity, threshold và lifecycle trước khi đưa các quyết định đó vào luồng xử lý.

@@ -33,6 +33,10 @@ Insert dùng tham số SQL và trả hàng vừa lưu sau khi commit. Lỗi ghi 
 - `GET /events?limit=50&offset=0` trả 200 và mảng DetectionEvent. Limit hợp lệ từ 1 đến 100. Offset là số nguyên từ 0 đến giới hạn SQLite signed 64-bit. Trang rỗng trả `[]`. Event mới ghi giữa các lần đọc có thể làm thay đổi vị trí trang.
 - `GET /docs` và `GET /openapi.json` cung cấp mô tả API.
 
+`event_id` phải là chuỗi không rỗng, không chứa whitespace, gồm các ký tự chữ/số Unicode, dấu kết hợp Unicode hoặc `-`, `_`, `.`, `~`; dấu `/` được phép phân cách các segment. Segment rỗng, `.` và `..` không hợp lệ. Backslash, ký tự điều khiển/format, dấu `%`, khoảng trắng và punctuation URL khác cũng bị từ chối. UUID không bắt buộc. Các ID hợp lệ được giữ nguyên khi lưu; client HTTP cần percent-encode ký tự Unicode trong path. Validation request không hợp lệ trả 422 trước khi ghi SQLite. Giới hạn này giúp một ID có cùng ý nghĩa sau khi client và HTTP stack chuẩn hóa URL.
+
+Database đã lưu từ trước không bị sửa hoặc xóa. ID legacy không đạt policy mới vẫn còn nguyên trong SQLite và có thể không truy xuất ổn định qua GET; API không tự migrate các ID này. Nếu cần chuẩn hóa legacy IDs, hãy thiết kế migration riêng có kiểm kê va chạm khóa và cập nhật tham chiếu trước khi chạy.
+
 Ví dụ body cho `POST /events`.
 
 ```json

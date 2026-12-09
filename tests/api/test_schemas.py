@@ -87,3 +87,21 @@ def test_event_requires_application_fields(event, field):
 def test_event_rejects_invalid_fields(event, field, value):
     with pytest.raises(ValidationError, match=field):
         DetectionEvent.model_validate({**event, field: value})
+
+
+@pytest.mark.parametrize(
+    "event_id",
+    ["", " ", ".", "..", "a/../b", "a//b", "/leading", "trailing/", "a\\b",
+     "a?b", "a#b", "a%2Fb", "a b", "a\nb", "a\x00b"],
+)
+def test_event_rejects_unsafe_event_id(event, event_id):
+    with pytest.raises(ValidationError, match="event_id"):
+        DetectionEvent.model_validate({**event, "event_id": event_id})
+
+
+@pytest.mark.parametrize(
+    "event_id",
+    ["normal-id", "550e8400-e29b-41d4-a716-446655440000", "sự-kiện-01", "fixture/1"],
+)
+def test_event_accepts_path_safe_event_id(event, event_id):
+    assert DetectionEvent.model_validate({**event, "event_id": event_id}).event_id == event_id

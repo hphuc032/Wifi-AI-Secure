@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Annotated
+from unicodedata import category
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, JsonValue, field_validator
 
@@ -28,6 +29,19 @@ class DetectionEvent(_PredictionFields):
     source: NonBlankString
     alert: Annotated[bool, Field(strict=True)]
     details: dict[str, JsonValue]
+
+    @field_validator("event_id")
+    @classmethod
+    def require_path_safe_event_id(cls, value: str) -> str:
+        segments = value.split("/")
+        if any(segment in {"", ".", ".."} for segment in segments):
+            raise ValueError("event_id must use non-empty, non-dot path segments")
+        if not all(
+            char in "-._~/" or category(char)[0] in {"L", "N", "M"}
+            for char in value
+        ):
+            raise ValueError("event_id contains characters unsafe for a URL path")
+        return value
 
     @field_validator("timestamp", mode="before")
     @classmethod

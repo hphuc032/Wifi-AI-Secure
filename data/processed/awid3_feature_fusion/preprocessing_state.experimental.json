@@ -1,0 +1,248 @@
+{
+  "format_version": 2,
+  "schema": {
+    "schema_version": "1.0",
+    "dataset_source": "https://doi.org/10.5281/zenodo.17406710",
+    "feature_names": [
+      "feature_00",
+      "feature_01",
+      "feature_02",
+      "feature_03",
+      "feature_04",
+      "feature_05",
+      "feature_06",
+      "feature_07",
+      "feature_08",
+      "feature_09",
+      "feature_10",
+      "feature_11",
+      "feature_12",
+      "feature_13",
+      "feature_14",
+      "feature_15"
+    ],
+    "numeric_features": [
+      "feature_00",
+      "feature_01",
+      "feature_02",
+      "feature_03",
+      "feature_04",
+      "feature_05",
+      "feature_06",
+      "feature_07",
+      "feature_08",
+      "feature_09",
+      "feature_10",
+      "feature_11",
+      "feature_12",
+      "feature_13",
+      "feature_14",
+      "feature_15"
+    ],
+    "categorical_features": [],
+    "dataset_version": "zenodo_v1",
+    "label_column": "axis_16",
+    "excluded_columns": [],
+    "input_columns": [
+      "feature_00",
+      "feature_01",
+      "feature_02",
+      "feature_03",
+      "feature_04",
+      "feature_05",
+      "feature_06",
+      "feature_07",
+      "feature_08",
+      "feature_09",
+      "feature_10",
+      "feature_11",
+      "feature_12",
+      "feature_13",
+      "feature_14",
+      "feature_15",
+      "axis_16"
+    ],
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12,
+      "13": 13
+    },
+    "verified": false,
+    "metadata": {
+      "dataset": "awid3_feature_fusion",
+      "mapping_version": "1.0"
+    }
+  },
+  "config": {
+    "numeric_missing": "mean",
+    "numeric_constant": 0.0,
+    "standardize": false,
+    "categorical_encoding": "ordinal",
+    "unknown_category": "error",
+    "scaling": "min_max",
+    "invalid_values": "error",
+    "nan_as_missing": true,
+    "scale_floor": 0.0
+  },
+  "numeric": {
+    "feature_00": {
+      "fill": 0.01569851781772311,
+      "center": 0.0,
+      "scale": 0.19646799116997793
+    },
+    "feature_01": {
+      "fill": 0.06,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_02": {
+      "fill": 0.6440990099009899,
+      "center": 0.035148514851485145,
+      "scale": 0.8207920792079207
+    },
+    "feature_03": {
+      "fill": 0.026410256410256412,
+      "center": 0.0,
+      "scale": 0.09169926119078661
+    },
+    "feature_04": {
+      "fill": 0.94,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_05": {
+      "fill": 0.0,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_06": {
+      "fill": 0.0,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_07": {
+      "fill": 0.0,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_08": {
+      "fill": 0.5399999999999999,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_09": {
+      "fill": 0.7415384615384616,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_10": {
+      "fill": 0.10000000000000003,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_11": {
+      "fill": 0.0,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_12": {
+      "fill": 0.0,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_13": {
+      "fill": 0.020000000000000004,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_14": {
+      "fill": 0.04000000000000001,
+      "center": 0.0,
+      "scale": 1.0
+    },
+    "feature_15": {
+      "fill": 0.14,
+      "center": 0.0,
+      "scale": 1.0
+    }
+  },
+  "categories": {},
+  "feature_names": [
+    "feature_00",
+    "feature_01",
+    "feature_02",
+    "feature_03",
+    "feature_04",
+    "feature_05",
+    "feature_06",
+    "feature_07",
+    "feature_08",
+    "feature_09",
+    "feature_10",
+    "feature_11",
+    "feature_12",
+    "feature_13",
+    "feature_14",
+    "feature_15"
+  ],
+  "fit_metadata": {
+    "fit_scope": "EXPERIMENTAL",
+    "training_sample_count": 50,
+    "training_dataset_fingerprint": "4538403b63b5e6b71c34dc1af8a0c8bd4fce2d7c8f59708b9e83db435df2663a",
+    "fingerprint_method": "SHA-256 over ordered names and normalized feature rows as UTF-8 JSON lines",
+    "constant_numeric_features": [
+      "feature_05",
+      "feature_06",
+      "feature_07",
+      "feature_11",
+      "feature_12"
+    ],
+    "near_constant_numeric_features": [],
+    "quality": {
+      "input_rows": 50,
+      "output_rows": 50,
+      "features_transformed": [
+        "feature_00",
+        "feature_01",
+        "feature_02",
+        "feature_03",
+        "feature_04",
+        "feature_05",
+        "feature_06",
+        "feature_07",
+        "feature_08",
+        "feature_09",
+        "feature_10",
+        "feature_11",
+        "feature_12",
+        "feature_13",
+        "feature_14",
+        "feature_15"
+      ],
+      "features_rejected": [],
+      "missing": 0,
+      "nan": 0,
+      "invalid": 0,
+      "imputed": 0,
+      "unknown_category": 0,
+      "by_feature": {
+        "missing": {},
+        "nan": {},
+        "invalid": {},
+        "imputed": {},
+        "unknown_category": {}
+      }
+    }
+  }
+}

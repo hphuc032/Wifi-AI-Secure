@@ -18,4 +18,4 @@ Mean, median hoặc constant điền giá trị thiếu từ trạng thái Train
 
 Missing category có mã riêng. Ordinal dùng các mã theo thứ tự từ điển. One-hot chỉ bật khi cấu hình tường minh, cần review cardinality trước khi dùng. Category chưa thấy có thể gây lỗi hoặc được mã hóa -1 cho ordinal và vector toàn 0 cho one-hot. Các lựa chọn giữ nguyên sau fit. JSON có phiên bản định dạng, schema, cấu hình, thống kê và category theo thứ tự mã. Không có pickle.
 
-Kiểm thử xác nhận Train [1, 3] cho center 2, scale 1 và Validation [1000] không đổi thống kê. Chưa tạo split DATA-06, manifest hoặc preprocessor từ AWID3. Nghiệm thu DATA-07 cần split và kiểm tra leakage theo Master Plan.
+Kiểm thử xác nhận Train [1, 3] cho center 2, scale 1 và Validation [1000] không đổi thống kê. Xem [hợp đồng DATA-07](PREPROCESSING_PIPELINE_REPORT.md) để biết kết quả thử nghiệm trên Zenodo v1. State dùng chính thức vẫn cần split DATA-06 và kiểm tra leakage.

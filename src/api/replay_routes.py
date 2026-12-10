@@ -59,7 +59,7 @@ class ReplayManifest(BaseModel):
         actual = tuple((column.name, column.dtype) for column in self.feature_columns)
         expected = tuple((name, "float64") for name in _FEATURE_NAMES)
         if actual != expected:
-            raise ValueError("Replay manifest must declare feature_00 through feature_15 as float")
+            raise ValueError("Replay manifest must declare feature_00 through feature_15 as float64")
         if self.feature_mapping_version != "1.0" or self.feature_schema_version != "1.0":
             raise ValueError("Unsupported experimental Feature Mapping version")
         return self

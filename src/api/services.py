@@ -1,5 +1,6 @@
 """Application operations for validated detection events."""
 
+from src.api.event_summary import EventSummary
 from src.api.schemas import DetectionEvent
 from src.database.repository import DEFAULT_LIMIT, EventRepository
 
@@ -34,3 +35,6 @@ class EventService:
         return self._repository.list_events(
             limit, offset, predicted_label=predicted_label, alert=alert
         )
+
+    def summarize_events(self, *, source: str | None = None) -> EventSummary:
+        return self._repository.summarize_events(source=source)

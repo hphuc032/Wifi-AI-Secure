@@ -1,7 +1,6 @@
 """Read persisted detection history through the Application API."""
 
 import json
-import os
 from datetime import timezone
 
 import httpx
@@ -9,6 +8,7 @@ import streamlit as st
 from pydantic import TypeAdapter
 
 from src.api.schemas import DetectionEvent
+from src.app.api_config import API_TIMEOUT_SECONDS, api_url
 from src.app.event_table import newest_first, render_event_table
 
 
@@ -20,14 +20,13 @@ ALERT_OPTIONS = {"Tất cả": None, "Có cảnh báo": True, "Không có cảnh
 def fetch_history_page(
     limit: int, offset: int, predicted_label: str | None, alert: bool | None
 ) -> list[DetectionEvent]:
-    base_url = os.environ.get("WIFI_AI_API_BASE_URL", "http://127.0.0.1:8000")
     params = {"limit": limit, "offset": offset}
     if predicted_label is not None:
         params["predicted_label"] = predicted_label
     if alert is not None:
         params["alert"] = alert
 
-    response = httpx.get(f"{base_url.rstrip('/')}/events", params=params, timeout=5.0)
+    response = httpx.get(api_url("/events"), params=params, timeout=API_TIMEOUT_SECONDS)
     response.raise_for_status()
     payload = response.json()
     json.dumps(payload, allow_nan=False)

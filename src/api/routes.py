@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 
+from src.api.event_summary import EventSummary
 from src.api.inference import InferenceFailed, InferenceWriteFailed
 from src.api.predictor_integration import FeatureBatch, PredictorInputError
 from src.api.schemas import CreateDetectionEvent, DetectionEvent, NonBlankString
@@ -157,3 +158,15 @@ def list_events(
 @router.get("/events/{event_id:path}", responses={404: {"description": "Event not found"}})
 def get_event(event_id: str, service: Service) -> DetectionEvent:
     return service.get_event(event_id)
+
+
+@router.get(
+    "/dashboard/event-summary",
+    response_model=EventSummary,
+    description="Counts of persisted events, including demo and experimental records.",
+)
+def get_event_summary(
+    service: Service,
+    source: Annotated[str | None, Query(pattern=r"\S")] = None,
+) -> EventSummary:
+    return service.summarize_events(source=source)

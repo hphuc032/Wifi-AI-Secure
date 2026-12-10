@@ -15,7 +15,8 @@ from src.models.experimental_predictor import ExperimentalPredictor
 predictor = ExperimentalPredictor.load(
     mapping_path, state_path, mapping_digest=expected_mapping_sha256,
     state_digest=expected_state_sha256, model=synthetic_fitted_classifier,
-    model_name="fixture-rf", model_version="synthetic-experimental-v1",
+    model_name="random_forest", model_version="synthetic-experimental-v1",
+    model_training_source="synthetic",
 )
 records = predictor.predict_raw(float64_matrix, feature_names=raw_order)
 same_records = predictor.predict_transformed(data_transform_result)

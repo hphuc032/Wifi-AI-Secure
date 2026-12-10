@@ -10,7 +10,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
-from src.api.routes import router
+from src.api.inference import ExperimentalInference
+from src.api.routes import experimental_router, router
 from src.api.services import EventNotFound
 from src.database.repository import (
     DatabaseError,
@@ -43,6 +44,8 @@ async def event_not_found_response(request: Request, error: EventNotFound) -> JS
 async def validation_error_response(
     request: Request, error: RequestValidationError
 ) -> JSONResponse:
+    if request.url.path.rstrip("/") == "/experimental/inference":
+        return JSONResponse({"detail": "Invalid inference request"}, status_code=422)
     # Avoid echoing arbitrary payloads, including non-finite JSON values.
     detail = [
         {"loc": item["loc"], "msg": item["msg"], "type": item["type"]}
@@ -51,7 +54,19 @@ async def validation_error_response(
     return JSONResponse({"detail": detail}, status_code=422)
 
 
-def create_app(database_path: Path | None = None) -> FastAPI:
+def create_app(
+    database_path: Path | None = None,
+    *,
+    experimental_inference: ExperimentalInference | None = None,
+    experimental_inference_token: str | None = None,
+) -> FastAPI:
+    if experimental_inference is not None and (
+        not experimental_inference_token
+        or len(experimental_inference_token) < 32
+        or not experimental_inference_token.isascii()
+        or not all(char.isalnum() or char in "-_" for char in experimental_inference_token)
+    ):
+        raise ValueError("Experimental inference requires a URL-safe bearer token of at least 32 characters")
     if database_path is None:
         configured_path = os.environ.get("WIFI_AI_SQLITE_PATH")
         database_path = (
@@ -77,11 +92,16 @@ def create_app(database_path: Path | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     application.state.event_repository = repository
+    application.state.experimental_inference = experimental_inference
+    application.state.experimental_inference_token = (
+        experimental_inference_token.encode("ascii") if experimental_inference is not None else None
+    )
     application.add_exception_handler(DatabaseError, database_error_response)
     application.add_exception_handler(InvalidEventError, invalid_event_response)
     application.add_exception_handler(EventNotFound, event_not_found_response)
     application.add_exception_handler(RequestValidationError, validation_error_response)
     application.include_router(router)
+    application.include_router(experimental_router)
     return application
 
 

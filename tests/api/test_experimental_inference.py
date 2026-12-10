@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from src.alerts.rules import AlertPolicy, AnomalyRule, LabelRule, evaluate_alert
 from src.api import inference
 from src.api.inference import ExperimentalInference
+from src.api.predictor_integration import FeatureBatch
 from src.api.main import create_app
 from src.api.predictor_integration import (
     AnomalyMetadata,
@@ -283,3 +284,35 @@ def test_oversized_body_stops_before_predictor_or_storage(
         predictor.predict.assert_not_called()
         insert.assert_not_called()
         assert client.get("/events").json() == []
+
+
+
+def test_replay_event_preparation_is_deterministic_and_does_not_persist(setup):
+    _, predictor, policy, _ = setup
+    metadata = predictor.metadata
+    inference = ExperimentalInference(predictor, expected=metadata, policy=policy)
+    batch = FeatureBatch(
+        schema_version=metadata.feature_schema_version,
+        preprocessing_version=metadata.preprocessing_version,
+        feature_names=("signal",),
+        rows=((1.0,), (2.0,)),
+    )
+
+    events = inference.prepare_replay_events(
+        batch,
+        source="synthetic_replay",
+        replay_id="a" * 32,
+        start_row=7,
+    )
+
+    assert [event.event_id for event in events] == [
+        "replay/" + "a" * 32 + "/7",
+        "replay/" + "a" * 32 + "/8",
+    ]
+    assert [event.predicted_label for event in events] == [
+        "BENIGN_FIXTURE",
+        "ATTACK_FIXTURE",
+    ]
+    assert [event.alert for event in events] == [False, True]
+    assert all(event.source == "synthetic_replay" for event in events)
+    predictor.predict.assert_called_once_with(((1.0,), (2.0,)))

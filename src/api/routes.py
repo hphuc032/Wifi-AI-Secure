@@ -20,6 +20,7 @@ from src.database.repository import (
 
 router = APIRouter()
 MAX_INFERENCE_BODY_BYTES = 2 * 1024 * 1024
+MAX_REPLAY_UPLOAD_BYTES = 1024 * 1024
 
 
 class ExperimentalInferenceRoute(APIRoute):
@@ -27,6 +28,12 @@ class ExperimentalInferenceRoute(APIRoute):
         handle = super().get_route_handler()
 
         async def guarded(request: Request):
+            path = request.url.path.rstrip("/")
+            body_limit = (
+                MAX_REPLAY_UPLOAD_BYTES
+                if path == "/experimental/replays"
+                else MAX_INFERENCE_BODY_BYTES
+            )
             lengths = request.headers.getlist("content-length")
             if lengths:
                 length = lengths[0]
@@ -34,11 +41,13 @@ class ExperimentalInferenceRoute(APIRoute):
                     raise HTTPException(400, "Invalid Content-Length")
                 # Compare decimal strings to avoid converting an unbounded integer.
                 digits = length.lstrip("0")
-                limit = str(MAX_INFERENCE_BODY_BYTES)
+                limit = str(body_limit)
                 if (len(digits), digits) > (len(limit), limit):
                     raise HTTPException(413, "Payload too large")
 
             token = request.app.state.experimental_inference_token
+            if path.startswith("/experimental/replays") and token is None:
+                raise HTTPException(503, "Experimental replay authentication unavailable")
             if token is not None:
                 scheme, _, supplied = request.headers.get("authorization", "").partition(" ")
                 if scheme.lower() != "bearer" or not compare_digest(
@@ -56,7 +65,7 @@ class ExperimentalInferenceRoute(APIRoute):
                 message = await request.receive()
                 if message["type"] == "http.request":
                     received += len(message.get("body", b""))
-                    if received > MAX_INFERENCE_BODY_BYTES:
+                    if received > body_limit:
                         raise HTTPException(413, "Payload too large")
                 return message
 

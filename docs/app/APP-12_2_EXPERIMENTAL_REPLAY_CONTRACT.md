@@ -26,7 +26,7 @@ Shared APP-12.1 limits remain in force unless separately reviewed: 1 MiB maximum
 ### 2.1 Raw CSV
 
 - Mode must be explicitly `raw`.
-- Header must be exactly `feature_00` through `feature_15), in that order.
+- Header must be exactly `feature_00` through `feature_15`, in that order.
 - Exactly 16 feature columns; numeric representation is finite float64/binary64.
 - `axis_16`, labels, and any non-feature columns are forbidden in inference input.
 - Feature Mapping v1.0 must be verified against the supported Zenodo v1-derived AWID3 package. Do not generalize this mapping to arbitrary AWID3 exports.
@@ -93,6 +93,7 @@ Store replay ID, input and preprocessing/model provenance, immutable input check
 - `row_index` (zero-based data-row index; header is excluded)
 - `row_sha256` (SHA-256 of the exact physical CSV data-record bytes, including its line ending when present)
 - `event_id`
+- `batch_start` and `batch_size`, repeated on each row mapping to preserve the exact committed batch boundary for idempotent retry.
 
 Constraints:
 - primary key: `(replay_id, row_index)`
@@ -114,16 +115,17 @@ All new endpoints are experimental and require the configured experimental beare
 
 ### `POST /experimental/replays`
 
-Accept a bounded CSV upload plus an explicit replay manifest containing `input_mode` and the mode-specific schema/preprocessing declarations.
+Accept the raw CSV bytes as `text/csv`. The explicit JSON replay manifest is supplied in `X-Replay-Manifest`; `Idempotency-Key` is a required 32-character lowercase hexadecimal value and is also the stable replay ID. No filesystem path or replacement feature rows are accepted.
 
 - The server computes the CSV SHA-256.
 - Validate the entire file, not just the first yielded batch. APP-12.1's iterator may yield valid batches before a later row fails; exhaust full validation before creating the replay or invoking inference.
 - Verify all trusted mapping, preprocessing-state, and model-bundle metadata.
 - Only after complete validation succeeds, create the replay run and retain the immutable bounded payload for subsequent batch requests.
+- Repeating the create request with the same idempotency key, CSV checksum, row count, mode, source, and manifest returns the existing replay. Reusing the key with different input or provenance returns HTTP 409.
 - Invalid CSV or metadata returns a safe 4xx response and creates no DetectionEvent. Do not invoke the predictor.
 - Return replay ID, checksum, total rows, mode, status, and verified/declaration provenance fields (clearly distinguished).
 
-Implementation note: use a bounded multipart upload if the repository's dependency set supports it; otherwise choose an equally bounded transport. Check for `python-multipart` before adding a new dependency. Never accept a filesystem path from the caller.
+The replay upload body is capped at 1 MiB by the experimental route guard, including streamed requests without a trustworthy Content-Length. The manifest header is capped at 8 KiB.
 
 ### `POST /experimental/replays/{replay_id}/batches`
 
@@ -133,7 +135,9 @@ Request body identifies `start_row` and `row_count`; `row_count` must be 1–256
 - Call the experimental Predictor once for the batch and preserve input/prediction order.
 - Prepare all prediction/event data before opening the write transaction.
 - Commit events, row mappings, and progress atomically.
-- A fully committed batch replayed with the same row hashes returns the existing events.
+- A fully committed batch replayed with the same row hashes and exact original batch boundary returns the existing events.
+- `batch_start` and `batch_size` are persisted with row mappings; a retry with a different or partially overlapping boundary is rejected.
+- After COMPLETED, the staged CSV BLOB is cleared. Since batch requests do not accept replacement CSV bytes, an exact completed-batch retry is resolved from the persisted row mapping and deterministic event IDs.
 - Same `(replay_id, row_index)` with a different row hash returns HTTP 409.
 - A partially overlapping batch is rejected; do not silently mix committed and uncommitted ranges.
 - On a failed batch, return committed row count, failed start row, safe error code, and replay status. Do not expose raw CSV values or internal exception details.
@@ -151,7 +155,7 @@ Suggested states:
 - `FAILED`: failure occurred before any batch was committed; report the error and require an explicit retry/reset policy.
 - `COMPLETED`: every data row has a committed event.
 
-The first attempt processes rows in ascending order. `committed_rows` represents the contiguous committed prefix. A retry uses the same replay ID and starts at the first uncommitted row. Re-submitting an already committed complete batch with matching hashes returns the stored events. A different hash for an existing row key is a conflict. Never deduplicate by feature content: identical observations at different row indexes are distinct events.
+The first attempt processes rows in ascending order. `committed_rows` represents the contiguous committed prefix. A retry uses the same replay ID and starts at the first uncommitted row. Re-submitting an already committed complete batch with matching hashes and its exact original boundary returns the stored events. The create endpoint's idempotency key prevents a client retry after a lost response from creating a second replay run. A different hash for an existing row key is a conflict. Never deduplicate by feature content: identical observations at different row indexes are distinct events.
 
 If the result of a SQLite commit is uncertain, query `replay_event_rows` and verify all row hashes for the batch before deciding whether to retry. Never blindly insert again after an ambiguous commit.
 
@@ -159,12 +163,11 @@ If the result of a SQLite commit is uncertain, query `replay_event_rows` and ver
 
 1. Load the replay and immutable staged CSV.
 2. Parse the requested row range and compute row hashes from original record bytes.
-3. For raw mode, call the verified DATA transform once on the original raw batch. For prepared mode, pass the already-prepared rows unchanged.
-4. Verify the resulting feature names/order/dtype and preprocessing/model checksums at the AI boundary.
-5. Call PredictorAdapter once; require exactly one prediction per input row and preserve order.
-6. Evaluate alert policy and prepare DetectionEvents.
-7. In one SQLite transaction, insert all events, row mappings, and updated replay progress/status.
-8. Return the committed events and progress.
+3. Call the injected replay feature processor to produce a `FeatureBatch`. For raw mode it must call the verified DATA transform once; for prepared mode it must pass the already-prepared rows unchanged. It must never fit/refit.
+4. Call the existing `ExperimentalInference.prepare_replay_events`, which uses PredictorAdapter once, validates output count/order/schema, and applies the existing APP AlertPolicy without writing.
+5. Prepare all deterministic event IDs and replay details before opening the write transaction.
+6. In one SQLite transaction, insert all events, row mappings, and updated replay progress/status.
+7. Return the committed events and progress.
 
 Inference/alert failure before step 7 writes no events for the batch. SQLite failure during step 7 rolls back the whole batch. Earlier committed batches remain available.
 
@@ -195,3 +198,19 @@ Inference/alert failure before step 7 writes no events for the batch. SQLite fai
 - **Tiến Đạt / APP:** implement replay storage/API/UI only against the reviewed DATA/AI manifest; preserve APP-11 and APP-12.1 contracts.
 
 APP-12.2 remains EXPERIMENTAL even after all APP tests pass. G2, G3, and G4 are independent acceptance gates.
+
+
+## 10. APP-12.2 first implementation boundary
+
+The initial API/repository slice uses these typed extension points:
+
+- `ReplayManifestVerifier.verify(manifest) -> VerifiedReplayProvenance`: must independently hash the actual loaded Feature Mapping, preprocessing state, and model artifact/weights. The returned values are compared field-for-field with the manifest. The verified object includes mapping version/checksum, preprocessing format/version/state checksum/fit scope, feature schema version, model name/version, and model artifact SHA-256.
+- `ReplayBatchProcessor.prepare_batch(...)->FeatureBatch`: DATA/AI-owned bridge. It receives the explicit input mode and original parsed rows. Raw mode transforms exactly once; Prepared mode never transforms again. No fitting or refitting is permitted.
+- `ExperimentalInference.prepare_replay_events(...)`: APP-owned prediction/alert preparation. It uses the existing PredictorAdapter and AlertPolicy but performs no persistence.
+- `ReplayRepository.commit_batch(...)`: APP-owned atomic write of DetectionEvents, row mappings, and progress in one `BEGIN IMMEDIATE` transaction.
+
+The replay API fails closed when its verifier, feature processor, or ExperimentalInference instance is unavailable. A verifier mismatch is rejected before a replay run is created. A predictor/feature-preparation failure writes no events for that batch.
+
+The staged CSV is retained while VALIDATED/RUNNING/PARTIAL so retries always read the same immutable bytes. The BLOB is set to NULL in the same transaction that completes the final batch; event mappings and row hashes remain. For a retry after completion, the API accepts only the exact original batch boundary and returns the stored events; the batch endpoint does not accept alternate row data.
+
+`caller_attestation` and `training_source_declared` remain caller declarations. The verifier does not promote them to independent training-source evidence.

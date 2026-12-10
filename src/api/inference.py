@@ -96,3 +96,44 @@ class ExperimentalInference:
                 status = 503 if isinstance(error, DatabaseUnavailable) else 500
                 raise InferenceWriteFailed(status, tuple(item.event_id for item in saved)) from None
         return saved
+
+    def prepare_replay_events(
+        self, batch: FeatureBatch, *, source: str, replay_id: str, start_row: int
+    ) -> list[DetectionEvent]:
+        """Predict and apply APP alert policy without writing; replay repository owns the transaction."""
+        try:
+            predictions = self._adapter.predict(batch)
+        except PredictorInputError:
+            raise PredictorInputError("Invalid replay feature batch") from None
+        except Exception:
+            raise InferenceFailed("Replay prediction failed") from None
+
+        try:
+            prepared = []
+            for offset, prediction in enumerate(predictions):
+                decision = evaluate_alert(prediction, self._policy)
+                prepared.append(CreateDetectionEvent(
+                    event_id=f"replay/{replay_id}/{start_row + offset}",
+                    timestamp=datetime.now(timezone.utc),
+                    source=source,
+                    predicted_label=prediction.predicted_label,
+                    model_name=prediction.model_name,
+                    model_version=prediction.model_version,
+                    confidence=prediction.confidence,
+                    alert=decision.alert,
+                    details={
+                        "inference_mode": "experimental",
+                        "anomaly_score": prediction.anomaly_score,
+                        "classification": {
+                            "reason": decision.classification.reason.value,
+                            "severity": decision.classification.severity,
+                        },
+                        "anomaly": {
+                            "reason": decision.anomaly.reason.value,
+                            "severity": decision.anomaly.severity,
+                        },
+                    },
+                ))
+            return [DetectionEvent.model_validate(item.model_dump()) for item in prepared]
+        except Exception:
+            raise InferenceFailed("Replay alert or event preparation failed") from None

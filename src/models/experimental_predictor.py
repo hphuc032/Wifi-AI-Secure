@@ -2,18 +2,21 @@
 from hashlib import sha256
 from math import isfinite
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 from src.models.feature_fusion_input import FEATURE_NAMES
+from src.models.base import EvaluationProvenance
 from src.training.validation import names, require_sequence
 
 
-def _verified_digest(path, expected):
-    digest = sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+def _verified_bytes(path, expected):
+    content = Path(path).read_bytes()
+    digest = sha256(content.replace(b"\r\n", b"\n")).hexdigest()
     if digest != expected.lower():
         raise ValueError("experimental artifact checksum mismatch")
-    return digest
+    return content, digest
 
 
 class ExperimentalPredictor:
@@ -21,18 +24,30 @@ class ExperimentalPredictor:
 
     @classmethod
     def load(cls, mapping_path, state_path, *, mapping_digest, state_digest,
-             model, model_name, model_version):
+             model, model_name, model_version, model_training_source):
+        """Load trusted experimental artifacts for a caller-attested synthetic fit."""
         from src.data.feature_mapping import FeatureMapping
         from src.data.preprocessing import DataPreprocessor
 
-        mapping_digest = _verified_digest(mapping_path, mapping_digest)
-        state_digest = _verified_digest(state_path, state_digest)
-        mapping = FeatureMapping.load(mapping_path)
-        processor = DataPreprocessor.load(state_path, expected_schema=mapping.to_schema())
-        return cls(mapping, processor, model, model_name, model_version, mapping_digest, state_digest)
+        mapping_bytes, mapping_digest = _verified_bytes(mapping_path, mapping_digest)
+        state_bytes, state_digest = _verified_bytes(state_path, state_digest)
+        # Load the exact verified bytes through DATA's path-based APIs.
+        with TemporaryDirectory() as folder:
+            checked_mapping = Path(folder) / "mapping.json"
+            checked_state = Path(folder) / "state.json"
+            checked_mapping.write_bytes(mapping_bytes)
+            checked_state.write_bytes(state_bytes)
+            mapping = FeatureMapping.load(checked_mapping)
+            processor = DataPreprocessor.load(checked_state, expected_schema=mapping.to_schema())
+        return cls(mapping, processor, model, model_name, model_version, mapping_digest, state_digest,
+                   model_training_source=model_training_source)
 
     def __init__(self, mapping, processor, model, model_name, model_version,
-                 mapping_digest, state_digest):
+                 mapping_digest, state_digest, *, model_training_source):
+        if model_training_source != "synthetic":
+            raise ValueError("experimental predictor requires a synthetic training attestation")
+        if not isinstance(model, EvaluationProvenance):
+            raise ValueError("model must provide fitted evaluation provenance")
         if (mapping.mapping_version != "1.0" or mapping.label_name != "axis_16"
                 or tuple((f.canonical_name, f.dtype) for f in mapping.features)
                 != tuple((name, "float64") for name in FEATURE_NAMES)):
@@ -57,6 +72,13 @@ class ExperimentalPredictor:
         self._processor = processor
         self._identity = names((model_name,), "model name")[0], names((model_version,), "model version")[0]
         self._digests = mapping_digest, state_digest
+        self._model_training_source = model_training_source
+        self._model_provenance = model.evaluation_provenance()
+        if (self._model_provenance.get("model_name") != model_name
+                or type(self._model_provenance.get("seed")) is not int
+                or tuple(self._model_provenance.get("feature_names", ())) != self._columns
+                or tuple(self._model_provenance.get("class_order", ())) != self._model_order):
+            raise ValueError("fitted model provenance does not match predictor metadata")
 
     @property
     def metadata(self):
@@ -71,7 +93,8 @@ class ExperimentalPredictor:
 
     def provenance(self, *, inference_input_source):
         return {
-            **self.metadata, "model_training_source": "synthetic",
+            **self.metadata, "model_training_source": self._model_training_source,
+            "training_source_evidence": "caller_attestation",
             "preprocessing_fit_scope": "EXPERIMENTAL", "inference_input_source": inference_input_source,
             "mapping_version": "1.0", "mapping_sha256_lf": self._digests[0],
             "preprocessing_sha256_lf": self._digests[1], "raw_features": FEATURE_NAMES,
@@ -117,6 +140,8 @@ class ExperimentalPredictor:
             raise ValueError("expected finite float rows matching the transformed schema")
         if not rows:
             return []
+        if self._model.evaluation_provenance() != self._model_provenance:
+            raise ValueError("fitted model provenance changed after binding")
         labels = tuple(self._model.predict(rows))
         if len(labels) != len(rows) or any(label not in self._model_order for label in labels):
             raise ValueError("model output does not match the declared labels or row count")

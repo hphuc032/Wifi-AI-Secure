@@ -1,6 +1,8 @@
 """Integration tests against the DATA and APP code in a combined checkout."""
 from importlib.util import find_spec
+from io import BytesIO
 from pathlib import Path
+from pickle import dumps
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -41,7 +43,7 @@ class ExperimentalIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checksum"):
             ExperimentalPredictor.load(
                 mapping_path, state_path, mapping_digest=MAPPING, state_digest="0" * 64,
-                model=None, model_name="fixture", model_version="1",
+                model=None, model_name="fixture", model_version="1", model_training_source="synthetic",
             )
         mapping = FeatureMapping.load(mapping_path)
         processor = DataPreprocessor.load(state_path, expected_schema=mapping.to_schema())
@@ -63,10 +65,14 @@ class ExperimentalIntegrationTests(unittest.TestCase):
                     model.fit(train, valid, seed=42)
                 else:
                     model.fit(train.features, train.labels, seed=42)
-                predictor = ExperimentalPredictor.load(
-                    mapping_path, state_path, mapping_digest=MAPPING, state_digest=STATE,
-                    model=model, model_name=type(model).__name__, model_version="synthetic-experimental-v1",
-                )
+                load_kwargs = dict(mapping_digest=MAPPING, state_digest=STATE, model=model,
+                                   model_name=model.evaluation_provenance()["model_name"],
+                                   model_version="synthetic-experimental-v1",
+                                   model_training_source="synthetic")
+                for changes in ({"model_training_source": None}, {"model_name": "wrong"}):
+                    with self.assertRaises(ValueError):
+                        ExperimentalPredictor.load(mapping_path, state_path, **(load_kwargs | changes))
+                predictor = ExperimentalPredictor.load(mapping_path, state_path, **load_kwargs)
                 for code, label in enumerate(labels):
                     original, canonical = predictor.decode_data_code(code)
                     self.assertEqual((original, canonical), (str(code), label))
@@ -105,6 +111,10 @@ class ExperimentalIntegrationTests(unittest.TestCase):
                     self.assertEqual(len(predictor.predict_raw(probe[:1],
                                                               feature_names=FEATURE_NAMES)), 1)
                 self.assertEqual(fitted.to_dict(), before)
+                bad_provenance = model.evaluation_provenance() | {"seed": -1}
+                with patch.object(model, "evaluation_provenance", return_value=bad_provenance):
+                    with self.assertRaisesRegex(ValueError, "changed"):
+                        predictor.predict_transformed(prepared)
                 with patch.object(model, "predict", return_value=("unknown",) * len(probe)):
                     with self.assertRaisesRegex(ValueError, "model output"):
                         predictor.predict_transformed(prepared)
@@ -116,6 +126,7 @@ class ExperimentalIntegrationTests(unittest.TestCase):
                 batch = DataPredictorBridge(mapping_path, expected=metadata, mode="technical").prepare(prepared)
                 validated = PredictorAdapter(predictor, expected=metadata).predict(batch)
                 self.assertEqual([record.model_dump(exclude_none=True) for record in validated], records)
+                self.check_batch_parity(predictor, model, fitted, mapping_path, metadata)
                 policy = AlertPolicy(model_name=metadata.model_name, model_version=metadata.model_version,
                                      known_labels=labels, confidence_calibrated=False, label_rules=(),
                                      anomaly_rule=None)
@@ -140,3 +151,54 @@ class ExperimentalIntegrationTests(unittest.TestCase):
                                             for event in events))
                         self.assertEqual({e["event_id"]: e for e in events},
                                          {e["event_id"]: e for e in client.get("/events").json()})
+
+    def check_batch_parity(self, predictor, model, processor, mapping_path, metadata):
+        from src.api.data_predictor_bridge import DataPredictorBridge
+        from src.api.predictor_integration import PredictorAdapter
+
+        schema = tuple((name, "float") for name in FEATURE_NAMES)
+        adapter = PredictorAdapter(predictor, expected=metadata)
+        bridge = DataPredictorBridge(mapping_path, expected=metadata, mode="technical")
+        fixture = np.random.default_rng(81).uniform(0.1, 0.8, (1024, 16))
+        fitted = processor.to_dict()
+        # Compare in-memory state only. There is no deserialization.
+        before = dumps(model._model) if not isinstance(model, FeedForward) else {
+            key: value.detach().clone() for key, value in model._model.state_dict().items()
+        }
+        for size in (0, 1, 16, 255, 256, 257, 1024):
+            with self.subTest(batch_size=size):
+                raw = fixture[:size]
+                if size and find_spec("src.app.csv_replay"):
+                    from src.app.csv_replay import iter_validated_csv_batches
+
+                    lines = [",".join(FEATURE_NAMES), *(",".join(map(repr, row))
+                             for row in raw.tolist())]
+                    stream = BytesIO(("\n".join(lines) + "\n").encode())
+                    chunks = list(iter_validated_csv_batches(stream, schema))
+                    self.assertEqual(tuple(row for chunk in chunks for row in chunk),
+                                     tuple(map(tuple, raw.tolist())))
+                else:
+                    chunks = [raw[i:i + 256] for i in range(0, size, 256)]
+                with (patch.object(processor, "fit", side_effect=AssertionError("refit")),
+                      patch.object(processor, "fit_transform", create=True,
+                                   side_effect=AssertionError("fit_transform")),
+                      patch.object(processor, "transform", wraps=processor.transform) as transform):
+                    full = predictor.predict_raw(raw, feature_names=FEATURE_NAMES)
+                    transform.assert_called_once()
+                    prepared = processor.transform(raw, feature_names=FEATURE_NAMES)
+                    transform.reset_mock()
+                    direct = [event.model_dump(exclude_none=True)
+                              for event in adapter.predict(bridge.prepare(prepared))]
+                    transform.assert_not_called()
+                    chunked = [record for chunk in chunks for record in predictor.predict_raw(
+                        np.array(chunk, dtype=np.float64), feature_names=FEATURE_NAMES)]
+                    self.assertEqual(transform.call_count, len(chunks))
+                self.assertEqual(len(full), size)
+                self.assertEqual(full, direct)
+                self.assertEqual(full, chunked)
+        self.assertEqual(processor.to_dict(), fitted)
+        if isinstance(model, FeedForward):
+            for key, tensor in model._model.state_dict().items():
+                self.assertTrue(tensor.equal(before[key]))
+        else:
+            self.assertEqual(dumps(model._model), before)

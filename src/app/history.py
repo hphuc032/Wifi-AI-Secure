@@ -45,44 +45,68 @@ def fetch_history_page(
     return events
 
 
-def render_history() -> None:
+def _load_page(
+    limit: int, offset: int, label: str | None, alert: bool | None
+) -> list[DetectionEvent] | None:
+    try:
+        with st.spinner("Đang tải sự kiện đã lưu…"):
+            return fetch_history_page(limit, offset, label, alert)
+    except httpx.TimeoutException:
+        st.error("API lịch sử phản hồi quá thời gian chờ.")
+    except httpx.HTTPStatusError as error:
+        st.error(f"API lịch sử trả lỗi HTTP {error.response.status_code}.")
+    except (httpx.RequestError, httpx.InvalidURL):
+        st.error("Không kết nối được API lịch sử. Kiểm tra địa chỉ API và thử lại.")
+    except (ValueError, OverflowError, RecursionError):
+        st.error("API lịch sử trả dữ liệu không hợp lệ.")
+    return None
+
+
+def render_recent_events() -> None:
+    st.subheader("Sự kiện đã lưu gần đây")
+    st.caption("Tối đa 10 sự kiện gần nhất. Xem Detection History để duyệt thêm.")
+    events = _load_page(10, 0, None, None)
+    if events is None:
+        return
+    if not events:
+        st.info("Chưa có sự kiện nào trong cơ sở dữ liệu.")
+        return
+    render_event_table(events, persisted=True)
+
+
+def render_history(*, view_key: str = "history", heading: str | None = None) -> None:
+    if heading:
+        st.subheader(heading)
     st.info(
         "Dữ liệu đã lưu qua API · Có thể bao gồm sự kiện MOCK / DEMO hoặc tổng hợp. "
         "Xem trường source để biết nguồn được khai báo."
     )
     label_column, alert_column, size_column = st.columns(3)
-    label = label_column.text_input("Nhãn dự đoán (khớp chính xác)")
+    label = label_column.text_input("Nhãn dự đoán (khớp chính xác)", key=f"{view_key}_label")
     label = label if label.strip() else None
-    alert = ALERT_OPTIONS[alert_column.selectbox("Trạng thái cảnh báo", list(ALERT_OPTIONS))]
-    page_size = size_column.selectbox("Sự kiện mỗi trang", PAGE_SIZES)
+    alert = ALERT_OPTIONS[alert_column.selectbox(
+        "Trạng thái cảnh báo", list(ALERT_OPTIONS), key=f"{view_key}_alert"
+    )]
+    page_size = size_column.selectbox("Sự kiện mỗi trang", PAGE_SIZES, key=f"{view_key}_size")
 
     filters = (label, alert, page_size)
-    if st.session_state.get("history_filters") != filters:
-        st.session_state.history_filters = filters
-        st.session_state.history_page = 0
-    page = st.session_state.history_page
+    filters_key = f"{view_key}_filters"
+    page_key = f"{view_key}_page"
+    if st.session_state.get(filters_key) != filters:
+        st.session_state[filters_key] = filters
+        st.session_state[page_key] = 0
+    page = st.session_state[page_key]
 
-    try:
-        # One extra row identifies a following page without a separate count.
-        events = fetch_history_page(page_size + 1, page * page_size, label, alert)
-    except httpx.TimeoutException:
-        st.error("API lịch sử phản hồi quá thời gian chờ.")
-        return
-    except httpx.HTTPStatusError as error:
-        st.error(f"API lịch sử trả lỗi HTTP {error.response.status_code}.")
-        return
-    except (httpx.RequestError, httpx.InvalidURL):
-        st.error("Không kết nối được API lịch sử. Kiểm tra địa chỉ API và thử lại.")
-        return
-    except (ValueError, OverflowError, RecursionError):
-        st.error("API lịch sử trả dữ liệu không hợp lệ.")
+    # One extra row identifies a following page without a separate count.
+    events = _load_page(page_size + 1, page * page_size, label, alert)
+    if events is None:
         return
 
     previous, position, following = st.columns(3)
-    previous.button("Trang trước", disabled=page == 0, on_click=_change_page, args=(-1,))
+    previous.button("Trang trước", disabled=page == 0, on_click=_change_page, args=(page_key, -1))
     position.caption(f"Trang {page + 1}")
     following.button(
-        "Trang sau", disabled=len(events) <= page_size, on_click=_change_page, args=(1,)
+        "Trang sau", disabled=len(events) <= page_size, on_click=_change_page, args=(page_key, 1)
     )
     if not events:
         if page:
@@ -94,13 +118,13 @@ def render_history() -> None:
         return
 
     visible = {event.event_id: event for event in events[:page_size]}
-    render_event_table(list(visible.values()))
+    render_event_table(list(visible.values()), persisted=True)
     selected = st.selectbox(
-        "Chi tiết sự kiện", list(visible), index=None, key=f"history_detail_{filters!r}_{page}"
+        "Chi tiết sự kiện", list(visible), index=None, key=f"{view_key}_detail_{filters!r}_{page}"
     )
     if selected is not None:
         st.json(visible[selected].model_dump(mode="json"))
 
 
-def _change_page(delta: int) -> None:
-    st.session_state.history_page += delta
+def _change_page(page_key: str, delta: int) -> None:
+    st.session_state[page_key] += delta

@@ -29,10 +29,11 @@ def event_payload(index, *, alert=True):
 
 
 def open_alerts(monkeypatch):
-    app = AppTest.from_file(str(APP_PATH), default_timeout=10).run()
+    app = AppTest.from_file(str(APP_PATH), default_timeout=10)
     mock_loader = Mock(side_effect=AssertionError("Alert Management must only read persisted data"))
     monkeypatch.setattr("src.app.mock_events.load_mock_events", mock_loader)
-    app.sidebar.radio[0].set_value("Alert Management").run()
+    app.session_state["dashboard_page"] = "Alert Management"
+    app.run()
     assert not app.exception
     mock_loader.assert_not_called()
     return app

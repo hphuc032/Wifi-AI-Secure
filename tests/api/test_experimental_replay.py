@@ -214,6 +214,11 @@ def test_batch_failure_is_partial_and_retry_keeps_previous_batch(tmp_path):
             headers=AUTH,
         )
         assert failed.status_code == 500
+        failure = failed.json()["detail"]
+        assert failure["status"] == "PARTIAL"
+        assert failure["committed_rows"] == 256
+        assert failure["failed_start_row"] == 256
+        assert failure["error_code"] == "PREDICTOR_FAILED"
         status = client.get(f"/experimental/replays/{replay_id}", headers=AUTH).json()
         assert status["status"] == "PARTIAL"
         assert status["committed_rows"] == 256
@@ -269,3 +274,21 @@ def test_create_retry_uses_same_idempotency_key_and_rejects_changed_input(tmp_pa
         assert conflict.status_code == 409
         assert processor.calls == []
         assert client.get("/events").json() == []
+
+
+
+def test_prepared_mode_is_explicitly_passed_to_feature_processor(tmp_path):
+    app, _, processor = configured_app(tmp_path)
+    with TestClient(app) as client:
+        created = create_replay(
+            client, csv_payload(1), declared=manifest("prepared"), idempotency_key="e" * 32
+        )
+        assert created.status_code == 201, created.text
+        replay_id = created.json()["replay_id"]
+        response = client.post(
+            f"/experimental/replays/{replay_id}/batches",
+            json={"start_row": 0, "row_count": 1},
+            headers=AUTH,
+        )
+        assert response.status_code == 200, response.text
+        assert processor.calls[0][2] == "prepared"

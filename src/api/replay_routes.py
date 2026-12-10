@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, m
 from src.api.predictor_integration import FeatureBatch
 from src.api.schemas import CreateDetectionEvent, DetectionEvent, NonBlankString
 from src.app.csv_replay import CsvLimits, CsvValidationError, iter_validated_csv_batches
-from src.database.repository import DatabaseError
+from src.database.repository import DatabaseError, DatabaseUnavailable
 from src.database.replay_repository import (
     ReplayConflict,
     ReplayNotFound,
@@ -419,10 +419,24 @@ def replay_experimental_batch(
         ]
     except Exception:
         try:
-            repository.mark_batch_failure(replay_id, payload.start_row, "PREDICTOR_FAILED")
+            failed = repository.mark_batch_failure(
+                replay_id, payload.start_row, "PREDICTOR_FAILED"
+            )
         except Exception:
-            pass
-        raise HTTPException(500, "Experimental replay batch failed") from None
+            failed = None
+        detail = {
+            "message": "Experimental replay batch failed",
+            "replay_id": replay_id,
+            "failed_start_row": payload.start_row,
+            "error_code": "PREDICTOR_FAILED",
+        }
+        if failed is not None:
+            detail.update({
+                "status": failed["status"],
+                "committed_rows": failed["committed_rows"],
+                "total_rows": failed["total_rows"],
+            })
+        raise HTTPException(500, detail) from None
 
     try:
         saved, current = repository.commit_batch(
@@ -435,12 +449,25 @@ def replay_experimental_batch(
         raise HTTPException(404, "Replay not found") from None
     except ReplayConflict as error:
         raise HTTPException(409, str(error)) from None
-    except DatabaseError:
+    except DatabaseError as error:
         try:
-            repository.mark_batch_failure(replay_id, payload.start_row, "SQLITE_WRITE_FAILED")
+            failed = repository.mark_batch_failure(
+                replay_id, payload.start_row, "SQLITE_WRITE_FAILED"
+            )
         except Exception:
-            pass
-        raise
+            failed = None
+        if failed is None:
+            raise
+        status_code = 503 if isinstance(error, DatabaseUnavailable) else 500
+        raise HTTPException(status_code, {
+            "message": "Experimental replay batch write failed",
+            "replay_id": replay_id,
+            "status": failed["status"],
+            "committed_rows": failed["committed_rows"],
+            "total_rows": failed["total_rows"],
+            "failed_start_row": payload.start_row,
+            "error_code": "SQLITE_WRITE_FAILED",
+        }) from None
 
     return ReplayBatchResponse(
         replay_id=replay_id,

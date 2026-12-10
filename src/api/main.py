@@ -107,7 +107,7 @@ def create_app(
     application.state.experimental_replay_verifier = experimental_replay_verifier
     application.state.experimental_replay_processor = experimental_replay_processor
     application.state.experimental_inference_token = (
-        experimental_inference_token.encode("ascii") if experimental_inference_token is not None else None
+        experimental_inference_token.encode("ascii") if requires_experimental_token else None
     )
     application.add_exception_handler(DatabaseError, database_error_response)
     application.add_exception_handler(InvalidEventError, invalid_event_response)

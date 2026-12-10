@@ -30,7 +30,7 @@ replay_router = APIRouter(route_class=ExperimentalInferenceRoute)
 class ReplayFeatureColumn(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     name: NonBlankString
-    dtype: Literal["float", "int"]
+    dtype: Literal["float64"]
 
 
 class ReplayManifest(BaseModel):
@@ -57,7 +57,7 @@ class ReplayManifest(BaseModel):
     @model_validator(mode="after")
     def validate_feature_contract(self) -> "ReplayManifest":
         actual = tuple((column.name, column.dtype) for column in self.feature_columns)
-        expected = tuple((name, "float") for name in _FEATURE_NAMES)
+        expected = tuple((name, "float64") for name in _FEATURE_NAMES)
         if actual != expected:
             raise ValueError("Replay manifest must declare feature_00 through feature_15 as float")
         if self.feature_mapping_version != "1.0" or self.feature_schema_version != "1.0":
@@ -157,7 +157,7 @@ def _manifest_from_header(value: str) -> ReplayManifest:
 
 
 def _csv_schema(manifest: ReplayManifest) -> tuple[tuple[str, str], ...]:
-    return tuple((column.name, column.dtype) for column in manifest.feature_columns)
+    return tuple((column.name, "float") for column in manifest.feature_columns)
 
 
 def _validate_complete_csv(payload: bytes, manifest: ReplayManifest) -> int:

@@ -27,7 +27,7 @@ Shared APP-12.1 limits remain in force unless separately reviewed: 1 MiB maximum
 
 - Mode must be explicitly `raw`.
 - Header must be exactly `feature_00` through `feature_15`, in that order.
-- Exactly 16 feature columns; numeric representation is finite float64/binary64.
+- Exactly 16 feature columns; the declared CSV dtype is `float64` and every parsed value must be finite.
 - `axis_16`, labels, and any non-feature columns are forbidden in inference input.
 - Feature Mapping v1.0 must be verified against the supported Zenodo v1-derived AWID3 package. Do not generalize this mapping to arbitrary AWID3 exports.
 - The mapping version and SHA-256 must match the trusted DATA mapping supplied/reviewed by Hoàng Phúc.
@@ -38,7 +38,7 @@ Shared APP-12.1 limits remain in force unless separately reviewed: 1 MiB maximum
 
 - Mode must be explicitly `prepared`.
 - Feature names, order, dtype, and schema version must match the verified preprocessing state.
-- The manifest must declare feature mapping version/checksum, preprocessing format version, preprocessing state SHA-256, and fit-scope metadata.
+- The manifest must declare feature mapping version/checksum, preprocessing format version, preprocessing state SHA-256, fit-scope metadata, and the exact `float64` feature dtype.
 - The declared state checksum and metadata must match the actual trusted state loaded for the predictor.
 - Do not run DATA transform again. Prepared rows go directly to the predictor boundary after validation.
 - The current state is EXPERIMENTAL. Its fit scope must be reported as declared by the verified state metadata; it must not be described as official Train-only.

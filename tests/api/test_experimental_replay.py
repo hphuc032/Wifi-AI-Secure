@@ -21,7 +21,7 @@ def manifest(mode="raw"):
         "input_source": "zenodo_v1_fixture",
         "input_mode": mode,
         "feature_schema_version": "1.0",
-        "feature_columns": [{"name": name, "dtype": "float"} for name in FEATURES],
+        "feature_columns": [{"name": name, "dtype": "float64"} for name in FEATURES],
         "feature_mapping_version": "1.0",
         "feature_mapping_sha256": MAPPING_SHA,
         "preprocessing_format_version": 2,

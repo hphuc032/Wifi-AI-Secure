@@ -8,7 +8,7 @@ from collections import Counter
 from collections.abc import Mapping
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
-from itertools import islice
+from itertools import islice, tee
 from numbers import Real
 from pathlib import Path
 
@@ -136,7 +136,13 @@ def _rows(data, expected, feature_names):
             raise ValueError("Expected a two-dimensional matrix with schema feature count")
     if names is not None:
         _check_names(names, expected)
-    for row in data:
+    if isinstance(data, (Mapping, str, bytes)):
+        raise ValueError("Expected a row iterable, matrix or DataFrame")
+    try:
+        iterator = iter(data)
+    except TypeError as error:
+        raise ValueError("Expected a row iterable, matrix or DataFrame") from error
+    for row in iterator:
         if isinstance(row, Mapping):
             _check_names(tuple(row), expected)
             yield row
@@ -151,6 +157,17 @@ def _rows(data, expected, feature_names):
 
 def _new_counts():
     return {key: Counter() for key in ("missing", "nan", "invalid", "imputed", "unknown_category")}
+
+
+def _median(values):
+    middle = statistics.median(values)
+    if math.isfinite(middle):
+        return middle
+    # An overflowing sum of two finite central values has operands of the same sign.
+    ordered = sorted(values)
+    upper = len(ordered) // 2
+    left, right = ordered[upper - 1:upper + 1]
+    return left + (right - left) / 2
 
 
 def _quality(counts, input_rows, output_rows, feature_names):
@@ -277,7 +294,7 @@ class DataPreprocessor:
             elif not summary.count:
                 raise ValueError(f"No observed Train values for {name!r}; use constant imputation")
             else:
-                fill = summary.mean if strategy == "mean" else statistics.median(summary.values)
+                fill = summary.mean if strategy == "mean" else _median(summary.values)
             minimum = summary.minimum
             maximum = summary.maximum
             if summary.count < row_count:
@@ -314,14 +331,16 @@ class DataPreprocessor:
 
     def fit_transform(self, X_train, *, feature_names=None, split="train", fit_scope="TRAIN_ONLY"):
         """Fit and transform one input, buffering rows to support one-shot iterators."""
-        rows = list(_rows(X_train, self.schema.feature_names, feature_names))
-        return self.fit(rows, split=split, fit_scope=fit_scope).transform(rows)
+        train, replay = tee(_rows(X_train, self.schema.feature_names, feature_names))
+        return self.fit(train, split=split, fit_scope=fit_scope).transform(replay)
 
     def transform_records(self, records):
         """Transform cleaned records, retaining labels and provenance in row order."""
         records = tuple(records)
         labels = tuple(record.label for record in records)
-        if self.schema.label_column and any(label is None or label == "" for label in labels):
+        if self.schema.label_column and any(
+            label is None or isinstance(label, str) and not label.strip() for label in labels
+        ):
             raise ValueError(f"Missing label for {self.schema.label_column!r}")
         return LabeledTransformResult(
             self.transform(record.features for record in records),

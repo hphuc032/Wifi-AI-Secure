@@ -130,3 +130,9 @@ lineage xác minh, dùng `DatasetSplitter`, `save_manifest` và
 `fit_train_state` theo [chiến lược DATA-06](../../docs/data/DATA_SPLIT_STRATEGY.md).
 Đặt `WIFI_ZENODO_ROOT` trước khi chạy `python -m pytest tests/data -v`
 để bật smoke test trên PKL thật.
+
+## DATA-11 Kiểm thử trường hợp biên
+
+Xem [phạm vi kiểm thử, xử lý lỗi và lệnh tái lập](../../docs/data/DATA11_EDGE_CASE_TESTS.md)
+cho loader CSV, schema, cleaning và preprocessing. Test OOD đo hành vi
+transform trên đầu vào khác Train, không gán điểm hay nhãn OOD.

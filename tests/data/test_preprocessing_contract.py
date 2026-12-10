@@ -215,3 +215,68 @@ def test_batch_results_are_invariant_and_streamed():
         assert total == 17000
     assert proc.transform([]).statistics["output_rows"] == 0
     assert list(proc.transform_batches([])) == []
+
+
+@pytest.mark.parametrize("size", [0, -1, True, 1.5, "1"])
+def test_transform_batches_rejects_invalid_sizes(size):
+    proc = DataPreprocessor(SCHEMA).fit(TRAIN)
+    with pytest.raises(ValueError, match="positive integer"):
+        list(proc.transform_batches(iter(TRAIN), size))
+
+
+def test_extreme_ood_values_have_no_clipping_or_mutation(tmp_path):
+    proc = DataPreprocessor(SCHEMA, PreprocessingConfig(scaling="min_max", unknown_category="ignore")).fit(TRAIN)
+    rows = [{"length": value, "protocol": "novel"} for value in (1e308, -1e308)]
+    original = [row.copy() for row in rows]
+    state = proc.to_dict()
+    expected = proc.transform(rows)
+    assert expected.feature_names == SCHEMA.feature_names
+    assert expected.matrix[0][0] == 1e308 / 8 and expected.matrix[1][0] == -1e308 / 8
+    assert expected.statistics["unknown_category"] == 2
+    assert expected.statistics["invalid"] == 0
+    assert [item.matrix[0] for item in proc.transform_batches(iter(rows), 1)] == expected.matrix
+    assert proc.transform([rows[0]]).matrix == expected.matrix[:1]
+    path = tmp_path / "ood-state.json"
+    proc.save(path)
+    assert DataPreprocessor.load(path, expected_schema=SCHEMA).transform(iter(rows)) == expected
+    assert proc.to_dict() == state and rows == original
+
+
+def test_failed_ood_transforms_leave_state_and_later_calls_intact():
+    proc = DataPreprocessor(SCHEMA, PreprocessingConfig(scaling="min_max")).fit([
+        {"length": 0.0, "protocol": "A"}, {"length": 1e-300, "protocol": "A"},
+    ])
+    before = proc.to_dict()
+    for values, message in [
+        ({"length": 1e308, "protocol": "A"}, "Nonfinite transformed"),
+        ({"length": 0.0, "protocol": "unseen"}, "Unknown category"),
+        ({"length": 0.0, "protocol": 42}, "Invalid categorical"),
+    ]:
+        stream = proc.transform_batches(iter([{"length": 0.0, "protocol": "A"}, values]), 1)
+        assert next(stream).matrix == [[0.0, 1]]
+        with pytest.raises(ValueError, match=message):
+            next(stream)
+        assert proc.to_dict() == before
+    assert proc.transform([{"length": 1e-300, "protocol": "A"}]).matrix == [[1.0, 1]]
+
+
+@pytest.mark.parametrize(("label", "message"), [("   ", "Missing label"), ("unknown", "Unknown value")])
+def test_bad_labels_do_not_return_labeled_results(label, message):
+    proc = DataPreprocessor(SCHEMA).fit(TRAIN)
+    state = proc.to_dict()
+    with pytest.raises(ValueError, match=message):
+        proc.transform_records([CleanRecord(TRAIN[0], label, Provenance("fixture.csv", 2))])
+    assert proc.to_dict() == state
+
+
+def test_preprocessing_state_bad_category_dictionary_is_rejected_and_released(tmp_path):
+    proc = DataPreprocessor(SCHEMA).fit(TRAIN)
+    state = proc.to_dict()
+    state["categories"]["protocol"] = [None, "A", "A"]
+    path = tmp_path / "malformed-state.json"
+    path.write_text(json.dumps(state), encoding="utf-8")
+    with pytest.raises(ValueError, match="category mapping"):
+        DataPreprocessor.load(path)
+    path.unlink()
+    proc.save(path)
+    assert DataPreprocessor.load(path).transform(TRAIN) == proc.transform(TRAIN)

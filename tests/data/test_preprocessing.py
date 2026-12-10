@@ -71,3 +71,46 @@ def test_synthetic_csv_to_matrix(tmp_path):
     y = [schema.encode_label(record.label) for record in cleaned]
     assert y == [0, 1]
     assert DataPreprocessor(schema).fit(X).transform(X).matrix == [[1, 1], [3, 0]]
+
+
+@pytest.mark.parametrize("strategy", ["mean", "median"])
+def test_all_missing_fit_can_recover_without_retaining_partial_state(strategy):
+    proc = DataPreprocessor(SCHEMA, PreprocessingConfig(numeric_missing=strategy))
+    with pytest.raises(ValueError, match="No observed Train"):
+        proc.fit([{"n": None, "cat": "discard-me"}])
+    with pytest.raises(ValueError, match="No fitted state"):
+        proc.to_dict()
+    proc.fit([{"n": 4, "cat": "clean"}])
+    assert proc.to_dict()["categories"]["cat"] == [None, "clean"]
+    assert proc.transform([{"n": None, "cat": "clean"}]).matrix == [[4, 1]]
+
+
+def test_all_missing_with_explicit_constant_and_finite_extreme_median():
+    rows = [{"n": None, "cat": None}, {"n": None, "cat": None}]
+    proc = DataPreprocessor(SCHEMA, PreprocessingConfig(numeric_missing="constant", numeric_constant=-9))
+    assert proc.fit_transform(iter(rows)).matrix == [[-9, 0], [-9, 0]]
+    median = DataPreprocessor(SCHEMA, PreprocessingConfig(numeric_missing="median"))
+    median.fit([{"n": value, "cat": None} for value in (1e308, 1.2e308)])
+    assert median.transform([{"n": None, "cat": None}]).matrix[0][0] == pytest.approx(1.1e308)
+
+
+@pytest.mark.parametrize("invalid", [None, 2, "", b"", {}])
+def test_invalid_transform_container_is_not_an_empty_dataset(invalid):
+    proc = DataPreprocessor(SCHEMA).fit([{"n": 4, "cat": "ok"}])
+    state = proc.to_dict()
+    with pytest.raises(ValueError, match="row iterable"):
+        proc.transform(invalid)
+    assert proc.to_dict() == state
+
+
+def test_ineligible_fit_transform_leaves_generator_unconsumed():
+    def invalid():
+        pytest.fail("Rejected fit must not consume the input iterator")
+        yield {}
+
+    proc = DataPreprocessor(SCHEMA)
+    with pytest.raises(ValueError, match="split='train'"):
+        proc.fit_transform(invalid(), split="validation")
+    proc.fit([{"n": 4, "cat": "ok"}])
+    with pytest.raises(ValueError, match="already fitted"):
+        proc.fit_transform(invalid())

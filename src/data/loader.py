@@ -28,8 +28,8 @@ def iter_csv_batches(dataset_path, schema: FeatureSchema | None = None, chunk_si
                      encoding=None, *, dataset_source=None, dataset_version=None,
                      capture_ids=None):
     """Yield lists of records. Row numbers are starting physical lines, including the header."""
-    if chunk_size < 1:
-        raise ValueError("chunk_size must be positive")
+    if type(chunk_size) is not int or chunk_size < 1:
+        raise ValueError("chunk_size must be a positive integer")
     path = Path(dataset_path)
     if path.is_file() and path.suffix.lower() == ".csv":
         root, paths = path.parent, [path]

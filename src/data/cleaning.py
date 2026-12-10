@@ -61,6 +61,9 @@ def clean_batch(records, config: CleaningConfig):
             schema.validate_columns(raw)
         except ValueError as error:
             raise ValueError(f"{location}: {error}") from error
+        for name, value in raw.items():
+            if not isinstance(value, str):
+                raise ValueError(f"{location}: expected text in column {name!r}")
         key = tuple(raw.values())
         duplicate = key in seen
         duplicate_count += duplicate

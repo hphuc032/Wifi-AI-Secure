@@ -2,6 +2,7 @@
 import streamlit as st
 
 from src.app.alerts import render_alerts
+from src.app.csv_replay_view import render_csv_replay
 from src.app.dashboard_metrics import render_persisted_metrics
 from src.app.dashboard_views import render_attack_history, render_detection, render_evaluation
 from src.app.history import render_history, render_recent_events
@@ -25,6 +26,7 @@ page = st.sidebar.radio(
         "Attack History",
         "Detection History",
         "Alert Management",
+        "CSV Offline",
     ],
     key="dashboard_page",
 )
@@ -76,3 +78,6 @@ elif page == "Detection History":
 
 elif page == "Alert Management":
     render_alerts()
+
+elif page == "CSV Offline":
+    render_csv_replay()

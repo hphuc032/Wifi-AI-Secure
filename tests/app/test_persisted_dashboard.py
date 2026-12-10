@@ -8,7 +8,7 @@ from streamlit.testing.v1 import AppTest
 
 from src.api.main import create_app
 from src.api.schemas import DetectionEvent
-from src.app import event_table
+from src.app import dashboard_metrics, event_table
 
 
 APP_PATH = Path(__file__).resolve().parents[2] / "src/app/main.py"
@@ -41,6 +41,7 @@ def open_dashboard(page):
     "page", (*SELECTOR_PAGES, "Model Evaluation", "Detection History", "Alert Management")
 )
 def test_source_selector_only_on_supported_pages(monkeypatch, page):
+    monkeypatch.setattr(dashboard_metrics, "render_persisted_metrics", lambda: None)
     monkeypatch.setattr("src.app.history.fetch_history_page", lambda *args: [])
     monkeypatch.setattr("src.app.alerts.fetch_history_page", lambda *args: [])
     app = open_dashboard(page)
@@ -56,9 +57,12 @@ def test_dashboard_reads_persisted_sqlite_event(monkeypatch, tmp_path, page):
         assert api.post("/events", json=PERSISTED_EVENT).status_code == 201
         requests = []
 
-        def get(url, *, params, timeout):
-            assert url.endswith("/events")
+        def get(url, *, timeout, params=None):
             assert timeout == 5.0
+            if url.endswith("/dashboard/event-summary"):
+                assert page == "Tổng quan"
+                return api.get("/dashboard/event-summary")
+            assert url.endswith("/events")
             requests.append(params)
             return api.get("/events", params=params)
 
@@ -74,7 +78,10 @@ def test_dashboard_reads_persisted_sqlite_event(monkeypatch, tmp_path, page):
         assert row["classification_severity"] == "fixture-label-severity"
         assert row["anomaly_severity"] == "fixture-anomaly-severity"
         assert row["display_mode"] == "EXPERIMENTAL (khai báo)"
-        assert not app.metric
+        if page == "Tổng quan":
+            assert {metric.label: metric.value for metric in app.metric}["Total Events"] == "1"
+        else:
+            assert not app.metric
 
         if page != "Tổng quan":
             app.text_input[0].set_value("FIXTURE_ATTACK")
@@ -85,6 +92,7 @@ def test_dashboard_reads_persisted_sqlite_event(monkeypatch, tmp_path, page):
 
 
 def test_mock_selection_survives_visiting_persisted_only_page(monkeypatch):
+    monkeypatch.setattr(dashboard_metrics, "render_persisted_metrics", lambda: None)
     fetch = Mock(return_value=[])
     monkeypatch.setattr("src.app.history.fetch_history_page", fetch)
     app = open_dashboard("Tổng quan")

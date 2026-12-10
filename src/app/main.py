@@ -2,6 +2,7 @@
 import streamlit as st
 
 from src.app.alerts import render_alerts
+from src.app.dashboard_metrics import render_persisted_metrics
 from src.app.dashboard_views import render_attack_history, render_detection, render_evaluation
 from src.app.history import render_history, render_recent_events
 from src.app.mock_dashboard import render_mock_overview
@@ -52,6 +53,7 @@ if page == "Tổng quan":
     if mode == "MOCK / DEMO":
         render_mock_overview(load_mock_events())
     else:
+        render_persisted_metrics()
         render_recent_events()
 
 elif page == "AI Detection":

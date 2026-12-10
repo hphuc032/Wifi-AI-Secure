@@ -10,8 +10,10 @@ APP_PATH = Path(__file__).resolve().parents[2] / "src" / "app" / "main.py"
 
 
 def open_page(page: str) -> AppTest:
-    app = AppTest.from_file(str(APP_PATH), default_timeout=10).run()
-    app.sidebar.radio[0].set_value(page).run()
+    app = AppTest.from_file(str(APP_PATH), default_timeout=10)
+    app.session_state["dashboard_source"] = "MOCK / DEMO"
+    app.session_state["dashboard_page"] = page
+    app.run()
     assert not app.exception
     assert app.title[0].value == page
     return app

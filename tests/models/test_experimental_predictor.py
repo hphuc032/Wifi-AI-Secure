@@ -1,0 +1,142 @@
+"""Integration tests against the DATA and APP code in a combined checkout."""
+from importlib.util import find_spec
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+from src.models.experimental_predictor import ExperimentalPredictor
+from src.models.feature_fusion_input import FEATURE_NAMES, read_normalized_mapping
+from src.models.feedforward import FeedForward, FeedForwardConfig
+from src.models.random_forest import RandomForest
+from src.models.xgboost_classifier import XGBoost
+from src.training.validation import Split
+
+
+ARTIFACTS = Path(__file__).resolve().parents[2] / "data/processed/awid3_feature_fusion"
+MAPPING = "eb5f6d9095ab56f5c6a8308bd27c42b60727ad2e028238b2a63814ee0459ad6c"
+STATE = "18301043631bbb027efeec0283a73233a021a1e3246c456f9b1064a26cc80516"
+
+
+@unittest.skipUnless((ARTIFACTS / "feature_mapping.json").is_file() and find_spec("src.api"),
+                     "requires the combined DATA–AI–APP snapshot")
+class ExperimentalIntegrationTests(unittest.TestCase):
+    def test_official_artifacts_models_and_app(self):
+        from fastapi.testclient import TestClient
+
+        from src.alerts.rules import AlertPolicy
+        from src.api.data_predictor_bridge import DataPredictorBridge
+        from src.api.inference import ExperimentalInference
+        from src.api.main import create_app
+        from src.api.predictor_integration import PredictorAdapter, PredictorMetadata
+        from src.data.feature_mapping import FeatureMapping
+        from src.data.preprocessing import DataPreprocessor
+
+        mapping_path = ARTIFACTS / "feature_mapping.json"
+        state_path = ARTIFACTS / "preprocessing_state.experimental.json"
+        with self.assertRaisesRegex(ValueError, "mapping fields"):
+            read_normalized_mapping(mapping_path)
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            ExperimentalPredictor.load(
+                mapping_path, state_path, mapping_digest=MAPPING, state_digest="0" * 64,
+                model=None, model_name="fixture", model_version="1",
+            )
+        mapping = FeatureMapping.load(mapping_path)
+        processor = DataPreprocessor.load(state_path, expected_schema=mapping.to_schema())
+        columns = tuple(processor.to_dict()["feature_names"])
+        labels = tuple(mapping.class_names[str(i)] for i in range(14))
+        model_order = labels[::-1]
+        raw = np.random.default_rng(42).uniform(0.1, 0.8, (42, 16))
+        transformed = processor.transform(raw, feature_names=FEATURE_NAMES)
+        rows = tuple(map(tuple, transformed.matrix))
+        train = Split(rows[:28], labels * 2, columns)
+        valid = Split(rows[28:], labels, columns)
+        probe = raw[:3].copy()
+        probe[0, 0] = np.nan
+        prepared = processor.transform(probe, feature_names=FEATURE_NAMES)
+        for model in (RandomForest(columns, model_order), XGBoost(columns, model_order),
+                      FeedForward(columns, model_order, FeedForwardConfig(epochs=2))):
+            with self.subTest(model=type(model).__name__):
+                if isinstance(model, FeedForward):
+                    model.fit(train, valid, seed=42)
+                else:
+                    model.fit(train.features, train.labels, seed=42)
+                predictor = ExperimentalPredictor.load(
+                    mapping_path, state_path, mapping_digest=MAPPING, state_digest=STATE,
+                    model=model, model_name=type(model).__name__, model_version="synthetic-experimental-v1",
+                )
+                for code, label in enumerate(labels):
+                    original, canonical = predictor.decode_data_code(code)
+                    self.assertEqual((original, canonical), (str(code), label))
+                    self.assertEqual(predictor.encode_label(label), code)
+                self.assertEqual(predictor.decode_data_code(predictor.normal_code)[1], "Normal")
+                with self.assertRaises(ValueError):
+                    predictor.decode_data_code(14)
+                with self.assertRaises(ValueError):
+                    predictor.encode_label("unknown")
+                fitted = predictor._processor
+                before = fitted.to_dict()
+                self.assertEqual(predictor.provenance(inference_input_source="synthetic")
+                                 ["preprocessing_fit_scope"], "EXPERIMENTAL")
+                with (patch.object(fitted, "fit", side_effect=AssertionError("refit")),
+                      patch.object(fitted, "fit_transform", create=True,
+                                   side_effect=AssertionError("fit_transform")),
+                      patch.object(fitted, "transform", wraps=fitted.transform) as transform,
+                      patch.object(model, "predict", wraps=model.predict) as predict):
+                    records = predictor.predict_raw(probe, feature_names=FEATURE_NAMES)
+                    transform.assert_called_once()
+                    predict.assert_called_once_with(tuple(map(tuple, prepared.matrix)))
+                    self.assertEqual(records, predictor.predict_transformed(prepared))
+                    self.assertEqual(transform.call_count, 1)
+                    for invalid, names in (
+                        (probe, FEATURE_NAMES[::-1]), (probe, FEATURE_NAMES[:-1]),
+                        (probe, FEATURE_NAMES + ("axis_16",)),
+                        (probe, FEATURE_NAMES[:-1] + (FEATURE_NAMES[0],)),
+                        (probe.astype("float32"), FEATURE_NAMES), (probe[:, :-1], FEATURE_NAMES),
+                        (np.full((1, 16), np.inf), FEATURE_NAMES),
+                    ):
+                        with self.assertRaises(ValueError):
+                            predictor.predict_raw(invalid, feature_names=names)
+                    self.assertEqual(predict.call_count, 2)
+                    self.assertEqual(predictor.predict_raw(np.empty((0, 16)),
+                                                          feature_names=FEATURE_NAMES), [])
+                    self.assertEqual(len(predictor.predict_raw(probe[:1],
+                                                              feature_names=FEATURE_NAMES)), 1)
+                self.assertEqual(fitted.to_dict(), before)
+                with patch.object(model, "predict", return_value=("unknown",) * len(probe)):
+                    with self.assertRaisesRegex(ValueError, "model output"):
+                        predictor.predict_transformed(prepared)
+                scores = model.predict_proba(tuple(map(tuple, prepared.matrix)))
+                self.assertEqual(len(records), len(probe))
+                self.assertEqual([record["predicted_label"] for record in records],
+                                 [model_order[row.index(max(row))] for row in scores])
+                metadata = PredictorMetadata.model_validate(predictor.metadata)
+                batch = DataPredictorBridge(mapping_path, expected=metadata, mode="technical").prepare(prepared)
+                validated = PredictorAdapter(predictor, expected=metadata).predict(batch)
+                self.assertEqual([record.model_dump(exclude_none=True) for record in validated], records)
+                policy = AlertPolicy(model_name=metadata.model_name, model_version=metadata.model_version,
+                                     known_labels=labels, confidence_calibrated=False, label_rules=(),
+                                     anomaly_rule=None)
+                with TemporaryDirectory() as folder:
+                    token = "fixture_" * 5
+                    app = create_app(Path(folder) / "events.sqlite3",
+                                     experimental_inference=ExperimentalInference(
+                                         predictor, expected=metadata, policy=policy),
+                                     experimental_inference_token=token)
+                    with TestClient(app) as client:
+                        response = client.post("/experimental/inference",
+                            headers={"Authorization": f"Bearer {token}"}, json={
+                                "source": "synthetic", "schema_version": batch.schema_version,
+                                "preprocessing_version": batch.preprocessing_version,
+                                "feature_names": batch.feature_names, "rows": batch.rows,
+                            })
+                        self.assertEqual(response.status_code, 201, response.text)
+                        events = response.json()
+                        self.assertEqual([event["predicted_label"] for event in events],
+                                         [record["predicted_label"] for record in records])
+                        self.assertTrue(all(event["confidence"] is None and not event["alert"]
+                                            for event in events))
+                        self.assertEqual({e["event_id"]: e for e in events},
+                                         {e["event_id"]: e for e in client.get("/events").json()})

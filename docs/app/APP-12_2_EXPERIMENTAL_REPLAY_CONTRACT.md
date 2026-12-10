@@ -53,7 +53,7 @@ The current `PredictorMetadata` boundary contains model name/version, feature sc
 
 ## 3. Provenance model
 
-Persist provenance on `replay_runs`, and link each committed DetectionEvent through `replay_event_rows`.
+Persist provenance on `replay_runs`, including `execution_mode=EXPERIMENTAL` and a mode-derived transform policy (`TRANSFORM_ONCE_PER_RAW_BATCH` or `NO_TRANSFORM_FOR_PREPARED`), and link each committed DetectionEvent through `replay_event_rows`.
 
 ### Input provenance
 - `replay_id`

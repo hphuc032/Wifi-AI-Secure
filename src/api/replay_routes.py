@@ -286,6 +286,11 @@ def create_experimental_replay(
     checksum = hashlib.sha256(csv_payload).hexdigest()
     replay_id = idempotency_key
     provenance = {
+        "execution_mode": "EXPERIMENTAL",
+        "transform_policy": (
+            "TRANSFORM_ONCE_PER_RAW_BATCH"
+            if manifest.input_mode == "raw" else "NO_TRANSFORM_FOR_PREPARED"
+        ),
         "manifest": manifest.model_dump(mode="json"),
         "verified": verified.model_dump(mode="json"),
         "caller_attestation": {

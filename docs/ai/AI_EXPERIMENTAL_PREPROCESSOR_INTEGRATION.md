@@ -1,5 +1,9 @@
 # Experimental DATA–AI preprocessor integration
 
+## Current implementation
+
+The blockers below describe the earlier audit. The confirmed DATA mapping and state are now available on develop. The AI predictor calls DATA's own mapping and state load APIs and interoperates with the existing APP bridge. See [experimental Predictor handoff](AI_EXPERIMENTAL_PREDICTOR_HANDOFF.md) for artifact identities, commands and test evidence.
+
 ## Artifact availability
 
 | Item | Observation |

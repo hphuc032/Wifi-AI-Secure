@@ -1,6 +1,6 @@
 # DATA handoff for Feature Fusion
 
-For the experimental transform, also provide `preprocessing_state.experimental.json`, its checksum and exact load invocation, the matching mapping checksum, and the fit scope and transformed schema. See [experimental integration status](AI_EXPERIMENTAL_PREPROCESSOR_INTEGRATION.md).
+Experimental mapping/state are now available on develop. See [experimental Predictor handoff](AI_EXPERIMENTAL_PREDICTOR_HANDOFF.md) for load, checksums and fit scope. The official split, Train-fitted state and trusted PKL paths remain pending.
 
 - DATA supplies the exact Git SHA, mapping JSON, mapping report, capture provenance report and the verified Normal label with evidence. Include approved dataset identity, source, release, block/file inventory and checksums. Preserve the existing 16-feature order and code mapping.
 - For Block 50/100/200, identify permitted and trusted local PKLs and the approved loader. A bounded, deterministic file/row selection per block is sufficient for technical smoke. If the loader materializes entire files, document the memory footprint first. A checksum alone does not authorize pickle deserialization.

@@ -1,6 +1,6 @@
 # AI-01 Chuẩn bị skeleton train và evaluate
 
-Branch chuẩn bị Wave 0.2, xuất phát từ AI-00 tại `6b9a39d`. PR #6 và G0 đang chờ nghiệm thu nhóm.
+Branch chuẩn bị Wave 0.2, xuất phát từ AI-00 tại `6b9a39d`. PR #6 đã merge vào develop. G0 và các quyết định S0 liên quan vẫn chờ nhóm xác nhận.
 
 - `src/models/base.py` định nghĩa classifier fit/predict và giao diện detector fit trên mẫu Normal rồi trả score. Adapter sau này phải khai báo chiều score và ngưỡng riêng.
 - `src/training/validation.py` kiểm tra tên/thứ tự cột, chiều, số hữu hạn và nhãn theo schema truyền vào. Tên lớp theo thứ tự canonical do bên gọi cung cấp. Ma trận nhận các hàng dưới dạng sequence và giá trị Python int/float sau transform của DATA.

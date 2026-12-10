@@ -1,11 +1,12 @@
 """Integration tests against the DATA and APP code in a combined checkout."""
+from dataclasses import replace
 from importlib.util import find_spec
 from io import BytesIO
 from pathlib import Path
 from pickle import dumps
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -14,6 +15,9 @@ from src.models.feature_fusion_input import FEATURE_NAMES, read_normalized_mappi
 from src.models.feedforward import FeedForward, FeedForwardConfig
 from src.models.random_forest import RandomForest
 from src.models.xgboost_classifier import XGBoost
+from src.models.verified_replay_bundle import (
+    BundleVerificationError, VerifiedBundleIdentity, VerifiedReplayBundle, loaded_model_sha256,
+)
 from src.training.validation import Split
 
 
@@ -151,6 +155,7 @@ class ExperimentalIntegrationTests(unittest.TestCase):
                                             for event in events))
                         self.assertEqual({e["event_id"]: e for e in events},
                                          {e["event_id"]: e for e in client.get("/events").json()})
+                self.check_verified_bundle(mapping_path, state_path, model, metadata, batch, records)
 
     def check_batch_parity(self, predictor, model, processor, mapping_path, metadata):
         from src.api.data_predictor_bridge import DataPredictorBridge
@@ -202,3 +207,70 @@ class ExperimentalIntegrationTests(unittest.TestCase):
                 self.assertTrue(tensor.equal(before[key]))
         else:
             self.assertEqual(dumps(model._model), before)
+
+    def check_verified_bundle(self, mapping_path, state_path, model, metadata, batch, records):
+        from src.api.predictor_integration import PredictorAdapter
+
+        expected = VerifiedBundleIdentity(
+            metadata.model_name, metadata.model_version, loaded_model_sha256(model),
+            "1.0", MAPPING, 2, metadata.preprocessing_version, STATE,
+            "EXPERIMENTAL", metadata.feature_schema_version,
+        )
+        with TemporaryDirectory() as folder:
+            mapping = Path(folder) / "mapping.json"
+            state = Path(folder) / "state.json"
+            mapping.write_bytes(mapping_path.read_bytes())
+            state.write_bytes(state_path.read_bytes())
+
+            def load(identity):
+                return VerifiedReplayBundle.load(mapping, state, model=model, expected=identity,
+                                                 model_training_source="synthetic")
+
+            bundle = load(expected)
+            persist = Mock()
+
+            def run_batch(runtime, pinned):
+                runtime.verify(pinned)
+                persist(PredictorAdapter(runtime, expected=metadata).predict(batch))
+
+            run_batch(bundle, expected)
+            self.assertEqual([r.model_dump(exclude_none=True) for r in persist.call_args.args[0]], records)
+            self.assertEqual(bundle.verify(expected), expected)
+            persist.assert_called_once()
+            for path in (mapping, state):
+                original = path.read_bytes()
+                path.write_bytes(original + b" ")
+                with patch.object(model, "predict", wraps=model.predict) as predict:
+                    with self.assertRaisesRegex(ValueError, "checksum"):
+                        run_batch(bundle, expected)
+                    predict.assert_not_called()
+                path.write_bytes(original)
+            with patch.object(bundle._predictor._processor, "to_dict", return_value={}):
+                with self.assertRaisesRegex(BundleVerificationError, "preprocessing"):
+                    run_batch(bundle, expected)
+            with self.assertRaisesRegex(ValueError, "model provenance"):
+                load(replace(expected, model_name="different-model"))
+            with self.assertRaisesRegex(BundleVerificationError, "bundle metadata"):
+                load(replace(expected, preprocessing_version="wrong-version"))
+
+            if isinstance(model, RandomForest):
+                model._model.estimators_[0].tree_.value.flat[0] += 1
+            elif isinstance(model, XGBoost):
+                # Change a model-level parameter serialized with the booster.
+                model._model.get_booster().set_param({"base_score": "0.4"})
+            else:
+                parameter = next(model._model.parameters())
+                parameter.detach().view(-1)[0] += 1
+            changed_digest = loaded_model_sha256(model)
+            self.assertNotEqual(changed_digest, expected.model_artifact_sha256)
+            replacement = load(replace(expected, model_artifact_sha256=changed_digest))
+            self.assertEqual(replacement.metadata, bundle.metadata)
+            with patch.object(model, "predict", wraps=model.predict) as predict:
+                with self.assertRaisesRegex(BundleVerificationError, "artifact"):
+                    run_batch(bundle, expected)
+                for phase in ("batch two", "retry"):
+                    with self.subTest(phase=phase), self.assertRaisesRegex(
+                            BundleVerificationError, "identity mismatch"):
+                        run_batch(replacement, expected)
+                predict.assert_not_called()
+            persist.assert_called_once()

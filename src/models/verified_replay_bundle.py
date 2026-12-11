@@ -1,8 +1,15 @@
 """Verified loaded-model identity for experimental replay."""
-from dataclasses import asdict, dataclass
+from __future__ import annotations
+
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from copy import deepcopy
+from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 import json
 from pathlib import Path
+from threading import RLock
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -11,12 +18,18 @@ from src.models.feedforward import FeedForward
 from src.models.random_forest import RandomForest
 from src.models.xgboost_classifier import XGBoost
 
+if TYPE_CHECKING:
+    from src.data.preprocessing import TransformResult
+
+ReplayModel = RandomForest | XGBoost | FeedForward
+PredictionRecords = list[dict[str, str]]
+
 
 class BundleVerificationError(ValueError):
     """The loaded bundle does not match the trusted or replay identity."""
 
 
-def loaded_model_sha256(model):
+def loaded_model_sha256(model: ReplayModel) -> str:
     """Fingerprint fitted inference state using the versioned AI format v1."""
     if type(model) not in (RandomForest, XGBoost, FeedForward) or model._model is None:
         raise BundleVerificationError("unsupported or unfitted model")
@@ -62,7 +75,7 @@ def loaded_model_sha256(model):
     return digest.hexdigest()
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class VerifiedBundleIdentity:
     model_name: str
     model_version: str
@@ -76,52 +89,89 @@ class VerifiedBundleIdentity:
     feature_schema_version: str
     execution_mode: str = "EXPERIMENTAL"
 
-    def app_provenance(self):
+    def app_provenance(self) -> dict[str, str | int]:
         """Project onto APP's existing VerifiedReplayProvenance shape."""
         result = asdict(self)
         del result["execution_mode"]
         return result
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False, slots=True, eq=False)
 class VerifiedReplayBundle:
-    """APP Predictor and verification entry point on the same pinned instance."""
+    """Own an isolated fitted runtime for experimental replay and APP inference."""
 
-    _predictor: ExperimentalPredictor
+    _predictor: ExperimentalPredictor = field(repr=False)
     _mapping_path: Path
     _state_path: Path
     _expected: VerifiedBundleIdentity
+    _lock: RLock = field(repr=False)
 
-    @classmethod
-    def load(cls, mapping_path, state_path, *, model, expected, model_training_source):
-        """Bind an existing fitted model to an independently configured identity."""
-        if not isinstance(expected, VerifiedBundleIdentity):
+    def __init__(
+        self, mapping_path: str | Path, state_path: str | Path, *,
+        model: ReplayModel, expected: VerifiedBundleIdentity, model_training_source: str,
+    ) -> None:
+        """Take a private snapshot of a trusted fitted adapter and load verified DATA bytes."""
+        if hasattr(self, "_lock"):
+            raise BundleVerificationError("a verified runtime cannot be reinitialized")
+        if type(expected) is not VerifiedBundleIdentity:
             raise BundleVerificationError("a trusted bundle identity is required")
+        if type(model) not in (RandomForest, XGBoost, FeedForward) or model._model is None:
+            raise BundleVerificationError("unsupported or unfitted model")
         mapping_path, state_path = Path(mapping_path).resolve(), Path(state_path).resolve()
         predictor = ExperimentalPredictor.load(
             mapping_path, state_path, mapping_digest=expected.feature_mapping_sha256,
-            state_digest=expected.preprocessing_state_sha256, model=model,
+            state_digest=expected.preprocessing_state_sha256, model=deepcopy(model),
             model_name=expected.model_name, model_version=expected.model_version,
             model_training_source=model_training_source,
         )
-        bundle = cls(predictor, mapping_path, state_path, expected)
-        bundle.verify(expected)
-        return bundle
+        object.__setattr__(self, "_predictor", predictor)
+        object.__setattr__(self, "_mapping_path", mapping_path)
+        object.__setattr__(self, "_state_path", state_path)
+        object.__setattr__(self, "_expected", expected)
+        object.__setattr__(self, "_lock", RLock())
+        self.verify_identity(expected)
+
+    @classmethod
+    def load(
+        cls, mapping_path: str | Path, state_path: str | Path, *,
+        model: ReplayModel, expected: VerifiedBundleIdentity, model_training_source: str,
+    ) -> VerifiedReplayBundle:
+        """Load a private bundle using an identity from trusted deployment configuration."""
+        return cls(mapping_path, state_path, model=model, expected=expected,
+                   model_training_source=model_training_source)
 
     @property
-    def metadata(self):
+    def identity(self) -> VerifiedBundleIdentity:
+        """Return the frozen identity pinned at initialization."""
+        return self._expected
+
+    @property
+    def metadata(self) -> dict[str, object]:
+        """Return APP PredictorMetadata fields without exposing runtime objects."""
         return self._predictor.metadata
 
-    def verify(self, expected):
-        """Compare the trusted current bundle to the identity pinned by the replay."""
-        if expected != self._expected:
+    @property
+    def mapping_metadata(self) -> dict[str, object]:
+        """Return a detached copy of the parsed, verified mapping."""
+        return deepcopy(self._predictor._mapping_metadata)
+
+    @property
+    def preprocessing_metadata(self) -> dict[str, object]:
+        """Return a detached fitted-state snapshot matching DATA TransformResult.metadata."""
+        return deepcopy(self._predictor._state)
+
+    def _verify_locked(self, expected: VerifiedBundleIdentity) -> VerifiedBundleIdentity:
+        if type(expected) is not VerifiedBundleIdentity or expected != self._expected:
             raise BundleVerificationError("replay bundle identity mismatch")
         p = self._predictor
         if (p._processor.to_dict() != p._state
                 or p._model.evaluation_provenance() != p._model_provenance):
             raise BundleVerificationError("loaded preprocessing or model metadata changed")
-        _, mapping = _verified_bytes(self._mapping_path, expected.feature_mapping_sha256)
-        _, state = _verified_bytes(self._state_path, expected.preprocessing_state_sha256)
+        try:
+            _, mapping = _verified_bytes(self._mapping_path, expected.feature_mapping_sha256)
+            _, state = _verified_bytes(self._state_path, expected.preprocessing_state_sha256)
+        except (OSError, ValueError) as exc:
+            raise BundleVerificationError("experimental DATA artifact checksum unavailable or mismatched") from exc
         if (mapping, state) != p._digests:
             raise BundleVerificationError("loaded DATA artifacts do not match verified bytes")
         meta = p.metadata
@@ -135,8 +185,45 @@ class VerifiedReplayBundle:
             raise BundleVerificationError("loaded model artifact or bundle metadata mismatch")
         return actual
 
-    def predict(self, features):
-        self.verify(self._expected)
-        records = self._predictor.predict(features)
-        self.verify(self._expected)
-        return records
+    def verify_identity(self, expected: VerifiedBundleIdentity) -> VerifiedBundleIdentity:
+        """Verify the runtime against the identity held by trusted startup or replay storage."""
+        with self._lock:
+            return self._verify_locked(expected)
+
+    def verify(self, expected: VerifiedBundleIdentity) -> VerifiedBundleIdentity:
+        """Keep the existing AI verification entry point for callers."""
+        return self.verify_identity(expected)
+
+    @contextmanager
+    def verified_batch(self, expected: VerifiedBundleIdentity) -> Iterator[None]:
+        """Hold one bundle lock across a synchronous APP transform and inference sequence.
+
+        Use this same bundle as the PredictorAdapter predictor. Commit only after
+        successful context exit. Obtain expected from trusted replay storage.
+        """
+        with self._lock:
+            self._verify_locked(expected)
+            yield
+            self._verify_locked(expected)
+
+    def transform_raw(
+        self, matrix: np.ndarray, *, feature_names: Sequence[str],
+    ) -> TransformResult:
+        """Verify and apply the fitted DATA transform once to ordered float64 raw rows."""
+        with self.verified_batch(self.identity):
+            return self._predictor.transform_raw(matrix, feature_names=feature_names)
+
+    def predict_transformed(self, result: TransformResult) -> PredictionRecords:
+        """Verify and predict from a DATA result with exact fitted metadata, without transforming."""
+        with self.verified_batch(self.identity):
+            return self._predictor.predict_transformed(result)
+
+    def predict_raw(self, matrix: np.ndarray, *, feature_names: Sequence[str]) -> PredictionRecords:
+        """Verify, transform once and predict while holding the same runtime lock."""
+        with self.verified_batch(self.identity):
+            return self._predictor.predict_raw(matrix, feature_names=feature_names)
+
+    def predict(self, features: Sequence[Sequence[float]]) -> PredictionRecords:
+        """Preserve APP's Predictor protocol for previously prepared and validated rows."""
+        with self.verified_batch(self.identity):
+            return self._predictor.predict(features)

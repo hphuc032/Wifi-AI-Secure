@@ -1,14 +1,21 @@
 """Experimental Feature Fusion inference using the DATA and APP boundaries."""
+from __future__ import annotations
+
+from collections.abc import Sequence
 from hashlib import sha256
 from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from src.models.feature_fusion_input import FEATURE_NAMES
 from src.models.base import EvaluationProvenance
 from src.training.validation import names, require_sequence
+
+if TYPE_CHECKING:
+    from src.data.preprocessing import TransformResult
 
 
 def _verified_bytes(path, expected):
@@ -59,6 +66,7 @@ class ExperimentalPredictor:
         self._labels = names(tuple(mapping.class_names[raw] for raw in raw_labels), "class names")
         if "Normal" not in self._labels:
             raise ValueError("DATA mapping has no Normal class name")
+        self._mapping_metadata = mapping.to_dict()
         self._state = processor.to_dict()
         self._columns = names(self._state["feature_names"], "transformed feature names")
         if (self._state["schema"] != mapping.to_schema().to_dict()
@@ -113,14 +121,17 @@ class ExperimentalPredictor:
     def normal_code(self):
         return self.encode_label("Normal")
 
-    def predict_raw(self, matrix, *, feature_names):
+    def transform_raw(self, matrix: np.ndarray, *, feature_names: Sequence[str]) -> TransformResult:
+        """Validate raw Feature Fusion rows and apply the already fitted state once."""
         if names(feature_names, "raw feature names") != FEATURE_NAMES:
             raise ValueError("raw feature order does not match DATA")
         if (type(matrix) is not np.ndarray or matrix.dtype != np.dtype("float64")
                 or matrix.ndim != 2 or matrix.shape[1] != len(FEATURE_NAMES)):
             raise ValueError("expected raw N-by-16 float64 matrix")
-        result = self._processor.transform(matrix, feature_names=FEATURE_NAMES)
-        return self.predict_transformed(result)
+        return self._processor.transform(matrix, feature_names=FEATURE_NAMES)
+
+    def predict_raw(self, matrix, *, feature_names):
+        return self.predict_transformed(self.transform_raw(matrix, feature_names=feature_names))
 
     def predict_transformed(self, result):
         from src.data.preprocessing import TransformResult

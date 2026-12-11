@@ -26,6 +26,11 @@ nhãn mã hóa và provenance. Có thể thử ngay với state ghi `EXPERIMENTA
 đã được duyệt và kiểm tra thứ tự feature từ metadata model.
 [Ví dụ tích hợp DATA-07](PREPROCESSING_AI_INTEGRATION.md)
 
+Với input inference mới, DATA-10 cung cấp `InferenceTransformer` để
+kiểm tra state và thứ tự feature của model trước khi trả `TransformResult`
+cho bridge hiện có. Dùng mode `technical` cho state Zenodo thử nghiệm.
+[Hợp đồng input DATA-10](DATA10_INPUT_VALIDATION_REPORT.md)
+
 ### DATA-06 Split manifest
 
 Zenodo `zenodo_v1`, mapping `1.0`, feature theo thứ tự

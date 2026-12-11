@@ -101,9 +101,8 @@ def load_train_state(directory, manifest, mapping):
     path = Path(directory) / info["path"]
     if path.name != info["path"] or path.resolve().parent != Path(directory).resolve():
         raise ValueError("Official state path must be relative to the manifest directory")
-    if hashlib.sha256(path.read_bytes()).hexdigest() != info["sha256"]:
-        raise ValueError("Official preprocessing state checksum mismatch")
-    processor = DataPreprocessor.load(path, expected_schema=mapping.to_schema())
+    processor = DataPreprocessor.load(path, expected_schema=mapping.to_schema(),
+                                      expected_sha256=info["sha256"])
     metadata = processor.to_dict()["fit_metadata"]
     if (metadata["fit_scope"] != "TRAIN_ONLY" or info["fit_scope"] != "TRAIN_ONLY"
             or metadata["training_dataset_fingerprint"] != info["training_dataset_fingerprint"]

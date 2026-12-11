@@ -5,9 +5,10 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import sqlite3
 from collections import Counter, defaultdict
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -19,7 +20,7 @@ from .feature_schema import FeatureSchema
 from .inference_transform import InferenceTransformer
 from .inventory import build_inventory, dataset_files
 from .loader import iter_csv_batches
-from .pickle_loader import iter_pickle_batches
+from .pickle_loader import PickleRowError, iter_pickle_batches
 from .pickle_pipeline import build_pickle_inventory, build_pickle_profile
 from .pipeline_config import load_config, read_json
 from .preprocessing import RowTransformError
@@ -72,6 +73,23 @@ def _check_paths(config):
         raise ValueError("Output directory already exists")
     if not config.output.parent.is_dir():
         raise ValueError("Output parent directory does not exist")
+
+
+def _snapshot_sources(config, snapshot):
+    """Copy source bytes once so all processing stages inspect the same files."""
+    snapshot.mkdir()
+    identities = set()
+    for source in dataset_files(config.root):
+        relative = source.relative_to(config.root)
+        if source.suffix.lower() == f".{config.input_format}":
+            stat = source.stat()
+            identity = (stat.st_dev, stat.st_ino)
+            if stat.st_ino and identity in identities:
+                raise ValueError(f"Aliased data file: {relative.as_posix()}")
+            identities.add(identity)
+        target = snapshot / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
 
 
 def _inspect(config, staging, manifest):
@@ -227,7 +245,14 @@ def _process(config, staging, manifest, schema, mapping, processor, selected, pr
                                 "execution_mode": config.mode, "fit_scope": processor.fit_scope}) + "\n")
             while True:
                 manifest["active_stage"] = "loading"
-                batch = next(stream, None)
+                try:
+                    batch = next(stream, None)
+                except PickleRowError as error:
+                    manifest["active_file"] = error.source_file
+                    # The loader may have inspected rows buffered in an unyielded batch.
+                    manifest["rows"]["read"] += error.row_number - per_file[error.source_file]["read"]
+                    manifest["rows"]["rejected"] += 1
+                    raise
                 if batch is None:
                     break
                 manifest["rows"]["read"] += len(batch)
@@ -314,6 +339,7 @@ def run_pipeline(config):
 def _execute(config):
     with TemporaryDirectory(prefix=".data12-", dir=config.output.parent) as directory:
         staging = Path(directory) / "artifacts"
+        snapshot = Path(directory) / "source"
         staging.mkdir()
         stable_config = {key: value for key, value in asdict(config).items()
                          if key not in ("root", "output", "schema", "mapping", "state", "split_manifest")}
@@ -325,15 +351,19 @@ def _execute(config):
             "configuration_sha256": _fingerprint(stable_config),
             "dataset": {"source": config.source, "version": config.version, "format": config.input_format},
             "rows": dict.fromkeys(("read", "processed", "rejected", "written"), 0),
-            "stages": dict.fromkeys(("inventory", "profiling", "schema", "state", "loading",
+            "stages": dict.fromkeys(("snapshot", "inventory", "profiling", "schema", "state", "loading",
                                     "cleaning", "transformation", "output", "validation"), "NOT_RUN"),
         }
         try:
+            manifest["active_stage"] = "snapshot"
+            _snapshot_sources(config, snapshot)
+            manifest["stages"]["snapshot"] = "PASS"
+            snapshot_config = replace(config, root=snapshot)
             manifest["active_stage"] = "inventory"
-            files, selected, options = _inspect(config, staging, manifest)
+            files, selected, options = _inspect(snapshot_config, staging, manifest)
             manifest["stages"]["inventory"] = "PASS"
             manifest["active_stage"] = "profiling"
-            profiles = _profile(config, staging, manifest, selected, options)
+            profiles = _profile(snapshot_config, staging, manifest, selected, options)
             manifest["stages"]["profiling"] = "PASS"
             if config.mode != "inspect":
                 manifest["active_stage"] = "schema"
@@ -342,7 +372,7 @@ def _execute(config):
                 manifest["active_stage"] = "state"
                 processor = _transformer(config, schema, mapping, manifest)
                 manifest["stages"]["state"] = "PASS"
-                _process(config, staging, manifest, schema, mapping, processor, selected, profiles)
+                _process(snapshot_config, staging, manifest, schema, mapping, processor, selected, profiles)
             manifest["active_stage"] = "validation"
             if ({path.relative_to(config.root).as_posix() for path in dataset_files(config.root)}
                     != {entry["path"] for entry in files}
@@ -364,6 +394,7 @@ def _execute(config):
                 path = getattr(config, key)
                 if path is not None:
                     message = message.replace(str(path), f"<{key}>").replace(path.as_posix(), f"<{key}>")
+            message = message.replace(str(snapshot), "<snapshot>").replace(snapshot.as_posix(), "<snapshot>")
             manifest["error"] = {"stage": manifest["active_stage"], "message": message}
             for entry in manifest["dataset"].get("files", ()):
                 if entry["path"] == manifest.get("active_file"):

@@ -256,13 +256,45 @@ def test_atomic_publish_failure_keeps_previous_output(release, monkeypatch):
     assert not list(directory.glob(".data12-*"))
 
 
-@pytest.mark.parametrize("corrupt", [False, True])
-def test_safe_pkl_preserves_block_provenance(release, corrupt):
+def test_source_change_then_restore_does_not_change_processed_bytes(release, monkeypatch):
+    from src.data import pipeline
+
+    directory, root, _ = release
+    baseline = run(release, "baseline")
+    source = root / "a.csv"
+    original = source.read_bytes()
+    batches = pipeline._batches
+
+    def change_during_load(*args):
+        source.write_bytes(original.replace(b"1,x,ok", b"9,x,ok"))
+        try:
+            yield from batches(*args)
+        finally:
+            source.write_bytes(original)
+
+    monkeypatch.setattr(pipeline, "_batches", change_during_load)
+    result = run(release, "repeat")
+    assert result["status"] == "SUCCESS"
+    assert result["content_sha256"] == baseline["content_sha256"]
+    assert result["outputs"] == baseline["outputs"]
+    assert source.read_bytes() == original
+    assert not (directory / "repeat" / "source").exists()
+    assert not list(directory.glob(".data12-*"))
+
+
+@pytest.mark.parametrize("condition", ["valid", "corrupt", "unknown_label"])
+def test_safe_pkl_preserves_block_provenance(release, condition):
     directory, root, config = release
     for path in root.iterdir():
         path.unlink()
     path = root / "blocks.pkl"
-    path.write_bytes(b"broken" if corrupt else numeric_array_pickle((1, 2, 2), [1.0, 0, 2.0, 0]))
+    if condition == "corrupt":
+        path.write_bytes(b"broken")
+    elif condition == "unknown_label":
+        path.write_bytes(numeric_array_pickle((2, 2, 2), [1.0, 0, 2.0, 0, 3.0, 5, 4.0, 5]))
+        config["processing"]["chunk_size"] = 3
+    else:
+        path.write_bytes(numeric_array_pickle((1, 2, 2), [1.0, 0, 2.0, 0]))
     mapping = FeatureMapping("fixture", "synthetic-pkl", "v1", "1", 1, 1, "label",
                              (MappedFeature(0, "f", "float64", "fixture"),),
                              {"0": 0}, {"0": "normal"}, "fixture")
@@ -276,8 +308,15 @@ def test_safe_pkl_preserves_block_provenance(release, corrupt):
     config["schema"].update(mapping_path="mapping.json", mapping_sha256=sha(directory / "mapping.json"))
     config["preprocessing"]["expected_sha256"] = sha(state)
     report = run(release)
-    if corrupt:
+    if condition == "corrupt":
         assert report["status"] == "FAILED" and report["error"]["stage"] == "inventory"
+        return
+    if condition == "unknown_label":
+        assert report["status"] == "FAILED" and report["error"]["stage"] == "loading"
+        assert "blocks.pkl:3" in report["error"]["message"]
+        assert report["rows"] == {"read": 3, "processed": 0, "rejected": 1, "written": 0}
+        assert report["dataset"]["files"][0]["status"] == "FAILED"
+        assert not (directory / "result" / "processed.jsonl").exists()
         return
     assert report["status"] == "SUCCESS", report
     rows = [json.loads(row) for row in (directory / "result" / "processed.jsonl").read_text(encoding="utf-8").splitlines()]

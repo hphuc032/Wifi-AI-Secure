@@ -60,13 +60,17 @@ CSV đọc theo lô. Profile PKL ghi mảng tạm xuống đĩa, giữ một PKL
 giải mã hoặc một vector cột của nhóm khi tính thống kê chính xác.
 Loader PKL vẫn giải mã một tệp mỗi lần trong giới hạn sẵn có.
 
+Pipeline sao chép nguồn vào snapshot tạm cùng ổ đĩa với đích. Inventory,
+profile và loader dùng chung snapshot này. Cần đủ dung lượng cho bản sao
+nguồn, file tạm của profile và output. Snapshot được dọn sau lần chạy.
 Output được dựng trong thư mục staging cùng ổ đĩa. Khi hoàn tất,
 pipeline đối chiếu số hàng, kiểm tra lại nguồn và artifact, ghi hash,
 đóng tệp và đổi tên thư mục staging. Khóa cạnh đích ngăn hai lần chạy
 pipeline cùng xuất vào một nơi. BLOCKED và FAILED giữ bằng chứng đã
 hoàn thành cùng bước lỗi, không xuất ma trận từng phần. Số hàng bị
 từ chối gồm hàng malformed đã đếm hoặc hàng đầu tiên làm dừng
-cleaning/transform. Lỗi trước staging hoặc lỗi xuất bản không tạo
+loader PKL, cleaning hay transform. Hàng PKL lỗi nhãn được tính cả khi
+batch đang đệm chưa được yield. Lỗi trước staging hoặc lỗi xuất bản không tạo
 thư mục kết quả. Sau khi sửa lỗi, dùng đích mới.
 
 Mã thoát là 0 cho SUCCESS/INSPECTED, 1 cho lỗi xử lý, 2 cho config
@@ -84,7 +88,9 @@ git diff --check
 Bật `WIFI_ZENODO_ROOT` cho smoke test PKL. Test DATA-12 bao gồm fixture
 CSV/PKL, đổi vị trí output, so khớp byte ở chunk 1/16/256/1024, thay đổi
 nguồn/schema/nhãn/state, lỗi ở batch sau và lỗi công bố artifact.
-Toàn bộ suite có 242 test đạt, 0 bỏ qua trên cả Python 3.11.18 và 3.14.2.
+Toàn bộ suite có 244 test đạt, 0 bỏ qua trên cả Python 3.11.18 và 3.14.2,
+gồm regression khi nguồn đổi rồi khôi phục và khi PKL lỗi nhãn trước
+khi loader yield batch.
 Các lệnh compileall, pip check và git diff --check đạt trên cả hai.
 
 Đã chạy hai lần mỗi tệp Zenodo thật `50_4_attack.pkl`,

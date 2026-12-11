@@ -72,6 +72,22 @@ def test_batches_are_ordered_bounded_and_equivalent(artifact, size):
     assert list(api.transform_batches(iter(()), size)) == []
 
 
+def test_batches_snapshot_reused_generator_mapping(artifact):
+    api = loader(artifact)
+
+    def reused_rows():
+        row = {"length": 0, "protocol": "A"}
+        for value in range(5):
+            row["length"] = value
+            yield row
+
+    expected = api.transform(reused_rows()).matrix
+    assert [row[0] for row in expected] == list(range(5))
+    batches = list(api.transform_batches(reused_rows(), batch_size=3))
+    assert [len(batch.matrix) for batch in batches] == [3, 2]
+    assert [row for batch in batches for row in batch.matrix] == expected
+
+
 def test_explicit_input_stage_and_labeled_alignment(artifact):
     api = loader(artifact)
     source = Provenance("fixture.csv", 7)

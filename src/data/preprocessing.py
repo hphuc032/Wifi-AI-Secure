@@ -393,7 +393,8 @@ class DataPreprocessor:
         if self._state is None:
             raise ValueError("Fit on Train before transform")
         rows = _rows(rows, self.schema.feature_names, feature_names)
-        while batch := list(islice(rows, batch_size)):
+        # Snapshot each row before advancing an iterator that may reuse its mapping.
+        while batch := [dict(row) for row in islice(rows, batch_size)]:
             yield self._transform(batch)
 
     def _transform(self, rows):

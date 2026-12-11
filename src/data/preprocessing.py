@@ -75,6 +75,10 @@ class TransformResult:
     def feature_mapping_version(self):
         return self.metadata["schema"]["metadata"].get("mapping_version")
 
+    @property
+    def feature_schema_version(self):
+        return self.metadata["schema"]["schema_version"]
+
 
 @dataclass(frozen=True)
 class LabeledTransformResult:
@@ -119,11 +123,13 @@ class NumericSummary:
 
 def _check_names(actual, expected):
     if actual != expected:
-        raise ValueError(f"Feature columns/order mismatch: expected {expected!r}, got {actual!r}")
+        raise ValueError(f"Feature columns/order mismatch: expected {expected!r}")
 
 
 def _rows(data, expected, feature_names):
     """Adapt ordered mappings, named matrices and DataFrame-like row iterators."""
+    if isinstance(feature_names, (str, bytes, Mapping)):
+        raise ValueError("feature_names must be an ordered sequence of column names")
     names = tuple(feature_names) if feature_names is not None else None
     if hasattr(data, "columns") and callable(getattr(data, "itertuples", None)):
         _check_names(tuple(data.columns), expected)
@@ -336,6 +342,8 @@ class DataPreprocessor:
 
     def transform_records(self, records):
         """Transform cleaned records, retaining labels and provenance in row order."""
+        if isinstance(records, (TransformResult, LabeledTransformResult)):
+            raise ValueError("Expected raw records, received already-transformed data")
         records = tuple(records)
         labels = tuple(record.label for record in records)
         if self.schema.label_column and any(
@@ -385,17 +393,21 @@ class DataPreprocessor:
         if self._state is None:
             raise ValueError("Fit on Train before transform")
         rows = _rows(rows, self.schema.feature_names, feature_names)
-        while batch := list(islice(rows, batch_size)):
+        # Snapshot each row before advancing an iterator that may reuse its mapping.
+        while batch := [dict(row) for row in islice(rows, batch_size)]:
             yield self._transform(batch)
 
     def _transform(self, rows):
         numeric, categorical, mappings, names = self._state
         matrix = []
         counts = _new_counts()
-        for row in rows:
+        for index, row in enumerate(rows, 1):
             output = []
             for name in self.schema.feature_names:
-                value = self._value(name, row[name], name in numeric, counts)
+                try:
+                    value = self._value(name, row[name], name in numeric, counts)
+                except ValueError as error:
+                    raise ValueError(f"Row {index}: {error}") from error
                 if name in numeric:
                     stats = numeric[name]
                     if value is None:
@@ -403,12 +415,12 @@ class DataPreprocessor:
                     filled = stats["fill"] if value is None else value
                     transformed = (filled - stats["center"]) / stats["scale"]
                     if not math.isfinite(transformed):
-                        raise ValueError(f"Nonfinite transformed feature {name!r}")
+                        raise ValueError(f"Row {index}: Nonfinite transformed feature {name!r}")
                     output.append(float(transformed))
                 else:
                     code = mappings[name].get(value, -1)
                     if code < 0 and self.config.unknown_category == "error":
-                        raise ValueError(f"Unknown category in feature {name!r}")
+                        raise ValueError(f"Row {index}: Unknown category in feature {name!r}")
                     if code < 0:
                         counts["unknown_category"][name] += 1
                     if self.config.categorical_encoding == "ordinal":
@@ -437,8 +449,15 @@ class DataPreprocessor:
                                          allow_nan=False) + "\n", encoding="utf-8")
 
     @classmethod
-    def load(cls, path, *, expected_schema=None):
-        data = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object,
+    def load(cls, path, *, expected_schema=None, expected_sha256=None):
+        payload = Path(path).read_bytes()
+        if expected_sha256 is not None:
+            if (not isinstance(expected_sha256, str) or len(expected_sha256) != 64
+                    or any(c not in "0123456789abcdefABCDEF" for c in expected_sha256)):
+                raise ValueError("Expected preprocessing checksum must be a SHA-256 hex digest")
+            if hashlib.sha256(payload).hexdigest() != expected_sha256.lower():
+                raise ValueError("Preprocessing state checksum mismatch")
+        data = json.loads(payload.decode("utf-8"), object_pairs_hook=_unique_json_object,
                           parse_constant=_invalid_json_constant)
         if not isinstance(data, dict):
             raise ValueError("Invalid preprocessing state")

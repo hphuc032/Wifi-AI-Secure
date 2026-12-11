@@ -136,3 +136,23 @@ lineage xác minh, dùng `DatasetSplitter`, `save_manifest` và
 Xem [phạm vi kiểm thử, xử lý lỗi và lệnh tái lập](../../docs/data/DATA11_EDGE_CASE_TESTS.md)
 cho loader CSV, schema, cleaning và preprocessing. Test OOD đo hành vi
 transform trên đầu vào khác Train, không gán điểm hay nhãn OOD.
+
+## DATA-10 Inference transform
+
+Dùng `InferenceTransformer` với schema raw, state đã fit và thứ tự
+feature đầu ra từ metadata của model. Gọi `transform`,
+`transform_batches` hoặc `transform_records` rồi chuyển kết quả DATA
+đã kiểm tra sang bridge hiện có.
+[Ví dụ và hợp đồng DATA-10](../../docs/data/DATA10_INPUT_VALIDATION_REPORT.md)
+
+## DATA-12 Raw-to-processed
+
+```powershell
+python -m src.data.cli pipeline --config configs/data/pipeline.example.json --dry-run
+```
+
+Điền đường dẫn và bản phát hành trong config trước khi chạy. Dùng
+`inspect` để tạo inventory/profile khi chưa có schema, hoặc
+`experimental` với schema và state đã fit cùng SHA-256. Output phải là
+thư mục mới ngoài nguồn.
+[Hướng dẫn DATA-12](../../docs/data/DATA12_REPRODUCIBLE_PIPELINE.md)

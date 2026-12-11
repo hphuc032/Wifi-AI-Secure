@@ -88,6 +88,14 @@ class LabeledTransformResult:
     original_labels: tuple = ()
 
 
+class RowTransformError(ValueError):
+    """A transformation failure with its one-based position in the input batch."""
+
+    def __init__(self, row_number, reason):
+        self.row_number = row_number
+        super().__init__(f"Row {row_number}: {reason}")
+
+
 class NumericSummary:
     """Online population moments, with exact median storage only when requested."""
 
@@ -407,7 +415,7 @@ class DataPreprocessor:
                 try:
                     value = self._value(name, row[name], name in numeric, counts)
                 except ValueError as error:
-                    raise ValueError(f"Row {index}: {error}") from error
+                    raise RowTransformError(index, str(error)) from error
                 if name in numeric:
                     stats = numeric[name]
                     if value is None:
@@ -415,12 +423,12 @@ class DataPreprocessor:
                     filled = stats["fill"] if value is None else value
                     transformed = (filled - stats["center"]) / stats["scale"]
                     if not math.isfinite(transformed):
-                        raise ValueError(f"Row {index}: Nonfinite transformed feature {name!r}")
+                        raise RowTransformError(index, f"Nonfinite transformed feature {name!r}")
                     output.append(float(transformed))
                 else:
                     code = mappings[name].get(value, -1)
                     if code < 0 and self.config.unknown_category == "error":
-                        raise ValueError(f"Row {index}: Unknown category in feature {name!r}")
+                        raise RowTransformError(index, f"Unknown category in feature {name!r}")
                     if code < 0:
                         counts["unknown_category"][name] += 1
                     if self.config.categorical_encoding == "ordinal":

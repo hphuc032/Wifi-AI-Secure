@@ -73,7 +73,10 @@ def iter_pickle_batches(group_path, schema: FeatureSchema, chunk_size=4096, *,
                 values[schema.label_column] = str(int(label))
             block, position = divmod(row_index, block_size)
             if mapping is not None:
-                schema.encode_label(values[schema.label_column])
+                try:
+                    schema.encode_label(values[schema.label_column])
+                except ValueError as error:
+                    raise ValueError(f"{relative}:{row_index + 1}: {error}") from error
                 if position == 0:
                     block_provenance = BlockProvenance(
                         mapping.dataset, mapping.dataset_version, relative, block_size, block,

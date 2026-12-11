@@ -20,8 +20,13 @@ def remove_timings(result):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "pipeline":
+        from .pipeline import main as pipeline_main
+
+        return pipeline_main(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("inventory", "profile"))
+    parser.add_argument("command", choices=("inventory", "profile", "pipeline"))
     parser.add_argument("--dataset-path", type=Path, default=DEFAULT_PATH)
     parser.add_argument("--format", choices=("csv", "pkl"), default="csv")
     parser.add_argument("--archive", type=Path, help="ZIP to verify against the PKL inventory.")
@@ -35,6 +40,8 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, help="New JSON file. Defaults to standard output.")
     parser.add_argument("--omit-timing", action="store_true", help="Omit elapsed times for reproducible JSON.")
     args = parser.parse_args(argv)
+    if args.command == "pipeline":
+        parser.error("Use pipeline before its options; run pipeline --help")
     if args.chunk_size < 1:
         parser.error("--chunk-size must be positive")
     if args.archive and (args.format != "pkl" or args.command != "inventory"):

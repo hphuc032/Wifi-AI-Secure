@@ -24,3 +24,7 @@ Normal scores have minimum 0.3784, mean 0.4593 and maximum 0.6160. Separated Att
 ## APP-09/10 handoff proposal
 
 After G2/G3 and AI-11, preserve feature order, transformed dtype, fitted preprocessor version, one score per row and Isolation Forest model/version in the bundle. For a combined predictor, leave `predicted_label` owned by the classifier and carry the independent `anomaly_score` and its metadata. For an anomaly-only predictor, agree on a separate output or a shared canonical representation at S0 before emitting records. Omit confidence unless a separate approved calibrated source supplies it. APP-10 already supports anomaly direction and optional bounds at the prediction boundary. S0 must decide how the score, model version and threshold/policy provenance reach DetectionEvent. APP-08 must also agree on a strict-boundary policy because its existing anomaly rule supports inclusive comparisons.
+
+### Kết quả inference AI nội bộ
+
+`detect(features, feature_names=..., threshold=...)` trả tuple `AnomalyResult(anomaly_score, is_anomaly)` theo thứ tự input. Score là âm của sklearn score_samples. Giá trị lớn hơn chỉ mức bất thường cao hơn. Quyết định dùng score > threshold. Ngưỡng phải hữu hạn và bước chọn threshold chỉ dùng Normal Validation. `predict` giữ giao diện tuple boolean hiện tại. Kết quả anomaly không có class prediction hoặc confidence.

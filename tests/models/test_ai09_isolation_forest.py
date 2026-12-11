@@ -84,6 +84,12 @@ class IsolationForestTests(unittest.TestCase):
         self.assertEqual(report["threshold_selection"], other["threshold_selection"])
         self.assertEqual(model.predict(valid.features[:1], feature_names=config.feature_names,
                                        threshold=values[0]), (False,))
+        detections = model.detect(valid.features, feature_names=config.feature_names,
+                                  threshold=values[0])
+        self.assertEqual(tuple(item.anomaly_score for item in detections), values)
+        self.assertEqual(tuple(item.is_anomaly for item in detections),
+                         tuple(value > values[0] for value in values))
+        self.assertFalse(detections[0].is_anomaly)
         selection = select_threshold([0.2, 0.3, 0.3, 0.4], target_fpr=0.25, min_normal_support=4)
         self.assertEqual(selection["threshold"], 0.3)
         self.assertEqual(selection["normal_false_positives"], 1)

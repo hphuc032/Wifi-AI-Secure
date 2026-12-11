@@ -12,6 +12,15 @@ from .provenance import BlockProvenance
 from .safe_pickle import read_numeric_pickle
 
 
+class PickleRowError(ValueError):
+    """A rejected PKL row and its release-relative coordinates."""
+
+    def __init__(self, source_file, row_number, reason):
+        self.source_file = source_file
+        self.row_number = row_number
+        super().__init__(f"{source_file}:{row_number}: {reason}")
+
+
 @dataclass(frozen=True)
 class PickleProvenance(Provenance):
     block_number: int = 0
@@ -73,7 +82,10 @@ def iter_pickle_batches(group_path, schema: FeatureSchema, chunk_size=4096, *,
                 values[schema.label_column] = str(int(label))
             block, position = divmod(row_index, block_size)
             if mapping is not None:
-                schema.encode_label(values[schema.label_column])
+                try:
+                    schema.encode_label(values[schema.label_column])
+                except ValueError as error:
+                    raise PickleRowError(relative, row_index + 1, str(error)) from error
                 if position == 0:
                     block_provenance = BlockProvenance(
                         mapping.dataset, mapping.dataset_version, relative, block_size, block,

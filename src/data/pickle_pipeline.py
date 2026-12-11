@@ -457,10 +457,14 @@ def build_pickle_profile(
                         raise ValueError(f"Sequence length inconsistency in {group_name}")
                     sample_count += details["sample_count"]
                     row_count += details["row_count"]
-                    group_parts.append(matrix)
                     file_id = next_file_id
                     next_file_id += 1
                     _accumulate_hashes(db, file_id, group_name, matrix)
+                    import numpy as np
+
+                    part = Path(temp) / f"part-{file_id}.npy"
+                    np.save(part, matrix, allow_pickle=False)
+                    group_parts.append((part, matrix.shape[0]))
                     entry = {
                         "path": path.relative_to(root).as_posix(),
                         "group": group_name,
@@ -477,6 +481,7 @@ def build_pickle_profile(
                     file_reports[file_id] = entry
                     group_files.append(file_id)
                     reports.append(entry)
+                    del matrix, decoded
 
                 if not group_parts or group_kind_totals is None:
                     continue
@@ -484,7 +489,13 @@ def build_pickle_profile(
 
                 column_reports = []
                 for axis in range(len(group_kind_totals)):
-                    column_values = np.concatenate([part[:, axis] for part in group_parts])
+                    column_values = np.empty(row_count, dtype=np.float64)
+                    offset = 0
+                    for part, length in group_parts:
+                        column_values[offset:offset + length] = np.load(
+                            part, mmap_mode="r", allow_pickle=False
+                        )[:, axis]
+                        offset += length
                     column_reports.append(
                         _column_report(column_values, dict(group_kind_totals[axis]), axis)
                     )
@@ -503,7 +514,8 @@ def build_pickle_profile(
                     constant = True
                     frequency: Counter[str] = Counter()
                     row_frequency: Counter[str] = Counter()
-                    for matrix in group_parts:
+                    for part, _ in group_parts:
+                        matrix = np.load(part, allow_pickle=False)
                         # The flattened rows retain sequence order; reshape by the
                         # documented block length before checking label stability.
                         block_size = sequence_length or 1
@@ -520,6 +532,7 @@ def build_pickle_profile(
                             for value, count in zip(*np.unique(values[np.isfinite(values)], return_counts=True)):
                                 key = str(int(value)) if report["observed_dtype"] == "integer" else str(float(value))
                                 histogram[key] += int(count)
+                        del values, labels, cube, matrix
                     if constant:
                         sequence_constant_axes.append({
                             "axis": axis,
@@ -576,9 +589,7 @@ def build_pickle_profile(
                     "schema_consistent": True,
                     "columns": column_reports,
                     "label_candidates": sequence_constant_axes,
-                    "memory_usage_bytes": sum(
-                        int(part.nbytes) for part in group_parts
-                    ),
+                    "memory_usage_bytes": row_count * len(group_kind_totals) * np.dtype(np.float64).itemsize,
                 }
                 reports_by_group["missing_values"] = sum(
                     col["missing_count"] for col in column_reports
@@ -595,7 +606,8 @@ def build_pickle_profile(
                 reports_by_group["schema_inconsistency"] = None
                 reports_by_group["files"] = group_files
                 group_reports.append(reports_by_group)
-                del group_parts
+                for part, _ in group_parts:
+                    part.unlink()
             db.commit()
 
             for file_id, entry in file_reports.items():

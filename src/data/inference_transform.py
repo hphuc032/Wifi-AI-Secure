@@ -60,6 +60,10 @@ class InferenceTransformer:
             raise ValueError("model schema: fitted output feature names, count or order do not match")
         self.fit_scope = scope
 
+    def state_metadata(self):
+        """Return a detached snapshot of validated fitted-state metadata."""
+        return self._processor.to_dict()
+
     @staticmethod
     def _raw(value):
         if isinstance(value, (TransformResult, LabeledTransformResult)):

@@ -26,7 +26,7 @@ class CsvRecord:
 
 def iter_csv_batches(dataset_path, schema: FeatureSchema | None = None, chunk_size=4096,
                      encoding=None, *, dataset_source=None, dataset_version=None,
-                     capture_ids=None):
+                     capture_ids=None, validate_numeric=True):
     """Yield lists of records. Row numbers are starting physical lines, including the header."""
     if type(chunk_size) is not int or chunk_size < 1:
         raise ValueError("chunk_size must be a positive integer")
@@ -69,7 +69,7 @@ def iter_csv_batches(dataset_path, schema: FeatureSchema | None = None, chunk_si
                     if len(row) != len(header):
                         raise ValueError(f"Expected {len(header)} fields, got {len(row)}")
                     values = dict(zip(header, row))
-                    if schema:
+                    if schema and validate_numeric:
                         for col in schema.numeric_features:
                             if value_kind(values[col]) in {"text", "nonfinite"}:
                                 raise ValueError(f"Invalid numeric feature {col!r}")

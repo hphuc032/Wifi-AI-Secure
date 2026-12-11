@@ -3,6 +3,9 @@ from collections import Counter
 from dataclasses import asdict
 from importlib.metadata import version
 from platform import python_version
+from statistics import median
+
+import numpy as np
 from time import perf_counter
 
 from src.evaluation.anomaly import binary_detection_metrics
@@ -22,8 +25,41 @@ def attack_probabilities(probabilities, class_order, normal_label):
     return tuple(sum(row[i] for i in attack_columns) for row in probabilities)
 
 
+def benchmark_classifier(model, rows, *, batch_size=256, repeats=5):
+    """Compare ordered outputs and measure warm predict-only latency on identical rows."""
+    if not rows or type(batch_size) is not int or batch_size < 1:
+        raise ValueError("benchmark needs rows and a positive integer batch size")
+    if type(repeats) is not int or repeats < 1:
+        raise ValueError("repeats must be a positive integer")
+    batches = tuple(rows[start:start + batch_size] for start in range(0, len(rows), batch_size))
+    full = tuple(model.predict(rows))
+    chunked = tuple(label for batch in batches for label in model.predict(batch))
+    if len(full) != len(rows) or full != chunked:
+        raise ValueError("full and chunked predictions differ")
+    scores = np.asarray(model.predict_proba(rows))
+    chunk_scores = np.concatenate([model.predict_proba(batch) for batch in batches])
+    if (scores.shape != (len(rows), len(model.class_order)) or chunk_scores.shape != scores.shape
+            or not np.isfinite(scores).all()
+            or not np.allclose(scores, chunk_scores, atol=1e-6, rtol=0)):
+        raise ValueError("full and chunked probability outputs differ")
+    samples = []
+    for _ in range(repeats):
+        start = perf_counter()
+        for batch in batches:
+            model.predict(batch)
+        samples.append((perf_counter() - start) * 1000)
+    return {
+        "rows": len(rows), "batch_size": batch_size, "batch_rows": [len(batch) for batch in batches],
+        "samples_ms": samples, "median_ms": median(samples), "min_ms": min(samples),
+        "max_ms": max(samples), "max_probability_delta": float(np.max(np.abs(scores - chunk_scores))),
+        "class_order": list(model.class_order),
+        "measurement": "warm_predict_only_all_chunks_excludes_fit_preprocessing_and_io",
+    }
+
+
 def compare_validation(*, config, train, validation, normal_label, git_sha,
-                       train_ids, validation_ids, fixture_version, target_fpr, min_normal_support):
+                       train_ids, validation_ids, fixture_version, target_fpr, min_normal_support,
+                       benchmark_repeats=None):
     """Use supplied transformed splits. Test data is outside this interface."""
     validate_git_sha(git_sha)
     classes = config.class_order
@@ -71,6 +107,10 @@ def compare_validation(*, config, train, validation, normal_label, git_sha,
             "inference_latency_ms": latency_ms, "artifact_size_bytes": None,
             "latency_measurement": "single_validation_batch_probability_and_argmax_smoke",
         }
+        if benchmark_repeats is not None:
+            # Repeat validation rows only for timing; official metric denominators stay intact.
+            probe = tuple(x_valid[i % len(x_valid)] for i in range(513))
+            runs[name]["benchmark"] = benchmark_classifier(model, probe, repeats=benchmark_repeats)
         if name == "feedforward":
             runs[name]["checkpoint"] = model.training_summary
         multiclass[name] = classification_metrics(

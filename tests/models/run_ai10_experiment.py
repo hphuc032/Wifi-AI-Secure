@@ -64,6 +64,18 @@ def markdown(reports):
                          for column in values]
                 lines.append(f"| {fixture} | {model} | " + " | ".join(cells) + " |")
         lines.append("")
+    benchmarks = [(report, name, run["benchmark"]) for report in reports
+                  for name, run in report["models"].items() if "benchmark" in run]
+    if benchmarks:
+        lines += ["## CPU batch benchmark", "",
+                  "Predict-only milliseconds across 513 synthetic probe rows (256+256+1).", "",
+                  "| Fixture | Seed | Model | Min | Median | Max | Max score delta |",
+                  "|---|---:|---|---:|---:|---:|---:|"]
+        for report, name, run in benchmarks:
+            lines.append(f"| {report['fixture']} | {report['seed']} | {name} | "
+                         f"{run['min_ms']:.3f} | {run['median_ms']:.3f} | {run['max_ms']:.3f} | "
+                         f"{run['max_probability_delta']:.3g} |")
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -72,9 +84,13 @@ def main():
     parser.add_argument("--git-sha", required=True)
     parser.add_argument("--json", type=Path, required=True)
     parser.add_argument("--markdown", type=Path, required=True)
+    parser.add_argument("--benchmark-repeats", type=int)
     args = parser.parse_args()
+    if args.benchmark_repeats is not None and args.benchmark_repeats < 1:
+        parser.error("--benchmark-repeats must be positive")
     reports = [
-        {"fixture": fixture, **compare_validation(git_sha=args.git_sha,
+        {"fixture": fixture, "seed": seed, **compare_validation(git_sha=args.git_sha,
+                                                 benchmark_repeats=args.benchmark_repeats,
                                                  **experiment_inputs(fixture, seed))}
         for fixture in FIXTURES for seed in (42, 73, 109)
     ]

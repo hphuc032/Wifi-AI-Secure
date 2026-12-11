@@ -10,7 +10,7 @@ from src.models.feedforward import FeedForward
 from src.models.isolation_forest import IsolationForest
 from src.models.random_forest import RandomForest
 from src.models.xgboost_classifier import XGBoost
-from src.training.comparison import attack_probabilities, compare_validation
+from src.training.comparison import attack_probabilities, benchmark_classifier, compare_validation
 from src.training.validation import Split
 from test_ai09_isolation_forest import Untouched
 
@@ -19,6 +19,27 @@ SHA = "9dba8afd6e0fe65c7e0db7724ee1f0a5dbf8f994"
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_benchmark_keeps_order_across_batch_boundary(self):
+        class Classifier:
+            class_order = ("A", "B")
+
+            def predict(self, rows):
+                return tuple("A" if row[0] else "B" for row in rows)
+
+            def predict_proba(self, rows):
+                return tuple((0.8, 0.2) if row[0] else (0.3, 0.7) for row in rows)
+
+        rows = tuple((i % 2,) for i in range(513))
+        model = Classifier()
+        report = benchmark_classifier(model, rows, repeats=3)
+        self.assertEqual(report["batch_rows"], [256, 256, 1])
+        self.assertEqual(report["max_probability_delta"], 0)
+        self.assertEqual(len(report["samples_ms"]), 3)
+        self.assertEqual(report["class_order"], ["A", "B"])
+        with patch.object(model, "predict", side_effect=lambda batch: ("A",) * (len(batch) - 1)):
+            with self.assertRaisesRegex(ValueError, "predictions differ"):
+                benchmark_classifier(model, rows)
+
     def test_models_share_splits_and_metrics_reproduce_without_test(self):
         args = experiment_inputs("overlap", 42)
         config, train, valid = (args[key] for key in ("config", "train", "validation"))

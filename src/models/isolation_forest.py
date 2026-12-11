@@ -9,6 +9,14 @@ from src.training.validation import names, numeric_row, require_sequence
 
 
 @dataclass(frozen=True)
+class AnomalyResult:
+    """Binary decision paired with an uncalibrated score; larger means more anomalous."""
+
+    anomaly_score: float
+    is_anomaly: bool
+
+
+@dataclass(frozen=True)
 class IsolationForestConfig:
     n_estimators: int = 100
     max_samples: int | str = "auto"
@@ -62,7 +70,13 @@ class IsolationForest:
         rows = self._rows(features, feature_names)
         return tuple(-float(score) for score in self._model.score_samples(rows))
 
-    def predict(self, features, *, feature_names, threshold):
+    def detect(self, features, *, feature_names, threshold) -> tuple[AnomalyResult, ...]:
+        """Score once and apply the strict greater-than threshold without class labels."""
         if type(threshold) not in (int, float) or not isfinite(threshold):
             raise ValueError("threshold must be finite")
-        return tuple(score > threshold for score in self.score(features, feature_names=feature_names))
+        return tuple(AnomalyResult(score, score > threshold)
+                     for score in self.score(features, feature_names=feature_names))
+
+    def predict(self, features, *, feature_names, threshold):
+        return tuple(result.is_anomaly for result in
+                     self.detect(features, feature_names=feature_names, threshold=threshold))

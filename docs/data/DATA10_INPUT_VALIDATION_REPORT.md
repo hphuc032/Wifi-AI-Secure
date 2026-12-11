@@ -81,6 +81,10 @@ vẫn dùng state thử nghiệm. Ngữ nghĩa feature và AWID3 CSV chính th�
 chưa được xác minh đầy đủ, split chính thức còn BLOCKED. DATA-10
 không cung cấp OOD detector hoặc xác lập G1/G2/G3/G4.
 
-Kết quả trên Python 3.14.2 với thư mục Zenodo v1 có sẵn là 28 test
-DATA-10 và 215 test DATA đạt, 0 lỗi và 0 bỏ qua. Python 3.11 chưa
-được xác minh trên máy này.
+Kiểm thử cục bộ tại commit `9376e0b` trên CPython 3.11.18 với
+`WIFI_ZENODO_ROOT` cho kết quả 216 test DATA đạt, 0 lỗi và 0 bỏ qua,
+gồm smoke test PKL thật. Regression test xác nhận kết quả batch khớp
+transform trực tiếp khi generator dùng lại cùng một dict.
+
+Ở commit `4c57c54`, Python 3.14.2 đạt 215 test DATA trước khi bổ sung
+regression test này. Kết quả cục bộ chưa xác nhận CI của PR.

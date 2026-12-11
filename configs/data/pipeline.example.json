@@ -1,0 +1,27 @@
+{
+  "pipeline_version": "1.0",
+  "dataset": {
+    "source": "AWID3-CSV",
+    "version": "REPLACE_WITH_RELEASE_VERSION",
+    "format": "csv",
+    "root": "REPLACE_WITH_EXTRACTED_DATASET",
+    "label_column": "Label"
+  },
+  "schema": {
+    "path": null
+  },
+  "processing": {
+    "mode": "inspect",
+    "chunk_size": 4096,
+    "invalid_numeric": "error",
+    "missing_tokens": [],
+    "strip_categories": false
+  },
+  "preprocessing": {
+    "state_path": null
+  },
+  "output": {
+    "directory": "REPLACE_WITH_NEW_OUTPUT_DIRECTORY",
+    "format": "jsonl"
+  }
+}

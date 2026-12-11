@@ -1,3 +1,5 @@
+from contextlib import contextmanager
+
 import pytest
 
 from src.data import pipeline
@@ -94,17 +96,34 @@ def test_source_change_aborts_publication_then_allows_retry(release, monkeypatch
 def test_write_failure_does_not_publish_rows_and_retry_succeeds(release, monkeypatch):
     directory, _, _ = release
     open_file = type(directory).open
+    writes = 0
+
+    @contextmanager
+    def partial_writer(handle):
+        class FailAfterFirstRow:
+            def write(self, value):
+                nonlocal writes
+                if writes == 2:
+                    raise OSError("injected output write failure")
+                writes += 1
+                return handle.write(value)
+
+        with handle:
+            yield FailAfterFirstRow()
 
     def fail_output(path, *args, **kwargs):
+        handle = open_file(path, *args, **kwargs)
         if path.name == "processed.jsonl" and args == ("x",):
-            raise OSError("injected output write failure")
-        return open_file(path, *args, **kwargs)
+            return partial_writer(handle)
+        return handle
 
     with monkeypatch.context() as patch:
         patch.setattr(type(directory), "open", fail_output)
         failed = run(release, "failed")
     assert failed["status"] == "FAILED"
-    assert failed["error"]["message"] == "injected output write failure"
+    assert writes == 2
+    assert failed["error"] == {"stage": "output", "message": "injected output write failure"}
+    assert failed["rows"]["written"] == 0
     assert not (directory / "failed" / "processed.jsonl").exists()
     assert not list(directory.glob(".data12-*"))
     assert run(release, "retry")["status"] == "SUCCESS"

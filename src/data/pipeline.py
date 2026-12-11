@@ -27,6 +27,7 @@ from .preprocessing import RowTransformError
 from .profiling import build_profile
 
 PIPELINE_VERSION = "1.0"
+CONFIG_ARTIFACTS = ("schema", "mapping", "state", "split_manifest")
 
 
 class Blocked(ValueError):
@@ -182,7 +183,7 @@ def _schema(config, selected, manifest):
     return schema, mapping
 
 
-def _transformer(config, schema, mapping, manifest):
+def _transformer(config, schema, mapping, manifest, original_config):
     if config.state is None or not config.state.is_file() or config.state_sha256 is None:
         raise Blocked("A fitted preprocessing state and expected SHA-256 are required")
     if config.mode == "official":
@@ -199,9 +200,10 @@ def _transformer(config, schema, mapping, manifest):
         ):
             raise ValueError("DATA-06 dataset or feature mapping version differs")
         ref = split["preprocessing_state"]
-        if (config.split_manifest.parent / ref["path"]).resolve() != config.state or ref["sha256"] != config.state_sha256:
+        if ((original_config.split_manifest.parent / ref["path"]).resolve() != original_config.state
+                or ref["sha256"] != config.state_sha256):
             raise ValueError("Configured state differs from DATA-06 state reference")
-        load_train_state(config.split_manifest.parent, split, mapping)
+        load_train_state(config.state.parent, split, mapping)
         manifest["split_manifest"] = {"sha256": _sha(config.split_manifest), "status": split["split_status"]}
     names = config.model_feature_names
     if names is None:
@@ -342,10 +344,18 @@ def _execute(config):
         snapshot = Path(directory) / "source"
         staging.mkdir()
         stable_config = {key: value for key, value in asdict(config).items()
-                         if key not in ("root", "output", "schema", "mapping", "state", "split_manifest")}
-        for key in ("schema", "mapping", "state", "split_manifest"):
+                         if key not in ("root", "output", *CONFIG_ARTIFACTS)}
+        artifact_paths = dict.fromkeys(CONFIG_ARTIFACTS)
+        for key in CONFIG_ARTIFACTS:
             path = getattr(config, key)
-            stable_config[f"{key}_sha256"] = _sha(path) if path is not None and path.is_file() else None
+            stable_config[f"{key}_sha256"] = None
+            if path is not None and path.is_file():
+                private_path = Path(directory) / "config" / key / path.name
+                private_path.parent.mkdir(parents=True)
+                shutil.copyfile(path, private_path)
+                artifact_paths[key] = private_path
+                stable_config[f"{key}_sha256"] = _sha(private_path)
+        artifact_config = replace(config, **artifact_paths)
         manifest = {
             "pipeline_version": PIPELINE_VERSION, "status": "FAILED", "configuration": stable_config,
             "configuration_sha256": _fingerprint(stable_config),
@@ -367,10 +377,10 @@ def _execute(config):
             manifest["stages"]["profiling"] = "PASS"
             if config.mode != "inspect":
                 manifest["active_stage"] = "schema"
-                schema, mapping = _schema(config, selected, manifest)
+                schema, mapping = _schema(artifact_config, selected, manifest)
                 manifest["stages"]["schema"] = "PASS"
                 manifest["active_stage"] = "state"
-                processor = _transformer(config, schema, mapping, manifest)
+                processor = _transformer(artifact_config, schema, mapping, manifest, config)
                 manifest["stages"]["state"] = "PASS"
                 _process(snapshot_config, staging, manifest, schema, mapping, processor, selected, profiles)
             manifest["active_stage"] = "validation"
@@ -378,7 +388,7 @@ def _execute(config):
                     != {entry["path"] for entry in files}
                     or any(_sha(config.root / entry["path"]) != entry["sha256"] for entry in files)):
                 raise ValueError("Source files changed during pipeline execution")
-            for key in ("schema", "mapping", "state", "split_manifest"):
+            for key in CONFIG_ARTIFACTS:
                 path = getattr(config, key)
                 actual = _sha(path) if path is not None and path.is_file() else None
                 if actual != stable_config[f"{key}_sha256"]:
@@ -390,7 +400,10 @@ def _execute(config):
             manifest["status"] = status
             manifest["stages"][manifest["active_stage"]] = status
             message = str(error)
-            for key in ("root", "output", "schema", "mapping", "state", "split_manifest"):
+            for key, path in artifact_paths.items():
+                if path is not None:
+                    message = message.replace(str(path), f"<{key}>").replace(path.as_posix(), f"<{key}>")
+            for key in ("root", "output", *CONFIG_ARTIFACTS):
                 path = getattr(config, key)
                 if path is not None:
                     message = message.replace(str(path), f"<{key}>").replace(path.as_posix(), f"<{key}>")

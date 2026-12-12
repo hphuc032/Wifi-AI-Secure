@@ -7,21 +7,22 @@ from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 import json
+import sys
 from pathlib import Path
 from threading import RLock
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Union
 
 import numpy as np
 
 from src.models.experimental_predictor import ExperimentalPredictor, _verified_bytes
-from src.models.feedforward import FeedForward
 from src.models.random_forest import RandomForest
 from src.models.xgboost_classifier import XGBoost
 
 if TYPE_CHECKING:
+    from src.models.feedforward import FeedForward
     from src.data.preprocessing import TransformResult
 
-ReplayModel = RandomForest | XGBoost | FeedForward
+ReplayModel = Union[RandomForest, XGBoost, "FeedForward"]
 PredictionRecords = list[dict[str, str]]
 
 
@@ -29,9 +30,17 @@ class BundleVerificationError(ValueError):
     """The loaded bundle does not match the trusted or replay identity."""
 
 
+def _is_fitted_adapter(model: ReplayModel) -> bool:
+    # An existing FeedForward instance already has its defining module loaded.
+    module = sys.modules.get("src.models.feedforward")
+    cls = type(model)
+    supported = cls is RandomForest or cls is XGBoost or cls is getattr(module, "FeedForward", None)
+    return supported and model._model is not None
+
+
 def loaded_model_sha256(model: ReplayModel) -> str:
     """Fingerprint fitted inference state using the versioned AI format v1."""
-    if type(model) not in (RandomForest, XGBoost, FeedForward) or model._model is None:
+    if not _is_fitted_adapter(model):
         raise BundleVerificationError("unsupported or unfitted model")
     backend = model._model
     digest = sha256(b"wifi-ai-loaded-model-v1\0")
@@ -115,7 +124,7 @@ class VerifiedReplayBundle:
             raise BundleVerificationError("a verified runtime cannot be reinitialized")
         if type(expected) is not VerifiedBundleIdentity:
             raise BundleVerificationError("a trusted bundle identity is required")
-        if type(model) not in (RandomForest, XGBoost, FeedForward) or model._model is None:
+        if not _is_fitted_adapter(model):
             raise BundleVerificationError("unsupported or unfitted model")
         mapping_path, state_path = Path(mapping_path).resolve(), Path(state_path).resolve()
         predictor = ExperimentalPredictor.load(

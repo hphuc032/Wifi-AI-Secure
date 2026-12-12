@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from src.api.inference import ExperimentalInference
+from src.api.replay_runtime import ReplayRuntimeConfig
 from src.api.routes import experimental_router, router
 from src.api.replay_routes import replay_router
 from src.api.services import EventNotFound
@@ -61,13 +62,10 @@ def create_app(
     *,
     experimental_inference: ExperimentalInference | None = None,
     experimental_inference_token: str | None = None,
-    experimental_replay_verifier: object | None = None,
-    experimental_replay_processor: object | None = None,
+    experimental_replay_runtime: ReplayRuntimeConfig | None = None,
 ) -> FastAPI:
     requires_experimental_token = (
-        experimental_inference is not None
-        or experimental_replay_verifier is not None
-        or experimental_replay_processor is not None
+        experimental_inference is not None or experimental_replay_runtime is not None
     )
     if requires_experimental_token and (
         not experimental_inference_token
@@ -93,7 +91,18 @@ def create_app(
         except DatabaseError as error:
             logger.error("Event storage initialization failed (%s)", type(error).__name__)
             application.state.database_startup_error = type(error)
-        yield
+        if experimental_replay_runtime is not None:
+            application.state.replay_execution = None
+            try:
+                application.state.replay_execution = await run_in_threadpool(
+                    experimental_replay_runtime.load
+                )
+            except Exception:
+                logger.error("Experimental replay runtime unavailable")
+        try:
+            yield
+        finally:
+            application.state.replay_execution = None
 
     application = FastAPI(
         title="Wifi-AI Secure API",
@@ -104,8 +113,7 @@ def create_app(
     application.state.event_repository = repository
     application.state.replay_repository = replay_repository
     application.state.experimental_inference = experimental_inference
-    application.state.experimental_replay_verifier = experimental_replay_verifier
-    application.state.experimental_replay_processor = experimental_replay_processor
+    application.state.replay_execution = None
     application.state.experimental_inference_token = (
         experimental_inference_token.encode("ascii") if requires_experimental_token else None
     )

@@ -3,12 +3,12 @@
 import hashlib
 from collections.abc import Mapping, Sequence
 from io import BytesIO
-from typing import Annotated, Literal, Protocol
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Body, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, model_validator
 
-from src.api.predictor_integration import FeatureBatch
+from src.api.replay_runtime import IdentityMismatch, ReplayExecution
 from src.api.schemas import CreateDetectionEvent, DetectionEvent, NonBlankString
 from src.app.csv_replay import CsvLimits, CsvValidationError, iter_validated_csv_batches
 from src.database.repository import DatabaseError, DatabaseUnavailable
@@ -82,23 +82,23 @@ class VerifiedReplayProvenance(BaseModel):
     feature_schema_version: NonBlankString
 
 
-class ReplayManifestVerifier(Protocol):
-    def verify(self, manifest: ReplayManifest) -> VerifiedReplayProvenance:
-        """Hash and compare the actual mapping, state, and loaded model artifact."""
-        ...
+def _execution(request: Request) -> ReplayExecution:
+    execution = request.app.state.replay_execution
+    if execution is None:
+        raise HTTPException(503, "Experimental replay runtime unavailable")
+    return execution
 
 
-class ReplayBatchProcessor(Protocol):
-    def prepare_batch(
-        self,
-        *,
-        manifest: ReplayManifest,
-        rows: tuple[tuple[int | float, ...], ...],
-        replay_id: str,
-        start_row: int,
-    ) -> FeatureBatch:
-        """Raw: transform once. Prepared: never transform. Never fit/refit; preserve row order."""
-        ...
+def _identity_error() -> HTTPException:
+    return HTTPException(409, {"error_code": "BUNDLE_IDENTITY_MISMATCH",
+                               "message": "Experimental replay identity mismatch"})
+
+
+def _verified(projection, manifest: ReplayManifest) -> VerifiedReplayProvenance:
+    verified = VerifiedReplayProvenance.model_validate(projection)
+    if any(getattr(manifest, key) != value for key, value in verified.model_dump().items()):
+        raise ValueError("Manifest mismatch")
+    return verified
 
 
 class ReplayBatchRequest(BaseModel):
@@ -257,29 +257,17 @@ def create_experimental_replay(
         str, Header(alias="Idempotency-Key", pattern=r"^[0-9a-f]{32}$")
     ],
 ) -> ReplayCreated:
-    if request.app.state.experimental_replay_verifier is None:
-        raise HTTPException(503, "Experimental replay verifier unavailable")
+    execution = _execution(request)
     manifest = _manifest_from_header(manifest_header)
     total_rows = _validate_complete_csv(csv_payload, manifest)
 
     try:
-        verified = VerifiedReplayProvenance.model_validate(
-            request.app.state.experimental_replay_verifier.verify(manifest)
-        )
-        expected = {
-            "feature_mapping_version": manifest.feature_mapping_version,
-            "feature_mapping_sha256": manifest.feature_mapping_sha256,
-            "preprocessing_format_version": manifest.preprocessing_format_version,
-            "preprocessing_version": manifest.preprocessing_version,
-            "preprocessing_state_sha256": manifest.preprocessing_state_sha256,
-            "fit_scope": manifest.fit_scope,
-            "model_artifact_sha256": manifest.model_artifact_sha256,
-            "model_name": manifest.model_name,
-            "model_version": manifest.model_version,
-            "feature_schema_version": manifest.feature_schema_version,
-        }
-        if verified.model_dump() != expected:
-            raise ValueError("Verified artifacts differ from caller declaration")
+        pin, projection = execution.pin()
+        if pin["execution_mode"] != "EXPERIMENTAL":
+            raise IdentityMismatch
+        verified = _verified(projection, manifest)
+    except IdentityMismatch:
+        raise _identity_error() from None
     except Exception:
         raise HTTPException(422, "Replay manifest verification failed") from None
 
@@ -306,7 +294,7 @@ def create_experimental_replay(
             input_mode=manifest.input_mode,
             csv_sha256=checksum,
             total_rows=total_rows,
-            provenance=provenance,
+            provenance=provenance | {"bundle_identity": pin},
             csv_payload=csv_payload,
         )
     except ReplayConflict:
@@ -317,7 +305,7 @@ def create_experimental_replay(
             or existing["total_rows"] != total_rows
             or existing["input_mode"] != manifest.input_mode
             or existing["input_source"] != manifest.input_source
-            or existing["provenance"] != provenance
+            or existing["provenance"] != (provenance | {"bundle_identity": pin})
         ):
             raise HTTPException(409, "Idempotency key conflicts with another replay") from None
         run = existing
@@ -343,6 +331,20 @@ def replay_experimental_batch(
         raise HTTPException(404, "Replay not found")
     if payload.start_row + payload.row_count > int(run["total_rows"]):
         raise HTTPException(422, "Replay batch exceeds the validated file")
+    execution = _execution(request)
+    try:
+        provenance = run["provenance"]
+        pin = provenance["bundle_identity"]
+        expected = execution.restore(pin)
+        manifest = ReplayManifest.model_validate(provenance["manifest"])
+        verified = _verified(expected.app_provenance(), manifest)
+        if (provenance["verified"] != verified.model_dump()
+                or provenance["execution_mode"] != pin["execution_mode"]
+                or manifest.input_mode != run["input_mode"]
+                or manifest.input_source != run["input_source"]):
+            raise IdentityMismatch
+    except Exception:
+        raise _identity_error() from None
     if run["status"] == "FAILED":
         raise HTTPException(409, "Failed replay requires an explicit reset policy")
 
@@ -365,7 +367,6 @@ def replay_experimental_batch(
         csv_payload = repository.get_payload(replay_id)
         if hashlib.sha256(csv_payload).hexdigest() != run["csv_sha256"]:
             raise HTTPException(409, "Staged replay checksum mismatch")
-        manifest = ReplayManifest.model_validate(run["provenance"]["manifest"])
         rows, hashes = _extract_rows(
             csv_payload, manifest, payload.start_row, payload.row_count
         )
@@ -389,39 +390,35 @@ def replay_experimental_batch(
     except ReplayPayloadUnavailable:
         raise HTTPException(409, "Replay payload is unavailable for this status") from None
 
-    processor = request.app.state.experimental_replay_processor
-    inference = request.app.state.experimental_inference
-    if processor is None or inference is None:
-        raise HTTPException(503, "Experimental replay predictor unavailable")
-
     try:
-        feature_batch = processor.prepare_batch(
-            manifest=manifest,
-            rows=rows,
-            replay_id=replay_id,
-            start_row=payload.start_row,
-        )
-        if not isinstance(feature_batch, FeatureBatch):
-            raise ValueError("Replay feature processor must return FeatureBatch")
-        produced = inference.prepare_replay_events(
-            feature_batch,
-            source=manifest.input_source,
-            replay_id=replay_id,
-            start_row=payload.start_row,
-        )
-        if not isinstance(produced, Sequence) or isinstance(produced, (str, bytes, bytearray)):
-            raise ValueError("Replay inference must return an ordered event sequence")
-        if len(produced) != payload.row_count:
-            raise ValueError("Replay inference output count mismatch")
-        events = [
-            _event_for_row(
-                event,
-                replay_id=replay_id,
-                row_index=payload.start_row + offset,
+        with execution.verified_batch(expected):
+            feature_batch = execution.prepare_batch(
                 manifest=manifest,
+                rows=rows,
+                replay_id=replay_id,
+                start_row=payload.start_row,
             )
-            for offset, event in enumerate(produced)
-        ]
+            produced = execution.inference.prepare_replay_events(
+                feature_batch,
+                source=manifest.input_source,
+                replay_id=replay_id,
+                start_row=payload.start_row,
+            )
+            if not isinstance(produced, Sequence) or isinstance(produced, (str, bytes, bytearray)):
+                raise ValueError("Replay inference must return an ordered event sequence")
+            if len(produced) != payload.row_count:
+                raise ValueError("Replay inference output count mismatch")
+            events = [
+                _event_for_row(
+                    event,
+                    replay_id=replay_id,
+                    row_index=payload.start_row + offset,
+                    manifest=manifest,
+                )
+                for offset, event in enumerate(produced)
+            ]
+    except IdentityMismatch:
+        raise _identity_error() from None
     except Exception:
         try:
             failed = repository.mark_batch_failure(
@@ -491,4 +488,5 @@ def get_experimental_replay(replay_id: str, request: Request) -> ReplayStatusRes
     run = _repository(request).get_replay(replay_id)
     if run is None:
         raise HTTPException(404, "Replay not found")
+    run["provenance"].pop("bundle_identity", None)
     return ReplayStatusResponse(**run)

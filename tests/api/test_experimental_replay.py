@@ -1,3 +1,5 @@
+from contextlib import nullcontext
+from types import SimpleNamespace
 import json
 import sqlite3
 
@@ -52,9 +54,10 @@ class Verifier:
         self.calls = 0
         self.mismatch = mismatch
 
-    def verify(self, declared):
+    def pin(self):
+        declared = SimpleNamespace(**manifest())
         self.calls += 1
-        return {
+        projection = {
             "feature_mapping_version": declared.feature_mapping_version,
             "feature_mapping_sha256": ("9" * 64 if self.mismatch else declared.feature_mapping_sha256),
             "preprocessing_format_version": declared.preprocessing_format_version,
@@ -66,6 +69,12 @@ class Verifier:
             "model_version": declared.model_version,
             "feature_schema_version": declared.feature_schema_version,
         }
+        self.projection = projection
+        return projection | {"execution_mode": "EXPERIMENTAL"}, projection
+
+    def restore(self, pin):
+        assert pin == self.projection | {"execution_mode": "EXPERIMENTAL"}
+        return SimpleNamespace(app_provenance=lambda: self.projection)
 
 
 class Processor:
@@ -110,8 +119,10 @@ def configured_app(tmp_path, *, rows_processor=None, mismatch=False):
         tmp_path / "events.sqlite3",
         experimental_inference=FakeInference(),
         experimental_inference_token=TOKEN,
-        experimental_replay_verifier=verifier,
-        experimental_replay_processor=processor,
+    )
+    app.state.replay_execution = SimpleNamespace(
+        pin=verifier.pin, restore=verifier.restore, verified_batch=lambda expected: nullcontext(),
+        prepare_batch=processor.prepare_batch, inference=app.state.experimental_inference,
     )
     return app, verifier, processor
 

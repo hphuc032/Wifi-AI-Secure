@@ -161,9 +161,9 @@ If the result of a SQLite commit is uncertain, query `replay_event_rows` and ver
 
 ## 7. Batch execution sequence
 
-1. Load the replay and immutable staged CSV.
+1. Load the replay and verify the stored identity before any retry, including cached results. Load the staged CSV for pending work.
 2. Parse the requested row range and compute row hashes from original record bytes.
-3. Call the injected replay feature processor to produce a `FeatureBatch`. For raw mode it must call the verified DATA transform once; for prepared mode it must pass the already-prepared rows unchanged. It must never fit/refit.
+3. Call the pinned ReplayExecution inside the synchronous bundle guard to produce a `FeatureBatch`. For raw mode it must call the verified DATA transform once; for prepared mode it must pass the already-prepared rows unchanged. It must never fit/refit.
 4. Call the existing `ExperimentalInference.prepare_replay_events`, which uses PredictorAdapter once, validates output count/order/schema, and applies the existing APP AlertPolicy without writing.
 5. Prepare all deterministic event IDs and replay details before opening the write transaction.
 6. In one SQLite transaction, insert all events, row mappings, and updated replay progress/status.
@@ -200,16 +200,36 @@ Inference/alert failure before step 7 writes no events for the batch. SQLite fai
 APP-12.2 remains EXPERIMENTAL even after all APP tests pass. G2, G3, and G4 are independent acceptance gates.
 
 
-## 10. APP-12.2 first implementation boundary
+## 10. XGBoost-only runtime (EXPERIMENTAL)
 
-The initial API/repository slice uses these typed extension points:
+Pass a server-owned `ReplayRuntimeConfig(artifact_path, manifest_path, mapping_path, state_path, policy)`
+to `create_app(experimental_replay_runtime=..., experimental_inference_token=...)`.
+Use Path objects and a matching APP AlertPolicy. The existing bearer-token rules apply.
+The APP-11 predictor remains independent. Without replay configuration no AI loader is needed.
+Use the xgboost profile and the [AI loader trust policy](../ai/AI_MODEL_ARTIFACT_LOADER.md).
+Provision the approved manifest independently on read-only storage. APP cannot establish publisher
+trust or filesystem permissions. No paths come from HTTP. Lifespan loads the approved synthetic
+export once. Invalid configuration or dependencies disable replay execution (503), without fallback.
+Changing the artifact or manifest on disk requires restart to reload and verify it.
 
-- `ReplayManifestVerifier.verify(manifest) -> VerifiedReplayProvenance`: must independently hash the actual loaded Feature Mapping, preprocessing state, and model artifact/weights. The returned values are compared field-for-field with the manifest. The verified object includes mapping version/checksum, preprocessing format/version/state checksum/fit scope, feature schema version, model name/version, and model artifact SHA-256.
-- `ReplayBatchProcessor.prepare_batch(...)->FeatureBatch`: DATA/AI-owned bridge. It receives the explicit input mode and original parsed rows. Raw mode transforms exactly once; Prepared mode never transforms again. No fitting or refitting is permitted.
-- `ExperimentalInference.prepare_replay_events(...)`: APP-owned prediction/alert preparation. It uses the existing PredictorAdapter and AlertPolicy but performs no persistence.
-- `ReplayRepository.commit_batch(...)`: APP-owned atomic write of DetectionEvents, row mappings, and progress in one `BEGIN IMMEDIATE` transaction.
+Creation compares the caller declaration against the verified runtime. A declaration mismatch
+returns 422. SQLite provenance_json stores the complete server-generated bundle_identity including
+execution_mode privately. Creation and status responses retain the existing verified projection.
+Pre-integration runs without a pin cannot be resumed or implicitly upgraded.
 
-The replay API fails closed when its verifier, feature processor, or ExperimentalInference instance is unavailable. A verifier mismatch is rejected before a replay run is created. A predictor/feature-preparation failure writes no events for that batch.
+Every batch restores VerifiedBundleIdentity and verifies loaded weights, mapping, fitted state,
+schema and fit scope before checking for already committed rows. A mismatch returns 409 with
+detail.error_code BUNDLE_IDENTITY_MISMATCH and leaves status and progress unchanged. Restore the
+original runtime to retry the exact range. The synchronous route holds one verified_batch guard
+through transform, PredictorAdapter, alert evaluation and event preparation. The same bundle
+performs transform_raw and predict. Prepared CSV bypasses transform after checking the declared
+metadata and order against the pin and adapter. CSV values alone cannot prove their processing history.
+Only a successful guard exit permits ReplayRepository.commit_batch to open its atomic transaction.
+A late mismatch discards in-memory results. No fit or refit occurs in the replay service.
+
+Run `python -m pytest tests/api/test_replay_runtime.py -q` in the combined XGBoost and APP environment.
+Exports are disposable synthetic test data. External prefitted baselines are still required for
+cross-version evidence. G2, G3 and G4 remain BLOCKED.
 
 The staged CSV is retained while VALIDATED/RUNNING/PARTIAL so retries always read the same immutable bytes. The BLOB is set to NULL in the same transaction that completes the final batch; event mappings and row hashes remain. For a retry after completion, the API accepts only the exact original batch boundary and returns the stored events; the batch endpoint does not accept alternate row data.
 

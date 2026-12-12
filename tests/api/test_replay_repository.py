@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -83,7 +84,7 @@ def test_changed_hash_and_partial_overlap_are_conflicts(repository):
 
 
 def test_trigger_failure_rolls_back_events_mappings_and_progress(repository):
-    with sqlite3.connect(repository.path) as db:
+    with closing(sqlite3.connect(repository.path)) as db, db:
         db.executescript(
             """
             CREATE TRIGGER fail_second_replay_event
@@ -107,8 +108,9 @@ def test_trigger_failure_rolls_back_events_mappings_and_progress(repository):
     assert run["committed_rows"] == 0
     assert run["status"] == "VALIDATED"
     assert repository.list_events() == []
-    with sqlite3.connect(repository.path) as db:
+    with closing(sqlite3.connect(repository.path)) as db, db:
         assert db.execute("SELECT COUNT(*) FROM replay_event_rows").fetchone() == (0,)
+    repository.path.unlink()
 
 
 def test_partial_failure_preserves_committed_prefix(repository):

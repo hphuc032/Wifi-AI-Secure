@@ -1,8 +1,8 @@
 # APP-12.2 · Experimental CSV replay contract
 
-**Status:** APPROVED TO IMPLEMENT, subject to the implementation gates below.  
-**Execution mode:** EXPERIMENTAL only.  
-**Base:** `develop` after APP-12.1 PR #18 merge (`df4995d89a17412ebe790d4c1c00def3761b4170`).  
+**Status:** APPROVED TO IMPLEMENT, subject to the implementation gates below.
+**Execution mode:** EXPERIMENTAL only.
+**Base:** `develop` after APP-12.1 PR #18 merge (`df4995d89a17412ebe790d4c1c00def3761b4170`).
 **Branch:** `feature/app-12-2-experimental-replay`.
 
 This contract adds CSV → DATA → AI Predictor → SQLite replay integration. It does not establish G2, G3, or G4 and does not replace the existing APP-11 experimental inference API.

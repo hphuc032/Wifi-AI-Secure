@@ -1,4 +1,4 @@
-from contextlib import nullcontext
+from contextlib import closing, nullcontext
 from types import SimpleNamespace
 import json
 import sqlite3
@@ -243,8 +243,9 @@ def test_batch_failure_is_partial_and_retry_keeps_previous_batch(tmp_path):
         assert retried.status_code == 200
         assert retried.json()["status"] == "COMPLETED"
         assert retried.json()["committed_rows"] == 257
-        with sqlite3.connect(tmp_path / "events.sqlite3") as db:
+        with closing(sqlite3.connect(tmp_path / "events.sqlite3")) as db, db:
             assert db.execute("SELECT COUNT(*) FROM detection_events").fetchone()[0] == 257
+    (tmp_path / "events.sqlite3").unlink()
 
 
 def test_replay_routes_require_configured_bearer_auth(tmp_path):

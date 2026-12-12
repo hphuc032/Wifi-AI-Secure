@@ -1,5 +1,6 @@
 """Disposable AI exports exercised through the real APP lifespan, HTTP and SQLite."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from dataclasses import asdict
 import json
 from pathlib import Path
@@ -160,12 +161,12 @@ def test_weight_swap_rollback_and_restore(tmp_path, runtime, monkeypatch):
         mismatch(batch(client, 1, 2))
         assert client.get("/events").json() == first
         state.replay_execution = original
-        with sqlite3.connect(tmp_path / "events.db") as db:
+        with closing(sqlite3.connect(tmp_path / "events.db")) as db, db:
             db.execute("""CREATE TRIGGER interrupt BEFORE INSERT ON replay_event_rows
                           WHEN NEW.row_index=2 BEGIN SELECT RAISE(ABORT,'stop'); END""")
         assert batch(client, 1, 2).status_code == 500
         assert client.get(RUN, headers=AUTH).json()["status"] == "PARTIAL"
-        with sqlite3.connect(tmp_path / "events.db") as db:
+        with closing(sqlite3.connect(tmp_path / "events.db")) as db, db:
             db.execute("DROP TRIGGER interrupt")
             assert db.execute("SELECT count(*) FROM replay_event_rows").fetchone() == (1,)
         state.replay_execution = replacement
@@ -186,6 +187,9 @@ def test_weight_swap_rollback_and_restore(tmp_path, runtime, monkeypatch):
         state.replay_execution = original
         assert batch(client).json()["events"] == first
         assert len(client.get("/events").json()) == 3
+    assert state.replay_execution is None
+    # Windows rejects deletion if a SQLite handle survives lifespan shutdown.
+    (tmp_path / "events.db").unlink()
 
 
 @pytest.mark.parametrize("field", ["mapping_path", "state_path"])
@@ -221,9 +225,10 @@ def test_prepared_order_and_incomplete_stored_pin(tmp_path, runtime):
         columns = [dict(name=f"feature_{i:02d}", dtype="float64") for i in reversed(range(16))]
         assert upload(client, raw[:1], "prepared", feature_columns=columns).status_code == 422
         assert upload(client, raw[:1], "prepared").status_code == 201
-        with sqlite3.connect(tmp_path / "events.db") as db:
+        with closing(sqlite3.connect(tmp_path / "events.db")) as db, db:
             provenance = json.loads(db.execute("SELECT provenance_json FROM replay_runs").fetchone()[0])
             del provenance["bundle_identity"]["execution_mode"]
             db.execute("UPDATE replay_runs SET provenance_json=?", (json.dumps(provenance),))
         mismatch(batch(client))
         assert client.get("/events").json() == []
+    (tmp_path / "events.db").unlink()

@@ -69,10 +69,14 @@ def test_csv_reproduces_content_across_destinations_and_batches(release, monkeyp
     assert first["rows"] == {"read": 5, "processed": 5, "rejected": 0, "written": 5}
     assert first["preprocessing"]["fit_scope"] == "EXPERIMENTAL"
     assert first["content_sha256"] == run(release, "second")["content_sha256"]
-    for size in (1, 16, 256, 1024):
+    for size in (1, 16, 256, 1024, 4096):
         report = run(release, f"chunk-{size}", size)
         assert report["outputs"] == first["outputs"]
         assert report["quality_counts"] == first["quality_counts"]
+        if size != 1:
+            assert report["configuration_sha256"] != first["configuration_sha256"]
+            assert report["dataset"] == first["dataset"]
+            assert report["content_sha256"] != first["content_sha256"]
     rows = [json.loads(row) for row in (directory / "first" / "processed.jsonl").read_text(encoding="utf-8").splitlines()]
     assert rows[0]["feature_names"] == ["a", "b"]
     assert [row["y"] for row in rows[1:]] == [0, 0, 0, 1, 0]
@@ -232,6 +236,12 @@ def test_official_mode_checks_train_state_against_manifest(release):
     assert result["status"] == "SUCCESS", result
     assert result["preprocessing"]["fit_scope"] == "TRAIN_ONLY"
     assert result["split_manifest"]["sha256"] == sha(split)
+    tampered = read(split)
+    tampered["feature_mapping_fingerprint"] = "0" * 64
+    split.write_text(json.dumps(tampered), encoding="utf-8")
+    result = run(release, "tampered")
+    assert result["status"] == "FAILED" and result["error"]["stage"] == "state"
+    assert not (directory / "tampered" / "processed.jsonl").exists()
 
 
 def test_invalid_config_type(release):
@@ -282,7 +292,7 @@ def test_source_change_then_restore_does_not_change_processed_bytes(release, mon
     assert not list(directory.glob(".data12-*"))
 
 
-@pytest.mark.parametrize("condition", ["valid", "corrupt", "unknown_label"])
+@pytest.mark.parametrize("condition", ["valid", "corrupt", "truncated", "unknown_label", "wrong_mapping_hash"])
 def test_safe_pkl_preserves_block_provenance(release, condition):
     directory, root, config = release
     for path in root.iterdir():
@@ -294,7 +304,8 @@ def test_safe_pkl_preserves_block_provenance(release, condition):
         path.write_bytes(numeric_array_pickle((2, 2, 2), [1.0, 0, 2.0, 0, 3.0, 5, 4.0, 5]))
         config["processing"]["chunk_size"] = 3
     else:
-        path.write_bytes(numeric_array_pickle((1, 2, 2), [1.0, 0, 2.0, 0]))
+        data = numeric_array_pickle((1, 2, 2), [1.0, 0, 2.0, 0])
+        path.write_bytes(data[:-8] if condition == "truncated" else data)
     mapping = FeatureMapping("fixture", "synthetic-pkl", "v1", "1", 1, 1, "label",
                              (MappedFeature(0, "f", "float64", "fixture"),),
                              {"0": 0}, {"0": "normal"}, "fixture")
@@ -306,10 +317,18 @@ def test_safe_pkl_preserves_block_provenance(release, condition):
     config["dataset"] = {"source": schema.dataset_source, "version": "v1", "format": "pkl",
                          "root": "raw", "label_axis": 1}
     config["schema"].update(mapping_path="mapping.json", mapping_sha256=sha(directory / "mapping.json"))
+    if condition == "wrong_mapping_hash":
+        config["schema"]["mapping_sha256"] = "0" * 64
     config["preprocessing"]["expected_sha256"] = sha(state)
     report = run(release)
-    if condition == "corrupt":
+    if condition in ("corrupt", "truncated"):
         assert report["status"] == "FAILED" and report["error"]["stage"] == "inventory"
+        assert not (directory / "result" / "processed.jsonl").exists()
+        return
+    if condition == "wrong_mapping_hash":
+        assert report["status"] == "FAILED" and report["error"]["stage"] == "schema"
+        assert report["error"]["message"] == "Feature mapping checksum mismatch"
+        assert not (directory / "result" / "processed.jsonl").exists()
         return
     if condition == "unknown_label":
         assert report["status"] == "FAILED" and report["error"]["stage"] == "loading"
@@ -323,3 +342,14 @@ def test_safe_pkl_preserves_block_provenance(release, condition):
     assert rows[1]["source"]["block"]["source_capture_id"] is None
     assert rows[2]["source"]["row_in_block"] == 2
     assert rows[2]["source"]["block"]["block_index"] == 0 and rows[2]["y"] == 0
+    repeated = run(release, "same-config")
+    assert sha(directory / "result" / "pipeline_manifest.json") == sha(directory / "same-config" / "pipeline_manifest.json")
+    assert repeated["content_sha256"] == report["content_sha256"]
+    for chunk in (1, 16, 256, 1024, 4096):
+        result = run(release, f"chunk-{chunk}", chunk)
+        assert result["status"] == "SUCCESS", result
+        assert result["outputs"] == report["outputs"]
+        for artifact, digest in result["outputs"].items():
+            assert sha(directory / f"chunk-{chunk}" / artifact) == digest
+        assert result["mapping"]["sha256"] == sha(directory / "mapping.json")
+        assert result["preprocessing"]["sha256"] == sha(state)

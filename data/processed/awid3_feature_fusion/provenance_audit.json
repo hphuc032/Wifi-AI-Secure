@@ -1,0 +1,129 @@
+{
+  "handoff_sha256": "7efbcfd181ea8bac1a6eafe6162343ac826a1872f33beed782291dfbf88986e0",
+  "tool_sha256": "384a7b8666bef915463a9546d2f29110e6ea0f9f403079f9a63ff7830d7de7a5",
+  "tool_version": "g2-review-1",
+  "timestamp": "2026-12-14T12:33:37.024423+00:00",
+  "scope": "Deauth pilot",
+  "pkl_hashes_verified": 39,
+  "decoded_views": 3,
+  "adjacent_matches": 7974,
+  "aligned_feature_rows": 114000,
+  "derived_components": 1,
+  "verified_groups": 0,
+  "unresolved_blocks": 7977,
+  "csv_local": "NOT_RUN",
+  "matching": "NOT_RUN",
+  "lineage_sha256": "f1638bb08c4f200abb65f4dc2c00e441e07fa97efe1ebe8255174bdf720e0018",
+  "g2": "BLOCKED",
+  "split_file_sha256": "357eff316f0b8b194763ce0d3b3a44f0d45e203cef6b899d0cb9a1afea3bc0e3",
+  "checks": {
+    "block_identity": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Compare release block keys across partitions",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "exact_rows": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Compare canonical row hashes across partitions",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "exact_sequences": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Compare full and feature-only sequences",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "overlapping_sequences": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Compare known edges and ordered overlaps of at least 25 rows",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "group_integrity": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Check capture/session/sequence and component isolation",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "conflicting_labels": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Compare labels for identical feature content",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "cross_configuration": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Check linked views across partitions",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "required_provenance": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Require evidence-backed source identifiers and coordinates",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    },
+    "unknown_lineage": {
+      "status": "BLOCKED",
+      "executed": false,
+      "method": "Reject unresolved source relationships",
+      "threshold": "zero violations",
+      "findings": null,
+      "input_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+      "evidence_refs": [
+        "split_manifest.json",
+        "split_leakage_report.json"
+      ]
+    }
+  }
+}

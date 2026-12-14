@@ -10,6 +10,8 @@ Ngày 2026-12-14 · Branch `feature/app-g2-integration-prep` · Baseline `develo
 |---|---|---|
 | [DATA QA-01](../data/QA01_DATA_QUALITY_ASSURANCE.md) | DATA báo cáo 39 PKL Zenodo v1, 13 file mỗi view 50/100/200. Ba lượt DATA-12 kỹ thuật ghi 12.811.450 lượt xuất hiện của hàng, không có hàng bị từ chối. Có overlap và chuỗi trùng khác nhãn giữa các view. | Chưa xác minh header và lineage của nguồn CSV AWID3 được báo cáo gồm 58 file. G1 còn vướng ngữ nghĩa feature. Không coi các view độc lập hay cộng số hàng thành số mẫu độc lập. |
 | [DATA-06](../data/DATA_SPLIT_REPORT.md), [manifest](../../data/processed/awid3_feature_fusion/split_manifest.json), [leakage report](../../data/processed/awid3_feature_fusion/split_leakage_report.json) | Đọc trực tiếp tại baseline. Cả hai báo cáo JSON ghi BLOCKED. grouping_field là null, Train/Validation/Test đều rỗng. 70/15/15 và seed 42 chỉ là cấu hình. 7 kiểm tra leakage theo partition và 2 kiểm tra provenance (required_provenance, unknown_lineage) đều BLOCKED. | Không có bằng chứng reconstruction hoàn tất, khóa capture/session/source sequence đã xác minh, split độc lập hoặc state chính thức. |
+| G2-02 · Deauthentication CSV | Theo thông tin G2-02 do người yêu cầu cung cấp khi xử lý [PR #26](https://github.com/hphuc032/Wifi-AI-Secure/pull/26), **33/33 CSV Deauthentication — VERIFIED_COPY**. Trạng thái này chỉ áp dụng cho bản sao theo inventory. | APP chưa xác minh độc lập 33 file. [Báo cáo DATA tại PR #25](https://github.com/hphuc032/Wifi-AI-Secure/blob/ce7f88b6b2511d1d851af93448b58d5b106acd11/docs/data/G2_01_EVIDENCE.json) ghi csv_metadata_files=33 nhưng csv_local=NOT_RUN. Cần DATA cung cấp report.json của lượt kiểm CSV, SHA công cụ và inventory tương ứng. |
+| G2-02 · reconstruction nội bộ PKL | [DATA ghi nhận](https://github.com/hphuc032/Wifi-AI-Secure/blob/ce7f88b6b2511d1d851af93448b58d5b106acd11/docs/data/G2_01_RECONSTRUCTION.md) **114.000 hàng feature** sau ghép và đối chiếu nội bộ ba PKL Deauth 50/100/200. Báo cáo G2-01 ghi structural=PASS và aligned_feature_rows=114000. | CSV → PKL exact matching **NOT VERIFIED**. Capture/session lineage **NOT VERIFIED**. Cả matching_status và lineage trong báo cáo là UNRESOLVED. Không dùng offset nội bộ làm tọa độ nguồn. VERIFIED_COPY và structural PASS đều chưa đủ mở G2. |
 | [APP-12.2](APP-12_2_EXPERIMENTAL_REPLAY_CONTRACT.md), [AI handoff](../ai/AI_APP12_RUNTIME_HANDOFF.md) | Bằng chứng lịch sử trước merge trên Python 3.11.9 gồm 681 pytest pass, 3 skip và 6/6 AI isolated với fixture synthetic đã fit. Có kiểm tra parity, đổi model, retry, rollback và cleanup Windows. | Audit này đọc source và artifact, không chạy lại suite, không tái xử lý PKL. Parity synthetic không chứng minh chất lượng mô hình, nguồn dữ liệu hay G2. |
 
 ## 2. Interface đang chạy
@@ -20,7 +22,7 @@ Ngày 2026-12-14 · Branch `feature/app-g2-integration-prep` · Baseline `develo
 4. **Thực thi** — `POST /experimental/replays/{replay_id}/batches` nhận start_row và row_count 1–256. Phục hồi pin trước cả retry đã commit. [VerifiedReplayBundle](../../src/models/verified_replay_bundle.py) kiểm lại fingerprint model đang nạp, mapping và state. Một execution đồng bộ giữ `verified_batch(expected)` qua chuẩn bị input, predict và tạo event, không chuyển thread trong context.
    - Raw là hàng số đầu vào của schema Feature Fusion. APP tạo ma trận NumPy float64, gọi `bundle.transform_raw` đúng một lần. Đây không phải parser PCAP hoặc bộ chuyển đổi CSV nguồn AWID3 chưa xác minh.
    - Prepared đi qua `TransformResult` với metadata lấy từ bundle sau khi so khai báo và thứ tự. Không transform lại. Việc gắn metadata không chứng minh các giá trị từng được tạo bởi state đó.
-   - Cả hai đi qua FeatureBatch → PredictorAdapter → cùng bundle.predict → AlertPolicy → DetectionEvent. Không fit, không suy diễn confidence hoặc severity từ nhãn.
+   - Cả hai đi qua FeatureBatch → PredictorAdapter → cùng bundle.predict → AlertPolicy → DetectionEvent. Không fit khi replay. [AlertPolicy](../../src/alerts/rules.py) có thể gán severity theo rule nhãn hoặc anomaly đã cấu hình. APP không tự suy confidence từ nhãn, không tự gán severity ngoài policy được duyệt.
 5. **Lưu** — Sau khi guard thoát thành công, [ReplayRepository.commit_batch](../../src/database/replay_repository.py) dùng BEGIN IMMEDIATE cho detection_events, replay_event_rows và tiến độ trong một transaction. Event ID có dạng `replay/{replay_id}/{row_index}`. Atomicity theo batch. COMPLETED xóa BLOB, giữ hash và mapping. `GET /experimental/replays/{replay_id}` trả tiến độ và provenance công khai. Retry phải khớp biên batch cũ. Giữ prefix đã commit khi batch sau lỗi.
 
 ### Khoảng cách với DATA chính thức
@@ -54,16 +56,34 @@ Mỗi mục cần người phê duyệt, phiên bản, vị trí bằng chứng 
 - [ ] State fit duy nhất trên Train có format/version, fit_scope, training_sample_count, training_dataset_fingerprint, phương pháp tính, cấu hình và checksum. Tái đối chiếu với hàng Train theo thứ tự, loại Validation/Test khỏi fit. State hiện có chỉ fit EXPERIMENTAL 50 hàng.
 - [ ] Cặp raw/prepared đã duyệt có row IDs và hash ngoài ma trận, thứ tự, output chuẩn và chính sách sai số. Chốt quy trình xuất CSV từ nguồn DATA hoặc từ chối định dạng chưa hỗ trợ.
 
-### AI — Quốc Đạt, điều kiện G3
+### AI — Quốc Đạt, hồ sơ ứng viên G3 và mốc đánh giá
 
-- [ ] Bàn giao XGBoost export, manifest do bên độc lập phê duyệt, tên/version, family, file digest, loaded digest, feature_order, feature_dtype, class_order, schema/version, mapping và state digest, fit scope và execution mode. So mapping theo code và thứ tự output thực tế, không mặc định class index bằng label code.
-- [ ] Liên kết chứng cứ huấn luyện với đúng release, split và state Train. Cung cấp dependency pins, hướng dẫn tái lập, bộ parity đã fit độc lập và phê duyệt đánh giá. Làm rõ calibration, nullable scores và AlertPolicy tương ứng. Không dùng parity thay cho đánh giá chính thức.
+- [ ] **AI-10 — chọn bằng Validation.** Bàn giao protocol, tiêu chí và ngưỡng chấp nhận đã duyệt, báo cáo so sánh ứng viên trên cùng split, chỉ số theo lớp, Macro F1, FPR và lý do chọn. Họ mô hình chính thức chưa được định trước. XGBoost-only là giới hạn của runtime EXPERIMENTAL hiện tại.
+- [ ] Bàn giao artifact đã xác minh của họ mô hình được chọn qua AI-10, manifest được phê duyệt độc lập, tên, version, family, file digest, loaded digest, feature_order, feature_dtype, class_order, phiên bản schema, mapping và checksum, fit scope và execution mode. Nếu chưa có loader an toàn được duyệt cho đúng họ và định dạng đã chọn, tích hợp chính thức **BLOCKED**. Không fallback sang loader thử nghiệm hoặc model synthetic.
+- [ ] Liên kết identity của artifact với dataset release ID, digest của split manifest đã duyệt, fingerprint của Train, fitted preprocessing state TRAIN_ONLY và checksum theo quy ước đã chốt. Ghi cấu hình training, Git SHA của code huấn luyện, random seed, phiên bản dependencies và runtime, lệnh tái lập, bộ dữ liệu tham chiếu parity và báo cáo đánh giá tương ứng.
+- [ ] **Trước AI-13 — đóng băng** model đã chọn, preprocessing, mapping, calibration nếu có và mọi ngưỡng quyết định. Ghi version, digest và phê duyệt trước khi mở Test.
+- [ ] **AI-13 — sau khi đóng băng, đánh giá độc lập trên tập Test chưa từng sử dụng**. Báo cáo riêng kết quả, ngưỡng nghiệm thu và liên kết đến đúng bộ đã khóa. Không dùng Test để chọn model, feature, threshold hay lặp tuning. Nếu điều chỉnh sau khi xem Test, cần holdout độc lập mới. Báo cáo Test thuộc AI-13, không thay bằng chứng Validation của AI-10.
+
+#### Yêu cầu dự kiến cho prediction chính thức
+
+Các mục dưới đây là đề xuất nghiệm thu theo [thiết kế AI](../ai/AI-00_PROBLEM_DESIGN.md), chưa phải khả năng được xác nhận của APP-12.2 hay thay đổi HTTP.
+
+- [ ] AI và APP đối chiếu xác suất từng hàng giữa model tham chiếu và predictor đã load. Dùng class_order tường minh để ghép từng cột với canonical label và code DATA, không mặc định index bằng code. Kiểm nhãn và code chính xác, xác suất hữu hạn theo atol/rtol được duyệt trước. Không dùng parity thay cho đánh giá chất lượng.
+- [ ] Confidence phải null khi thiếu calibration hoặc calibration chưa được duyệt cho đúng model/version. Không lấy xác suất lớn nhất hoặc nhãn làm confidence mặc định.
+- [ ] Nếu có Isolation Forest, bàn giao riêng anomaly score và anomaly threshold, chiều so sánh, quy tắc tại ngưỡng và phiên bản. Fit trên Normal-only Train theo mapping DATA, chọn ngưỡng bằng Validation. Score không phải xác suất lớp đã hiệu chuẩn. Đánh giá nhánh này độc lập với classifier và severity policy.
+- [ ] Nếu thiếu output bắt buộc, sai schema, class_order, mapping, identity hoặc vượt sai số, dừng nghiệm thu. Khi chạy, từ chối batch lỗi trước khi ghi event, không tự điền giá trị hoặc đổi model. Confidence null theo quy định là hợp lệ.
 
 ### APP — Tiến Đạt, điều kiện tiếp nhận và G4
 
 - [ ] Kiểm kho chỉ đọc, tách quyền phát hành manifest khỏi người ghi artifact. Nếu cùng kênh phân phối, xác minh chữ ký bằng khóa ghim độc lập trước loader. Xác minh đúng snapshot sẽ dùng. Không đưa artifact riêng tư hoặc token vào Git.
 - [ ] Đối chiếu tất cả liên kết release → split → Train state → model → policy. Chốt với DATA/AI cách lưu bằng chứng theo run và chứng minh prepared input. Trước khi chốt, chặn prepared cho mục đích chính thức.
 - [ ] Có phê duyệt G2 và G3 cùng review riêng cho đường chạy chính thức trước E2E. Xác minh truy vết event về hàng, retry, dashboard và cảnh báo. Giữ APP-11 và chế độ demo độc lập. Chỉ trình G4 sau bằng chứng E2E được duyệt.
+
+### Quyết định còn mở giữa AI, APP và DATA — G3 ↔ AI-11
+
+[Ma trận dự án](https://github.com/hphuc032/Wifi-AI-Secure/blob/5181a1f0fd52c4f5d4074c93ee2e8519532b8f56/docs/PARALLEL_WORK_MATRIX.md?plain=1#L32-L35) đặt AI-10 tại Wave 2.4 và AI-11 đóng gói Predictor tại Wave 3.1 sau G2 + G3. Tuy nhiên [checklist G3](https://github.com/hphuc032/Wifi-AI-Secure/blob/5181a1f0fd52c4f5d4074c93ee2e8519532b8f56/docs/PARALLEL_WORK_MATRIX.md?plain=1#L52) yêu cầu Predictor API. Nếu G3 đòi bản đóng gói AI-11 hoàn chỉnh thì phát sinh phụ thuộc vòng.
+
+Theo [chuẩn bị AI-10](https://github.com/hphuc032/Wifi-AI-Secure/blob/21c41ae353f7a0f0bdc6d7b2e5a5fefe005d003d/docs/ai/AI-10_SYNTHETIC_COMPARISON.md) và [đề xuất AI-11](https://github.com/hphuc032/Wifi-AI-Secure/blob/21c41ae353f7a0f0bdc6d7b2e5a5fefe005d003d/docs/ai/AI-11_PREDICTOR_DESIGN.md), cần thống nhất liệu interface đã review và bằng chứng contract của ứng viên có đủ cho G3, hay cần phê duyệt một bước xác minh đóng gói giới hạn trước G3. AI chủ trì, APP xác nhận khả năng tích hợp, DATA xác nhận schema và provenance. Chưa chọn phương án hoặc thay lộ trình. Giữ nguyên tiêu chí gate đến khi có quyết định chung.
 
 ## 5. Quy tắc từ chối và ma trận regression
 
@@ -79,8 +99,8 @@ Mỗi mục cần người phê duyệt, phiên bản, vị trí bằng chứng 
 | R06 | Hiện hành · lỗi SQLite giữa batch, retry sau PARTIAL, tắt TestClient | Rollback cả batch, giữ prefix. FAILED cần reset policy. Không trùng event, xóa được DB tạm trên Windows. | APP |
 | R07 | Đề xuất · thiếu lineage, partition rỗng, leakage chưa chạy hoặc khác fingerprint | Chặn G2, ghi nhận phép kiểm thiếu và trả hồ sơ cho DATA. | DATA |
 | R08 | Đề xuất · state ghi TRAIN_ONLY nhưng số hàng/hash lệch, có hàng Test, sai quy ước LF | Từ chối dù metadata hợp lệ về cú pháp. Kiểm cả byte giao nhận và digest đúng từng consumer. | DATA + APP |
-| R09 | Đề xuất · DATA transformer và AI trên cặp raw/prepared, sai class order, mất liên kết nguồn | So output từng hàng theo tolerance đã duyệt, label và thứ tự chính xác. Không transform hai lần. Không chứng minh được thì dừng. | DATA + AI |
-| R10 | Đề xuất · bundle không liên kết split, publisher chưa xác minh, thiếu parity hoặc approval | Chặn G3 và tích hợp chính thức. Loader hiện tại vẫn phải từ chối artifact ngoài phạm vi synthetic. | AI + APP |
+| R09 | Đề xuất · cặp raw/prepared có nguồn, hoán đổi class_order, lệch code, thiếu calibration, Isolation Forest nếu áp dụng | Không transform hai lần. So xác suất theo từng lớp với atol/rtol đã duyệt, nhãn và code khớp tuyệt đối. Confidence null nếu chưa duyệt calibration. Kiểm score và threshold riêng dưới, tại và trên ngưỡng. Sai output bắt buộc, schema hoặc identity thì không ghi event. | DATA + AI + APP |
+| R10 | Đề xuất · đối chiếu lựa chọn AI-10 bằng Validation, loader của họ được chọn, publisher và chuỗi model → release → split → Train fingerprint → TRAIN_ONLY state | Thiếu loader được duyệt, xác minh publisher, provenance, parity hoặc phê duyệt thì chặn tích hợp, không fallback. Kiểm bản khóa model, preprocessing và ngưỡng có trước AI-13. Test độc lập chỉ đánh giá bản đã khóa, không dùng chọn hoặc tinh chỉnh model. | AI + APP + DATA |
 | R11 | Đề xuất sau G2/G3 · replay → SQLite → history/alerts/summary, restart và retry | Truy vết đúng release/run/row, số event và alert khớp, không trộn nguồn khi diễn giải. G4 cần review riêng. | APP + DATA + AI |
 
 Điểm chạy lại cho baseline kỹ thuật với Python 3.11.9 và profile xgboost. Suite AI cần WIFI_AI_PREFITTED_FIXTURES trỏ tới baseline bên ngoài theo handoff.

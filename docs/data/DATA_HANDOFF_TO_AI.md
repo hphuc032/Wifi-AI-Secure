@@ -87,3 +87,18 @@ Trong lúc chờ dữ liệu, dùng fixture tổng hợp theo hợp đồng đ�
 ## API dành cho tích hợp bằng fixture
 
 Dùng loader để lấy batch có provenance, cleaning để lấy feature và nhãn tách riêng, rồi fit preprocessor trên Train đã được cung cấp. Validation và Test chỉ gọi transform. `feature_names` của kết quả là thứ tự ma trận đầu vào cho model. Xem [schema](FEATURE_SCHEMA.md) và [thiết kế preprocessing](PREPROCESSING_DESIGN.md). Các minh họa là synthetic, schema chính thức và split vẫn đang chờ dữ liệu thật.
+
+## G2-01 sau APP-12.2 — chỉ bàn giao bằng chứng experimental
+
+[Hướng dẫn chạy](G2_01_RECONSTRUCTION.md) và [kết quả tham chiếu](G2_01_EVIDENCE.json). Quốc Đạt chạy trên bản sao Deauth đúng inventory cũ, trả SHA commit và report.json. Không gửi records.jsonl.gz. Giữ riêng archive mới, cung cấp inventory và checksum mới cho Phúc trước khi thay pin. Tiến Đạt giữ replay experimental, không đưa 254 cột qua mapping Zenodo.
+
+| Điều kiện G2 | Quyết định |
+|---|---|
+| 1–2. Nguồn, version và SHA | Đã định danh Zenodo v1 và kiểm ba PKL. Chưa xác minh toàn bộ nguồn CSV dùng tạo PKL |
+| 3–4. Schema và nhãn | Mapping 1.0 và 14 lớp giới hạn ở Zenodo. Chưa có semantics theo trục và đối chứng nhãn CSV |
+| 5–6. Lineage và chiến lược | Thiếu capture/session và duyệt nhóm cho bản nguồn xác thực |
+| 7–8. Leakage và manifest | Test DATA-08 phát hiện lỗi cố ý. Chưa có partition chính thức để audit hoặc tái lập |
+| 9–11. Train-only, transform và checksum | Chưa tạo state Train, transform Valid/Test hoặc bộ artifact chính thức có checksum |
+| 12. Interface | Chỉ fixture và experimental. Chưa cấp X/y train, validation, test. Không dùng Test để tuning |
+
+G2 BLOCKED. Phúc cần xác nhận serializer, tham số, manifest dòng và liên kết capture độc lập trước khi bàn giao dataset.

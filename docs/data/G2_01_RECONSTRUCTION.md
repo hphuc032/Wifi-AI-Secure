@@ -23,3 +23,37 @@ Khóa block là (pkl_sha256, source_file, block_size, block_index từ 0). Offse
 1. Nhận manifest có phiên bản, SHA và bằng chứng độc lập cho thứ tự 16 trục, parser, missing, multi-value, bảng mã, dtype, min/max và chính sách cột hằng. Không fit lại trên CSV hiện có.
 2. Cần danh sách record được chọn theo thứ tự, quy tắc sampling, tie-break, ranh giới, tail và propagation. Yêu cầu ví dụ đã xác minh gồm khóa CSV, vector, khóa block và hash kỳ vọng.
 3. So từng trục, tách số khớp đủ 16 và khớp một phần. Kiểm nhãn sau propagation riêng. Đếm ứng viên dòng, kiểm thứ tự toàn chuỗi, mọi block và hai biên. Dừng khi sai hash, mapping hoặc sequence. Không có hoặc nhiều ứng viên đều UNRESOLVED. Ngay cả khớp duy nhất vẫn cần đối chứng capture/session trước khi duyệt lineage.
+
+## Kiểm định sau PR #24, ngày 14/12/2026
+
+[Trích xuất kết quả đã chạy](G2_01_EVIDENCE.json) giữ các hash, số lượng và trạng thái. Danh sách CSV được rút gọn thành tổng số file và record. Dùng lệnh phía trên không có --csv-root để tái lập trên Linux, CPython 3.12.14. Pilot dùng thư viện chuẩn và module DATA của repo. Hash blocks.jsonl trên Linux khớp từng byte giữa hai lần kiểm tra. Khi so trên hệ điều hành khác, lưu ý khác biệt ký tự xuống dòng.
+
+| Phạm vi | Kết quả |
+|---|---|
+| Implemented | Kiểm hash bốn JSON trước và sau, nối inventory với provenance và header, xác thực mapping và inventory Zenodo theo ma trận |
+| Verified with metadata | 58 mục, 2.830.645 record khai báo, một lỗi độ rộng. Chọn 33 Deauth với 1.626.469 record. Không đọc CSV gốc trong lần chạy này |
+| Tested with fixture | CSV có trường nhiều dòng, header, số lượng, nhãn, thay đổi hash, lỗi PKL, trục nhãn, overlap, sequence, output đã có và thu hồi file tạm |
+| Verified with real data | 3 PKL Deauth, 7.977 block, 7.974 cặp kề khớp đủ 16 feature. Mỗi B có một ranh giới đổi nhãn. Không yêu cầu nhãn của hai cửa sổ kề trùng nhau |
+| Inferred | Bước nhảy B/2 phù hợp với dữ liệu. Không biết offset gốc |
+| Blocked | CSV–PKL, capture/session, split, state chính thức và handoff huấn luyện |
+
+### Bằng chứng cần bổ sung trước khi chạy matching
+
+| Điều kiện | Phần còn thiếu |
+|---|---|
+| 1–2. Trục và parser | Thứ tự serialize có xác nhận và parser của nhóm tạo PKL. Header CSV và Table 2 chỉ cung cấp trường ứng viên |
+| 3–5. Missing, multi-value, encoding | Token null, thứ tự loại dòng, quy tắc tách/chọn giá trị, bảng token và giá trị chưa biết |
+| 6–9. Dtype và biến đổi | Độ chính xác lúc chuyển kiểu, công thức, phạm vi fit, extrema, rounding, clipping và xử lý cột hằng. Float đầu ra không xác định các bước này |
+| 10–11. Sampling và tie-break | Danh sách nguồn có hash, chỉ số được chọn hoặc RNG tái lập, thứ tự file và thứ tự ổn định khi epoch bằng nhau |
+| 12–14. Window, tail và label | Điểm bắt đầu/reset, nối qua file, bỏ hoặc đệm phần dư và quy tắc ưu tiên nhãn trong block hỗn hợp |
+
+### Quy ước đối chiếu sau khi đủ bằng chứng
+
+Đây là thiết kế chưa chạy. Chỉ lập chỉ mục trên record đã chuyển đổi theo bằng chứng của tác giả. Với mỗi vector lưu tập khóa CSV ứng viên, số ứng viên trước và sau kiểm tra trình tự, mặt nạ 16 trục bằng nhau và kết quả nhãn riêng. Không loại bỏ ứng viên trùng giá trị ở vị trí khác. Xác minh lại từng scalar sau tra cứu hash.
+
+- EXACT MATCH khi đủ 16 trục bằng nhau trên một ứng viên duy nhất. Đây chỉ là kết quả feature.
+- PARTIAL MATCH khi chỉ có khớp một phần (1–15 trục). Không nâng cấp theo độ giống hay nhãn.
+- NO MATCH khi đã kiểm hết tập nguồn xác thực và không trục nào khớp trên ứng viên hợp lệ.
+- UNRESOLVED khi thiếu bằng chứng, chưa chạy hoặc nhiều ứng viên cùng khớp không phân biệt được. Chưa chạy thì số ứng viên là null.
+
+Đối chiếu chuỗi theo manifest dòng đã chọn, không ép các dòng CSV liền nhau sau sampling. So mọi offset chồng lấn, hai biên, tail, thứ tự và nhãn sau propagation ở từng B. Nếu sai, dừng xác nhận chuỗi và giữ kết quả trục riêng. Chỉ chấp nhận nguồn capture khi có liên kết độc lập đến capture/session.

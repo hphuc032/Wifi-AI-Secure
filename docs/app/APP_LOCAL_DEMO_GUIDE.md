@@ -31,8 +31,9 @@ $env:PYTHONUTF8 = '1'
 $env:WIFI_AI_RUNTIME_PROFILE = 'xgboost'
 $env:NO_PROXY = '127.0.0.1,localhost'
 $env:WIFI_AI_API_BASE_URL = 'http://127.0.0.1:18761'
-& $py -c "import sys; assert sys.version_info[:3] == (3,11,9) and sys.maxsize > 2**32 and __debug__; import fastapi, uvicorn, streamlit, httpx, xgboost"
+& $py -c "import sys; print(sys.executable,sys.version,sys.prefix,sys.base_prefix); assert sys.version_info[:3] == (3,11,9) and sys.maxsize > 2**32 and sys.prefix != sys.base_prefix and __debug__; import fastapi, uvicorn, streamlit, httpx, xgboost"
 if ($LASTEXITCODE -ne 0) { throw 'Check interpreter and packages' }
+& $py -m pip --version
 & $py -m pip check
 if ($LASTEXITCODE -ne 0) { throw 'Check dependencies' }
 ```
@@ -260,6 +261,6 @@ git status --short
 
 ## 9. Bằng chứng và giới hạn
 
-Kiểm tra từng venv bằng `& $py -m pip --version` và `& $py -c "import sys; print(sys.executable,sys.prefix,sys.base_prefix); sys.exit(sys.prefix == sys.base_prefix)"` với $py ở mục 1.2. Đường dẫn pip phải nằm trong venv đã chọn. TestClient không chứng minh demo qua hai tiến trình.
+Đối chiếu kết quả ở mục 1 của hướng dẫn này với [DOC-02](DOC_02_APP_GUIDE.md), mục 1.2. Trong cả ba terminal, executable, prefix và pip phải thuộc cùng venv XGBoost, khác với Python gốc. Demo không yêu cầu cài thêm venv APP-only.
 
 Lần kiểm tra tự động truyền token ngẫu nhiên qua môi trường của riêng API/client và chạy cùng các đoạn Python bằng tiến trình con. Chưa diễn tập nhập prompt PowerShell thủ công, cài mới từ máy sạch hoặc đánh giá khả năng triển khai chính thức. Không dùng TestClient/AppTest để chứng minh hai tiến trình.

@@ -56,10 +56,46 @@ if ($LASTEXITCODE -ne 0) { throw 'Installation failed' }
 Với venv đã có, bỏ qua tạo mới. Dùng đường dẫn tương ứng và kiểm tra trước khi chạy. Các terminal không chia sẻ biến PowerShell. Không cần activate hoặc đổi execution policy.
 
 ```powershell
-$py = (Resolve-Path .\.venv\Scripts\python.exe).Path
-& $py -c "import sys,fastapi,uvicorn,streamlit,httpx; print(sys.executable,sys.version); sys.exit(0 if sys.version_info[:3]==(3,11,9) and sys.maxsize>2**32 else 1)"
-if ($LASTEXITCODE -ne 0) { throw 'Check APP environment' }
-& $py -m pip check
+function Test-WifiAppEnvironment([string]$Interpreter) {
+    $py = (Resolve-Path -LiteralPath $Interpreter -ErrorAction Stop).Path
+    @'
+import sys, pip, fastapi, uvicorn, streamlit, httpx
+from pathlib import Path
+
+expected = Path(sys.argv[1])
+prefix = Path(sys.prefix)
+print(sys.executable, sys.version, prefix, sys.base_prefix, pip.__file__, sep="\n")
+if not (
+    sys.version_info[:3] == (3, 11, 9) and sys.maxsize > 2**32
+    and Path(sys.executable) == expected
+    and prefix == expected.parents[1] and sys.prefix != sys.base_prefix
+    and Path(pip.__file__).is_relative_to(prefix)
+):
+    raise SystemExit("Check interpreter, venv and pip path")
+'@ | & $py - $py
+    if ($LASTEXITCODE) { throw 'Check APP environment' }
+    & $py -m pip --version
+    if ($LASTEXITCODE) { throw 'Check pip' }
+    & $py -m pip check
+    if ($LASTEXITCODE) { throw 'Check dependencies' }
+}
+```
+
+Sau khi nạp hàm ở trên, chạy khối tương ứng với từng venv đã cài. Nếu kiểm cả hai nhóm test, chạy cả hai khối. Kiểm tra executable, phiên bản Python, prefix của venv, base_prefix và đường dẫn pip. Đổi đường dẫn nếu đã chọn vị trí khác.
+
+APP-only:
+
+```powershell
+Test-WifiAppEnvironment '.\.venv\Scripts\python.exe'
+```
+
+XGBoost EXPERIMENTAL:
+
+```powershell
+$xgb = Join-Path $env:LOCALAPPDATA 'WifiAiDemo\venv-xgb\Scripts\python.exe'
+Test-WifiAppEnvironment $xgb
+& $xgb -c "import sklearn, xgboost"
+if ($LASTEXITCODE) { throw 'Check XGBoost environment' }
 ```
 
 ## 2. Chạy APP và kiểm tra persistence
@@ -157,7 +193,7 @@ $xgb = Join-Path $env:LOCALAPPDATA 'WifiAiDemo\venv-xgb\Scripts\python.exe'
 & $xgb -m pytest tests/api/test_replay_runtime.py tests/app/test_replay_dashboard_e2e.py -q --tb=short
 ```
 
-Kiểm tra từng venv bằng `& $py -m pip --version` và `& $py -c "import sys; print(sys.executable,sys.prefix,sys.base_prefix); sys.exit(sys.prefix == sys.base_prefix)"` với $py ở mục 1.2. Đường dẫn pip phải nằm trong venv đã chọn. TestClient không chứng minh demo qua hai tiến trình.
+Kiểm tra từng interpreter theo mục 1.2 trước khi chạy test. TestClient không chứng minh demo qua hai tiến trình.
 
 Đã chạy Uvicorn và Streamlit riêng bằng .venv, kiểm health, HTTP trang gốc Streamlit, OpenAPI, POST/GET event, summary, lỗi 404/409/422/503 và đọc lại sau restart API trên DB tạm. Client kiểm tra tự động dùng httpx. Chưa xác minh giao diện bằng trình duyệt trong lượt DOC-02, cài interpreter và dependencies từ máy sạch, hoặc trình tự thao tác thủ công trong hướng dẫn demo.
 

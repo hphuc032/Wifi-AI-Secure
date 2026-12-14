@@ -57,3 +57,7 @@ Khóa block là (pkl_sha256, source_file, block_size, block_index từ 0). Offse
 - UNRESOLVED khi thiếu bằng chứng, chưa chạy hoặc nhiều ứng viên cùng khớp không phân biệt được. Chưa chạy thì số ứng viên là null.
 
 Đối chiếu chuỗi theo manifest dòng đã chọn, không ép các dòng CSV liền nhau sau sampling. So mọi offset chồng lấn, hai biên, tail, thứ tự và nhãn sau propagation ở từng B. Nếu sai, dừng xác nhận chuỗi và giữ kết quả trục riêng. Chỉ chấp nhận nguồn capture khi có liên kết độc lập đến capture/session.
+
+## G2 · 2026-12-14
+
+[Đối chiếu G2-02 đến G2-07](DATA_G2_AUDIT_REPORT.md) xác nhận một thành phần overlap Deauth, 0 nhóm nguồn độc lập đã xác minh. G2 BLOCKED. AI chỉ dùng Zenodo v1 ở chế độ EXPERIMENTAL. Chưa có manifest phát hành, thứ tự feature/class chính thức hoặc state TRAIN_ONLY để huấn luyện.

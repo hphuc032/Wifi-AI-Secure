@@ -81,3 +81,7 @@ từ PKL, dùng lệnh profile trong README DATA với mapping nhãn
 Regression trên Python 3.14.2 đạt 128/128, gồm bài thử chặn leakage
 trên PKL thật. `compileall src/data tests/data` và `git diff --check`
 đạt. Python 3.11 chưa được xác minh vì runtime chưa có trên máy.
+
+## G2 · 2026-12-14
+
+[Đối chiếu G2-02 đến G2-07](DATA_G2_AUDIT_REPORT.md) xác nhận một thành phần overlap Deauth, 0 nhóm nguồn độc lập đã xác minh. G2 BLOCKED. AI chỉ dùng Zenodo v1 ở chế độ EXPERIMENTAL. Chưa có manifest phát hành, thứ tự feature/class chính thức hoặc state TRAIN_ONLY để huấn luyện.

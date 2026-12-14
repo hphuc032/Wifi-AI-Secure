@@ -102,3 +102,7 @@ Dùng loader để lấy batch có provenance, cleaning để lấy feature và 
 | 12. Interface | Chỉ fixture và experimental. Chưa cấp X/y train, validation, test. Không dùng Test để tuning |
 
 G2 BLOCKED. Phúc cần xác nhận serializer, tham số, manifest dòng và liên kết capture độc lập trước khi bàn giao dataset.
+
+## G2 · 2026-12-14
+
+[Đối chiếu G2-02 đến G2-07](DATA_G2_AUDIT_REPORT.md) xác nhận một thành phần overlap Deauth, 0 nhóm nguồn độc lập đã xác minh. G2 BLOCKED. AI chỉ dùng Zenodo v1 ở chế độ EXPERIMENTAL. Chưa có manifest phát hành, thứ tự feature/class chính thức hoặc state TRAIN_ONLY để huấn luyện.

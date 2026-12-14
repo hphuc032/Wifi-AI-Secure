@@ -13,9 +13,11 @@ Nếu đã có .venv-xgb riêng chứa cả APP và AI, bỏ qua bước tạo m
 ```powershell
 $venv = Join-Path $env:LOCALAPPDATA 'WifiAiDemo\venv-xgb'
 if (Test-Path -LiteralPath $venv) { throw 'Use a fresh environment' }
-py -3.11 -c "import sys; assert sys.version_info[:3] == (3,11,9)"
+$base = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python311\python.exe'
+if (!(Test-Path -LiteralPath $base -PathType Leaf)) { throw 'Set $base to the verified interpreter' }
+& $base -c "import sys; print(sys.executable,sys.version); sys.exit(0 if sys.version_info[:3]==(3,11,9) and sys.maxsize>2**32 else 1)"
 if ($LASTEXITCODE -ne 0) { throw 'Need CPython 3.11.9 x64' }
-py -3.11 -m venv $venv
+& $base -m venv $venv
 if ($LASTEXITCODE -ne 0) { throw 'Cannot create venv' }
 & (Join-Path $venv 'Scripts\python.exe') -m pip install --only-binary=:all: -r requirements-app.txt -r requirements-ai-xgboost.txt
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
@@ -29,8 +31,9 @@ $env:PYTHONUTF8 = '1'
 $env:WIFI_AI_RUNTIME_PROFILE = 'xgboost'
 $env:NO_PROXY = '127.0.0.1,localhost'
 $env:WIFI_AI_API_BASE_URL = 'http://127.0.0.1:18761'
-& $py -c "import sys; assert sys.version_info[:3] == (3,11,9) and sys.maxsize > 2**32 and __debug__; import fastapi, uvicorn, streamlit, httpx, xgboost"
+& $py -c "import sys; print(sys.executable,sys.version,sys.prefix,sys.base_prefix); assert sys.version_info[:3] == (3,11,9) and sys.maxsize > 2**32 and sys.prefix != sys.base_prefix and __debug__; import fastapi, uvicorn, streamlit, httpx, xgboost"
 if ($LASTEXITCODE -ne 0) { throw 'Check interpreter and packages' }
+& $py -m pip --version
 & $py -m pip check
 if ($LASTEXITCODE -ne 0) { throw 'Check dependencies' }
 ```
@@ -258,6 +261,6 @@ git status --short
 
 ## 9. Bằng chứng và giới hạn
 
-Tại ad4a982, chạy bằng .venv-xgb có sẵn trên Windows với hai tiến trình Uvicorn và Streamlit, HTTP loopback và Chrome headless. Trước và sau thay tiến trình API, client xác nhận cùng ba event, hai alert, retry không trùng. Trình duyệt đọc được đủ ba ID trên Tổng quan và Detection History, hai ID /0 và /2 trên Alert Management và KPI 3, 2, 1, 66.7%. Thư mục thử nghiệm đã được dọn.
+Đối chiếu kết quả ở mục 1 của hướng dẫn này với [DOC-02](DOC_02_APP_GUIDE.md), mục 1.2. Trong cả ba terminal, executable, prefix và pip phải thuộc cùng venv XGBoost, khác với Python gốc. Demo không yêu cầu cài thêm venv APP-only.
 
 Lần kiểm tra tự động truyền token ngẫu nhiên qua môi trường của riêng API/client và chạy cùng các đoạn Python bằng tiến trình con. Chưa diễn tập nhập prompt PowerShell thủ công, cài mới từ máy sạch hoặc đánh giá khả năng triển khai chính thức. Không dùng TestClient/AppTest để chứng minh hai tiến trình.

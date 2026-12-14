@@ -13,9 +13,11 @@ Nếu đã có .venv-xgb riêng chứa cả APP và AI, bỏ qua bước tạo m
 ```powershell
 $venv = Join-Path $env:LOCALAPPDATA 'WifiAiDemo\venv-xgb'
 if (Test-Path -LiteralPath $venv) { throw 'Use a fresh environment' }
-py -3.11 -c "import sys; assert sys.version_info[:3] == (3,11,9)"
+$base = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python311\python.exe'
+if (!(Test-Path -LiteralPath $base -PathType Leaf)) { throw 'Set $base to the verified interpreter' }
+& $base -c "import sys; print(sys.executable,sys.version); sys.exit(0 if sys.version_info[:3]==(3,11,9) and sys.maxsize>2**32 else 1)"
 if ($LASTEXITCODE -ne 0) { throw 'Need CPython 3.11.9 x64' }
-py -3.11 -m venv $venv
+& $base -m venv $venv
 if ($LASTEXITCODE -ne 0) { throw 'Cannot create venv' }
 & (Join-Path $venv 'Scripts\python.exe') -m pip install --only-binary=:all: -r requirements-app.txt -r requirements-ai-xgboost.txt
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
@@ -258,6 +260,6 @@ git status --short
 
 ## 9. Bằng chứng và giới hạn
 
-Tại ad4a982, chạy bằng .venv-xgb có sẵn trên Windows với hai tiến trình Uvicorn và Streamlit, HTTP loopback và Chrome headless. Trước và sau thay tiến trình API, client xác nhận cùng ba event, hai alert, retry không trùng. Trình duyệt đọc được đủ ba ID trên Tổng quan và Detection History, hai ID /0 và /2 trên Alert Management và KPI 3, 2, 1, 66.7%. Thư mục thử nghiệm đã được dọn.
+Kiểm tra từng venv bằng `& $py -m pip --version` và `& $py -c "import sys; print(sys.executable,sys.prefix,sys.base_prefix); sys.exit(sys.prefix == sys.base_prefix)"` với $py ở mục 1.2. Đường dẫn pip phải nằm trong venv đã chọn. TestClient không chứng minh demo qua hai tiến trình.
 
 Lần kiểm tra tự động truyền token ngẫu nhiên qua môi trường của riêng API/client và chạy cùng các đoạn Python bằng tiến trình con. Chưa diễn tập nhập prompt PowerShell thủ công, cài mới từ máy sạch hoặc đánh giá khả năng triển khai chính thức. Không dùng TestClient/AppTest để chứng minh hai tiến trình.

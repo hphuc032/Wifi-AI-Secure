@@ -1,6 +1,6 @@
 # DOC-02 — Cài đặt, API và demo APP
 
-Baseline `ad4a982` · Windows x64 · PowerShell 7 · CPython 3.11.9. Chạy từ gốc repository chứa [requirements-app.txt](../../requirements-app.txt). Chỉ dùng dữ liệu tổng hợp trong demo. **Official inference DISABLED. G2/G3/G4 BLOCKED. G5 chưa nghiệm thu.**
+Baseline `d85bca8` · Windows x64 · PowerShell 7 · CPython 3.11.9. Chạy từ gốc repository chứa [requirements-app.txt](../../requirements-app.txt). Chỉ dùng dữ liệu tổng hợp trong demo. **Official inference DISABLED. G2/G3/G4 BLOCKED. G5 chưa nghiệm thu.**
 
 ## 1. Chọn môi trường
 
@@ -25,7 +25,7 @@ $install = Start-Process -FilePath $installer -ArgumentList '/quiet InstallAllUs
 if ($install.ExitCode -ne 0) { throw "Installer exit $($install.ExitCode)" }
 ```
 
-Cách cài này không thêm launcher. Dùng đường dẫn trực tiếp dưới đây, hoặc thay $base bằng đường dẫn tuyệt đối đã xác minh nếu cài tùy chỉnh. Nếu có launcher, cũng có thể lấy đường dẫn bằng `$base = py -3.11 -c "import sys; print(sys.executable)"`.
+Cách cài này không thêm launcher. Dùng đường dẫn trực tiếp dưới đây, hoặc thay $base bằng đường dẫn tuyệt đối đã xác minh nếu cài tùy chỉnh. Trong sandbox, LOCALAPPDATA có thể trỏ sang thư mục khác.
 
 ```powershell
 $base = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python311\python.exe'
@@ -135,7 +135,7 @@ Xem [Swagger UI](http://127.0.0.1:8000/docs) và [OpenAPI](http://127.0.0.1:8000
 
 ## 4. Synthetic replay XGBoost
 
-**Pending:** [Draft PR #30 — APP_LOCAL_DEMO_GUIDE.md](https://github.com/hphuc032/Wifi-AI-Secure/pull/30) chưa merge vào develop tại baseline. Không có launcher mặc định cho runtime. Để kiểm chứng ngay, chạy test runtime ở mục 5. Quy trình hai tiến trình với bearer và fixture thuộc PR #30, cần kiểm lại sau merge.
+[PR #30](https://github.com/hphuc032/Wifi-AI-Secure/pull/30) đã merge vào develop tại `99d0aab`. Làm theo [hướng dẫn demo hai tiến trình](APP_LOCAL_DEMO_GUIDE.md) để cấu hình runtime, bearer và fixture.
 
 1. Trong venv XGBoost riêng, dùng [AI handoff](../ai/AI_APP12_RUNTIME_HANDOFF.md) và [fixture generator](../../tests/models/fixtures/app12_model_artifact.py) để tạo bộ synthetic ngoài repo. Chỉ dùng dữ liệu do generator của bản code đã review tạo. Không dùng model nhận từ client.
 2. Phía server cấu hình [ReplayRuntimeConfig](../../src/api/replay_runtime.py) với xgboost.model, manifest.json, mapping.json, state.json và AlertPolicy khớp model, version và canonical labels. Truyền vào create_app cùng token và DB riêng. [Loader](../ai/AI_MODEL_ARTIFACT_LOADER.md) kiểm fingerprint model, mapping và state. Manifest client chỉ là khai báo.
@@ -145,18 +145,21 @@ Xem [Swagger UI](http://127.0.0.1:8000/docs) và [OpenAPI](http://127.0.0.1:8000
 
 ## 5. Tests và phạm vi đã kiểm chứng
 
-Chạy từ gốc repo. Venv APP không có XGBoost nên tách riêng module cần loader thật ở baseline này. Nếu đã dùng .venv-xgb tại gốc repo, thay giá trị $xgb bằng đường dẫn tương ứng.
+Chạy từ gốc repo. APP-only chạy khối đầu. Chạy cả hai khối để kiểm đủ API và APP. Hai module sử dụng fixture cần scikit-learn và XGBoost. Điều chỉnh đường dẫn nếu venv nằm ở nơi khác.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/api tests/app --ignore=tests/api/test_replay_runtime.py -q --tb=short
-$xgb = Join-Path $env:LOCALAPPDATA 'WifiAiDemo\venv-xgb\Scripts\python.exe'
-& $xgb -m pip check
-& $xgb -m pytest tests/api/test_replay_runtime.py -q --tb=short
+.\.venv\Scripts\python.exe -m pytest tests/api tests/app --ignore=tests/api/test_replay_runtime.py --ignore=tests/app/test_replay_dashboard_e2e.py -q --tb=short
 ```
 
-Tại ad4a982 trên Windows, hai venv có sẵn .venv và .venv-xgb đều dùng Python 3.11.9 và pip check đạt. Nhóm APP đạt 415 tests, nhóm XGBoost đạt 12 tests. Mỗi lượt có hai cảnh báo deprecation FastAPI/OpenTelemetry và Starlette/httpx. Runtime test tạo fixture trong thư mục tạm với TestClient, không chứng minh demo replay qua hai tiến trình.
+```powershell
+$xgb = Join-Path $env:LOCALAPPDATA 'WifiAiDemo\venv-xgb\Scripts\python.exe'
+& $xgb -m pip check
+& $xgb -m pytest tests/api/test_replay_runtime.py tests/app/test_replay_dashboard_e2e.py -q --tb=short
+```
 
-Đã chạy Uvicorn và Streamlit riêng bằng .venv, kiểm health, HTTP trang gốc Streamlit, OpenAPI, POST/GET event, summary, lỗi 404/409/422/503 và đọc lại sau restart API trên DB tạm. Client kiểm tra tự động dùng httpx. Chưa xác minh giao diện bằng trình duyệt trong lượt DOC-02, cài interpreter và dependencies từ máy sạch, hoặc trình tự thao tác thủ công trong Draft PR.
+Kiểm tra từng venv bằng `& $py -m pip --version` và `& $py -c "import sys; print(sys.executable,sys.prefix,sys.base_prefix); sys.exit(sys.prefix == sys.base_prefix)"` với $py ở mục 1.2. Đường dẫn pip phải nằm trong venv đã chọn. TestClient không chứng minh demo qua hai tiến trình.
+
+Đã chạy Uvicorn và Streamlit riêng bằng .venv, kiểm health, HTTP trang gốc Streamlit, OpenAPI, POST/GET event, summary, lỗi 404/409/422/503 và đọc lại sau restart API trên DB tạm. Client kiểm tra tự động dùng httpx. Chưa xác minh giao diện bằng trình duyệt trong lượt DOC-02, cài interpreter và dependencies từ máy sạch, hoặc trình tự thao tác thủ công trong hướng dẫn demo.
 
 ## 6. Troubleshooting, bảo mật và dọn dẹp
 
@@ -185,5 +188,5 @@ git status --short
 - [ ] Ghi SHA release candidate, OS, kiến trúc, người chạy, phiên bản Python và nguồn installer đã xác minh.
 - [ ] Tạo mới hai venv độc lập, ghi dependency versions, pip check và số test pass/fail/skip/warnings. Không dựa vào package global.
 - [ ] Xác minh API và Streamlit ở hai terminal, DB mới rỗng, event mẫu, bộ lọc, chi tiết, summary, alternate MOCK và persisted, lỗi khi tắt API và persistence sau restart.
-- [ ] Kiểm lại trạng thái PR #30. Khi guide đã duyệt, chạy demo synthetic 16 cột với token mới, đối chiếu ID trên ba trang, retry và không có duplicate. Không dùng TestClient thay cho bằng chứng trình duyệt.
+- [ ] Chạy demo synthetic 16 cột với token mới, đối chiếu ID trên ba trang, retry và không có duplicate. Không dùng TestClient thay cho bằng chứng trình duyệt.
 - [ ] Kiểm tra cleanup trên Windows, Git status và log đã che dữ liệu. Ghi vấn đề còn mở và giới hạn. Gửi kết quả cho cả ba owner theo [ma trận dự án](../PARALLEL_WORK_MATRIX.md). Không tự cấp gate từ kết quả demo.

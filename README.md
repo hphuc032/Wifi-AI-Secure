@@ -25,26 +25,36 @@ AI-assisted tool for detecting attacks in Wi-Fi networks.
 - The initial API/schema examples are contracts for integration, not measured model results.
 - Only use this project on networks and traffic captures you are authorized to monitor.
 
-## Proposed stack
+## Run the local application
 
-- Python 3.11+
-- pandas, NumPy, scikit-learn
-- XGBoost (optional dependency for the model workstream)
-- FastAPI for the backend
-- SQLite for the initial local prototype
-- Streamlit for the initial dashboard (subject to team agreement)
+Start with [DOC-02 — installation, API, demo and release checklist](docs/app/DOC_02_APP_GUIDE.md).
+Use **CPython 3.11.9 x64** for this reproducibility baseline. Run from the repository root in PowerShell.
+The following quick start assumes that exact interpreter is available through the Windows launcher.
 
-## Local setup
-
-```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\\Scripts\\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
-
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+```powershell
+py -3.11 -c "import sys; assert sys.version_info[:3] == (3,11,9) and sys.maxsize > 2**32"
+if ($LASTEXITCODE -ne 0 -or (Test-Path .venv)) { throw 'Check Python or use the existing environment instructions in DOC-02' }
+py -3.11 -m venv .venv
+if ($LASTEXITCODE -ne 0) { throw 'Cannot create venv' }
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+if ($LASTEXITCODE -ne 0) { throw 'Installation failed' }
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-The application entry points will be added by the respective workstream owners.
+After a successful check, start FastAPI in terminal A. SQLite defaults to `~/.wifi-ai-secure/events.sqlite3`.
+For a disposable demo database, follow DOC-02 before starting the API.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Start Streamlit in terminal B, then open [the dashboard](http://127.0.0.1:8501) or [API docs](http://127.0.0.1:8000/docs).
+
+```powershell
+$env:WIFI_AI_API_BASE_URL = 'http://127.0.0.1:8000'
+.\.venv\Scripts\python.exe -m streamlit run src/app/main.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
+```
+
+- **Standard APP** uses [requirements-app.txt](requirements-app.txt). View stored events or select MOCK / DEMO. The default server starts without a predictor.
+- **Synthetic XGBoost replay** requires a separate environment with both APP and [XGBoost dependencies](requirements-ai-xgboost.txt), a verified fixture and explicit server configuration. See [the replay contract](docs/app/APP-12_2_EXPERIMENTAL_REPLAY_CONTRACT.md). The two-process `APP_LOCAL_DEMO_GUIDE.md` is pending in [Draft PR #30](https://github.com/hphuc032/Wifi-AI-Secure/pull/30).
+- **Local use only.** Event reads and writes are outside experimental bearer authentication. Do not expose these services publicly. Official inference is disabled. G2/G3/G4 remain blocked.

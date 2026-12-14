@@ -65,6 +65,7 @@ class EventRepository:
         try:
             with closing(sqlite3.connect(f"{self.path.as_uri()}?mode={mode}", uri=True)) as db:
                 db.row_factory = sqlite3.Row
+                db.execute("PRAGMA foreign_keys = ON")
                 with db:
                     yield db
         except sqlite3.IntegrityError as error:

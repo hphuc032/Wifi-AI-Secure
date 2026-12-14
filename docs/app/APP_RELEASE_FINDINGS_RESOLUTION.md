@@ -1,6 +1,12 @@
 # APP-RELEASE-02 — Xử lý kết quả diễn tập
 
-Ngày 14/12/2026 · Windows x64 · branch fix/app-release-rehearsal-findings · HEAD d85bca83fb4c1b538c8fe107f805ae0c0f386406 cùng thay đổi chưa commit. Official inference DISABLED. G2/G3/G4 BLOCKED. G5 chưa nghiệm thu.
+Windows x64 · branch `fix/app-release-rehearsal-findings` · Official inference **DISABLED** · G2/G3/G4 **BLOCKED** · G5 **NOT APPROVED**.
+
+## Phạm vi bằng chứng PR #34
+
+- **Lịch sử APP-RELEASE-02 (14/12/2026):** baseline `d85bca83fb4c1b538c8fe107f805ae0c0f386406` kèm thay đổi chưa commit. Các lần tái hiện Dashboard, kiểm tra port và cài venv mới bên dưới thuộc lượt lịch sử.
+- **PR HEAD được review và thực sự chạy lại:** `0f22411bd89f5ba148dba5dc9b9b9019ae75dbcd`. Kiểm tra HEAD và working tree trước và sau regression, trước khi sửa báo cáo.
+- **Commit sửa tài liệu theo review:** chưa tạo trong lượt xác minh này. Khi HEAD đổi, chạy lại ba nhóm và pip check trên checkout sạch của SHA mới. Ghi SHA và kết quả thực tế vào bình luận PR #34 để tránh thay đổi HEAD chỉ vì cập nhật bằng chứng. Không chuyển kết quả giữa các SHA.
 
 ## Kết luận từng finding
 
@@ -39,13 +45,20 @@ try {
 
 Sau sửa, fixture theo từng test dùng FastAPI TestClient trong context, SQLite riêng dưới tmp_path, monkeypatch URL và httpx.get tự hoàn nguyên. Không thay timeout hoặc assertion. Ba lượt đều 2 passed, Pending=False (1,66 / 1,84 / 1,78 giây). Đảo thứ tự sau persisted Dashboard, trước metrics với URL trỏ cổng đã đóng cũng đạt 25 tests. Không thấy phụ thuộc thứ tự trong mẫu này. Chưa chứng minh lỗi production. Nếu tái diễn, giữ log pytest -vv --tb=long --durations=20, thứ tự, tình trạng API, tải máy và phiên bản package, loại bỏ bí mật trước khi chia sẻ.
 
-## Lệnh và kết quả
+## Lệnh và kết quả lịch sử (d85bca83 cùng thay đổi chưa commit)
 
 Chạy từ gốc repo. Hai môi trường mới dưới TEMP của Windows ngoài sandbox. Ví dụ tái lập dùng tên mới mỗi lần. Không cần activate.
 
+Ví dụ đã cập nhật sau review dùng đường dẫn cài theo tài khoản Windows dưới `LOCALAPPDATA`. Đã kiểm tra riêng bước chọn interpreter trên Windows. Nếu cài ở nơi khác hoặc sandbox chuyển hướng thư mục này, thay dòng gán `$base` bằng đường dẫn tuyệt đối đã xác minh và giữ kiểm tra phiên bản.
+
 ```powershell
-$base = 'C:\Users\Tender\AppData\Local\Programs\Python\Python311\python.exe'
+$base = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python311\python.exe'
+if (-not (Test-Path -LiteralPath $base -PathType Leaf)) {
+    throw "Python 3.11 installation not found at $base"
+}
 & $base -V
+& $base -c "import sys; sys.exit(0 if sys.version_info[:3] == (3,11,9) and sys.maxsize > 2**32 else 1)"
+if ($LASTEXITCODE) { throw 'Expected Python 3.11.9 x64' }
 $root = Join-Path $env:TEMP ("wifi-rel02-" + [guid]::NewGuid())
 foreach ($name in 'app','xgb') {
     & $base -m venv "$root\$name"
@@ -76,3 +89,36 @@ CPython 3.11.9, pip 24.0 trong từng venv, prefix khác base_prefix, pip check 
 | Full trong XGBoost | 683 | 0 | 3 | 2 |
 
 Ba skip DATA cần WIFI_ZENODO_ROOT. Hai cảnh báo deprecation FastAPI/OpenTelemetry và Starlette/httpx. Không cộng các lượt có test trùng. Chưa diễn tập trên máy sạch độc lập hoặc chạy lại demo trình duyệt ở lượt này.
+
+## Xác minh lại trên commit 0f22411 (14/12/2026)
+
+Chạy từ gốc repo. Cả hai lần `git status --porcelain` đều không có đầu ra. HEAD trước và sau trùng SHA đầy đủ của PR ở đầu báo cáo. Tái sử dụng hai venv độc lập, CPython 3.11.9 x64, prefix riêng, user site và system site-packages đều tắt. APP dùng pip 26.3.1, không có sklearn/xgboost. Venv tích hợp dùng pip 24.0, có cả hai package. Hai lệnh pip check đều trả 0, không có dependency hỏng.
+
+```powershell
+git status --porcelain
+git rev-parse HEAD
+$app = '.\.venv\Scripts\python.exe'
+$xgb = '.\.venv-xgb\Scripts\python.exe'
+foreach ($py in $app,$xgb) {
+    & $py -c "import sys,site; print(sys.version,sys.prefix,sys.base_prefix,site.ENABLE_USER_SITE); assert sys.prefix != sys.base_prefix and sys.version_info[:3] == (3,11,9)"
+    & $py -m pip --version
+    & $py -m pip check
+    "pip check exit $LASTEXITCODE"
+}
+& $app -m pytest tests/api tests/app --ignore=tests/api/test_replay_runtime.py --ignore=tests/app/test_replay_dashboard_e2e.py -q --tb=short
+"APP exit $LASTEXITCODE"
+& $xgb -m pytest tests/api/test_replay_runtime.py tests/app/test_replay_dashboard_e2e.py -q --tb=short
+"XGB exit $LASTEXITCODE"
+& $xgb -m pytest tests -q --tb=short -rs
+"Full exit $LASTEXITCODE"
+git rev-parse HEAD
+git status --porcelain
+```
+
+| Lượt chạy trên commit | Pass | Fail | Skip | Warning | Giây |
+|---|---:|---:|---:|---:|---:|
+| APP-only | 415 | 0 | 0 | 2 | 20,11 |
+| Hai module XGBoost | 14 | 0 | 0 | 2 | 16,25 |
+| Full trong XGBoost | 683 | 0 | 3 | 2 | 45,01 |
+
+Cả ba lệnh pytest trả 0. Mỗi lượt có hai cảnh báo deprecation: FastAPI telemetry dùng `opentelemetry._logs` và Starlette TestClient dùng `httpx`. Full bỏ qua ba ca cần `WIFI_ZENODO_ROOT` cho PKL thật tại `tests/data/test_data08_audit.py:161`, `tests/data/test_preprocessing_real_pkl.py:19` và `tests/data/test_splitter.py:193`. Chưa kiểm dữ liệu thật, cài đặt trên máy sạch, browser demo hoặc shutdown trong lượt xác minh PR này. Nguyên nhân Dashboard lịch sử vẫn **UNRESOLVED**.

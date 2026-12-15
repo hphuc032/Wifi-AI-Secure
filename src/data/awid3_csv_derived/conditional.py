@@ -10,7 +10,9 @@ import numpy as np
 from .release import iter_batches, verify_release
 from .source import (CLASSES, ORDER, SNAPSHOT, canonical, decode, digest, file_sha,
                      require, sha)
-from .temporal import PARTS, PIN, RULE, candidate, failures
+from .temporal import PARTS, PIN, candidate, failures
+from .expanded import GROUP, POLICY, side
+from .source import POLICY as LABEL_POLICY, RAW
 from .transform import SPECIFICATION, _validate
 
 # Only independently reviewed decision digests may be installed by DATA.
@@ -20,7 +22,7 @@ SOURCE = "AWID3_CSV_DERIVED"
 
 def review(report, release, pin, decision):
     require(decision["candidate"] == digest(report) and decision["release"] == pin
-            and decision["rule"] == digest(RULE) == report["policy_digest"]
+            and decision["rule"] == digest(POLICY) == report["policy_digest"]
             and decision["sequence"] == PIN == report["sequence"]
             and decision["scope"] == "EXPLORATORY_XGB_BINARY_MULTICLASS"
             and decision["per_file_floor_confirmed"] is True
@@ -28,22 +30,50 @@ def review(report, release, pin, decision):
     require(release["scope"] == "SAMPLE" and release["snapshot"] == report["snapshot"] == SNAPSHOT
             and release["inventory_sha256"] == report["inventory"]
             and release["ledger_sha256"] == report["ledger"], "release identity")
-    segments = report["segments"]
-    require(len(segments) == len(release["sources"]) == 18 and
-            {s["source_id"] for s in segments} == release["sources"].keys(), "source scope")
+    require(report["policy"] == POLICY and report["status"] == "REQUIRES_REVIEW"
+            and report["inventory"] == RAW["source"]["manifest_sha256"]
+            and report["ledger"] == LABEL_POLICY["ledger_sha256"]
+            and release["mode"] == "RAW" and release["training_authorized"] is False,
+            "unapproved release")
+    verify_segments(report["segments"], release["sources"])
+    require(not failures(report["support"]) and not report["insufficient"], "insufficient support")
+    require(report["exact_cross_screen"] is True and
+            all(report["overlap"][key]["shared_keys"] == 0
+                for key in ("id", "record", "fields253", "pair253")), "overlap")
+
+
+def verify_segments(segments, sources):
+    # GROUP binds the original 18 plus every file in the three authorized families.
+    scope = [[s["path"], s["sha256"], s["frames"]] for s in segments]
+    require(len(scope) == len(sources) and scope == sorted(scope) and digest(scope) == GROUP
+            and set(sources) == {s["source_id"] for s in segments}, "frozen source scope")
     for s in segments:
-        source = release["sources"][s["source_id"]]
-        require(source["logical_records"] == s["frames"] and source["sha256"] == s["sha256"]
-                and s["usable"] and not s["edge_issues"] and not s["issues"]
-                and s["cut_after"] == s["frames"]*4//5, "ambiguous segment")
-    require(not failures(report["nominal_support"]), "insufficient support")
-    overlap = report["exact_overlap_screen"]
-    require(all(overlap[k] == 0 for k in ("duplicate_rows", "duplicate_features",
-                                          "conflicting_labels", "repeated_adjacent_pairs")),
-            "duplicate or sequence evidence")
+        source = sources[s["source_id"]]
+        n = s["frames"]
+        require(source["logical_records"] == n and source["sha256"] == s["sha256"]
+                and source["path"] == s["path"] and s["cut_after"] == n*4//5
+                and s["source_id"] == digest([SNAPSHOT, s["path"], s["sha256"]]),
+                "segment identity")
+        left, right = s["last_train"], s["first_validation"]
+        if not s["usable"]:
+            require((left, right) == (0, n+1), "excluded source")
+            continue
+        cut = s["cut_after"]
+        require(s["timebase"] == "frame.time_relative" and s["precision"]["qualified"] is True
+                and s["last_frame"]-s["first_frame"] == n-1
+                and not set(s["clock"])-{"epoch_tie", "relative_tie"}
+                and s["reason"] in ("expanded", "standard")
+                and 1 <= left <= cut-1024 and cut+1025 <= right <= n
+                and s["embargo"] == [cut-left, right-cut-1], "unsafe segment")
 
 
-def summarize(stream, sources, target=None):
+def role(n, segment):
+    require(1 <= n <= segment["frames"], "ordinal")
+    value = side(n, segment)
+    return "EMBARGO" if value == "EXCLUDED" else value
+
+
+def summarize(stream, sources, target=None, segments=None):
     counts = {part: Counter(dict.fromkeys(CLASSES, 0)) for part in PARTS}
     ids = {part: sha256() for part in PARTS}
     assignments, train = sha256(), sha256()
@@ -53,7 +83,8 @@ def summarize(stream, sources, target=None):
             sid, n = row["source"], row["ordinal"]
             require(n > last.get(sid, 0) and row["id"] == digest([sid, n]), "duplicate or unordered id")
             last[sid] = n
-            part = candidate(n, sources[sid]["logical_records"])
+            part = (role(n, segments[sid]) if segments is not None else
+                    candidate(n, sources[sid]["logical_records"]))
             require(part in (*PARTS, "EMBARGO"), "short segment")
             line = canonical([row["id"], part]) + b"\n"
             assignments.update(line)
@@ -123,20 +154,21 @@ def materialize(raw, candidate_file, decision_file, trusted, destination, code, 
     manifest = verify_release(raw, dataset)
     review(report, manifest, dataset, decision)
     sources = manifest["sources"]
+    segments = {s["source_id"]: s for s in report["segments"]}
 
     def stream():
         return iter_batches(raw, dataset)
 
     def training():
         for x, y, rows in stream():
-            mask = [candidate(r["ordinal"], sources[r["source"]]["logical_records"]) == "TRAIN"
+            mask = [role(r["ordinal"], segments[r["source"]]) == "TRAIN"
                     for r in rows]
             if any(mask):
                 yield "TRAIN", x[mask], y[mask]
 
-    split = summarize(stream(), sources)
-    require(split["support"] == report["nominal_support"], "support drift")
-    split.update(dataset=dataset, sequence=PIN, decision=trusted, policy=RULE,
+    split = summarize(stream(), sources, segments=segments)
+    require(split["support"] == report["support"], "support drift")
+    split.update(dataset=dataset, sequence=PIN, decision=trusted, policy=POLICY,
                  segments=report["segments"], capture_independent=False)
     split_pin = digest(split)
     require(not destination.resolve().is_relative_to(raw.resolve()), "unsafe output")
@@ -146,7 +178,7 @@ def materialize(raw, candidate_file, decision_file, trusted, destination, code, 
             folder = Path(scratch) / "release"
             folder.mkdir()
             with (folder / "assignment.jsonl").open("xb") as fp:
-                replay = summarize(stream(), sources, fp)
+                replay = summarize(stream(), sources, fp, segments)
             require(all(split[k] == v for k, v in replay.items()), "assignment drift")
             (folder / "split.json").write_bytes(canonical(split))
             state = expected_state

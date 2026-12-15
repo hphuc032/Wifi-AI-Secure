@@ -1,4 +1,4 @@
-"""57-file pilot audit, no materialization. Run with -m from the DATA checkout."""
+"""293-file pilot audit, no materialization. Run with -m from the DATA checkout."""
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -16,16 +16,18 @@ from .source import (CLASSES, INDEX, SNAPSHOT, canonical, decode, digest, file_s
 from .temporal import PIN, PARTS, RULE, failures
 from .transform import InvalidFeature, parse
 
-GROUP = "b5b4325d0e74b83499f8e0f3e30d6ba61f7662893f297065120951c9b37080a9"
-POLICY = dict(RULE, authority="conditional pilot + all 40 RogueAP files",
-              ties="exclude whole crossing epoch OR relative runs after original-frame gap",
-              scope=GROUP, discontinuity="exclude source; no concatenation")
+GROUP = "bd57b6db1e5bf9e1bf984eb1c1f2f4ab73fa810e1b99598b8b18b45deb8eb862"
+FAMILIES = ("4.Rogue_AP", "11.SSDP", "12.Evil_Twin")
+POLICY = dict(RULE, authority="original18 + all files in pinned families",
+              families=list(FAMILIES), ties="whole retained crossing relative runs",
+              scope=GROUP, discontinuity="exclude source; no concatenation",
+              timebase="relative; monotone clocks, exact delta, offset range <=1s, subsecond step")
 KEYS = ("id", "record", "fields253", "pair253", "raw9")
 DT = np.dtype([(k, "V32") for k in KEYS] + [("side", "i1"), ("label", "i1")])
 
 
 def tied(a, b):
-    return a[1] == b[1] or a[2] == b[2]
+    return a[2] == b[2]
 
 
 def retained(times):
@@ -60,14 +62,25 @@ def selected(root, manifest, sequence):
     prior = decode(sequence.read_bytes())
     old = {x["path"]: x for x in prior["selected"]}
     sources, pin, _ = verify_snapshot(root, manifest)
-    rogue = sorted((s for s in sources if s.path.startswith("CSV/4.Rogue_AP/")),
-                   key=lambda s: int(Path(s.path).stem.split("_")[-1]))
-    require(digest([[s.path, s.sha256, s.logical_records] for s in rogue]) == GROUP, "family pin")
-    allowed = old.keys() | {s.path for s in rogue}
+    allowed = set(old) | {s.path for s in sources if s.path.split("/")[1] in FAMILIES}
     scope = [s for s in sources if s.path in allowed]
-    require(len(scope) == len({s.sha256 for s in scope}) == 57 and pin == prior["inventory_sha256"],
+    require(len(scope) == len({s.sha256 for s in scope}) == 293 and pin == prior["inventory_sha256"]
+            and set(old) <= {s.path for s in scope}
+            and digest(sorted([s.path, s.sha256, s.logical_records] for s in scope)) == GROUP,
             "scope mismatch")
     return scope, old, pin
+
+
+def precision(times):
+    """Epoch is often rounded to seconds. Compare offset span within one file only."""
+    valid = [x for x in times[1:] if x]
+    offsets = [x[1]-x[2] for x in valid]
+    span = max(offsets)-min(offsets) if valid else None
+    step = min((x[3] for x in valid[1:] if x[3] > 0), default=None)
+    return dict(offset_span_s=str(span), min_positive_delta_s=str(step),
+                relative_places=max((-x[2].as_tuple().exponent for x in valid), default=0),
+                epoch_places=max((-x[1].as_tuple().exponent for x in valid), default=0),
+                qualified=span is not None and span <= 1 and step is not None and step < 1)
 
 
 def inspect(args):
@@ -75,7 +88,7 @@ def inspect(args):
     ledger = Ledger.__new__(Ledger)
     ledger.pending = entries
     n = src.logical_records
-    require(0 < n <= 50000, "unbounded source")
+    require(0 < n <= 50111, "unbounded source")
     sid = digest([SNAPSHOT, src.path, src.sha256])
     times, faults, counts = [None], Counter(), Counter()
     index = np.zeros(n, dtype=DT)
@@ -115,6 +128,9 @@ def inspect(args):
     if known:
         require(known["ordered_digest"] == chain.hexdigest(), "lineage drift")
     invalid = set(faults) - {"relative_tie", "epoch_tie"}
+    evidence = precision(times)
+    if not evidence["qualified"]:
+        invalid.add("precision")
     left, right, reason = (0, n+1, "discontinuity") if invalid else retained(times)
     cut = n*4//5
     nominal = not invalid and tied(times[cut], times[cut+1])
@@ -123,8 +139,10 @@ def inspect(args):
         left, right, reason = 0, n+1, "empty_projected_side"
     segment = dict(path=src.path, source_id=sid, sha256=src.sha256, frames=n, cut_after=cut,
                    last_train=left, first_validation=right, ordered_digest=chain.hexdigest(),
-                   clock=faults, nominal_tie=nominal, reason=reason, usable=bool(left),
-                   origin="original18" if known else "RogueAP expansion")
+                   clock=faults, precision=evidence, timebase="frame.time_relative",
+                   family=src.path.split("/")[1], logical_records=n, first_frame=times[1][0] if times[1] else None,
+                   last_frame=times[-1][0] if times[-1] else None, nominal_tie=nominal, reason=reason, usable=bool(left),
+                   origin="original18" if known else "family expansion")
     support = {p: Counter() for p in PARTS}
     identities = {p: sha256() for p in PARTS}
     if left:
@@ -168,24 +186,50 @@ def overlap(directory, segments):
         cross = same & (data["side"][1:] != data["side"][:-1])
         out[key] = dict(repeats=int(same.sum()), shared_keys=int(cross.sum()),
                         conflicting=bool((same & (data["label"][1:] != data["label"][:-1])).any()))
+        if key == "raw9":
+            start = np.r_[0, np.flatnonzero(~same)+1]
+            out[key]["ambiguous_keys"] = int((np.minimum.reduceat(data["label"], start) !=
+                                               np.maximum.reduceat(data["label"], start)).sum())
         del data
     return out
 
 
-def run(root, manifest, ledger, sequence, output, jobs):
-    require(1 <= jobs <= 6, "worker cap")
+def checkpoint(args):
+    root, src, known, entries, directory = args
+    sid = digest([SNAPSHOT, src.path, src.sha256])
+    path = directory / (sid + ".json")
+    if path.exists():
+        item = decode(path.read_bytes())
+        require(item["version"] == file_sha(Path(__file__)) and item["result"]["source_id"] == sid
+                and item["index"] == file_sha(directory / sid)
+                and file_sha(root / src.path) == src.sha256, "checkpoint mismatch")
+        return item["result"]
+    result = inspect(args)
+    payload = dict(version=file_sha(Path(__file__)), index=file_sha(directory / sid), result=result)
+    path.write_bytes(canonical(payload))
+    return result
+
+
+def run(root, manifest, ledger, sequence, output, jobs, cache=None):
+    require(1 <= jobs <= 8, "worker cap")
     files, old, pin = selected(root, manifest, sequence)
     exclusions = Ledger(ledger, files)
     by_path = {s.path:{} for s in files}
     for key, entry in exclusions.pending.items():
         by_path[key[0]][key] = entry
-    with TemporaryDirectory(dir=output.parent) as temp:
+    from contextlib import nullcontext
+    if cache:
+        require(not cache.resolve().is_relative_to(root.resolve()), "unsafe cache")
+        cache.mkdir(exist_ok=True)
+    with (nullcontext(cache) if cache else TemporaryDirectory(dir=output.parent)) as temp:
         args = [(root, s, old.get(s.path), by_path[s.path], Path(temp)) for s in files]
         segments = []
         with ProcessPoolExecutor(max_workers=jobs) as pool:
-            for item in pool.map(inspect, args):
+            for item in pool.map(checkpoint, args):
+                item["counts"] = Counter(item["counts"])
                 segments.append(item)
-                print(len(segments), item["path"], item["reason"], flush=True)
+                if len(segments) % 20 == 0:
+                    print(len(segments), flush=True)
         audit = overlap(Path(temp), segments)
     support = {p: Counter(dict.fromkeys(CLASSES, 0)) for p in PARTS}
     for s in segments:
@@ -207,5 +251,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("root", "manifest", "ledger", "sequence", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--cache", type=Path)
     parser.add_argument("--jobs", type=int, default=4)
     run(**vars(parser.parse_args()))

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "snapshot_id": "83be50eb56126c7f5a1272c9ca6647aa1d1a924c87f852ab5af5417b2e4268aa",
+  "identities": {
+    "archive_sha256": "ac661c03c066e1b12970f7bc11e2fb03b7a60f571df83262a6c08752c8d7ba17",
+    "archive_inventory_sha256": "79e11453ee55de5a392cdb5c752339b338648e50a31a9989f34b8fb92bf7daa2",
+    "extracted_inventory_sha256": "aa39c3776969c71462062a50f44d8585deecf371180df4521eaee5d5d0bbedc0",
+    "csv_manifest_sha256": "23424704206b7ab16ddd700bf9baeb503c7cf2b6b75e5cd317297169f833b153",
+    "header_sha256": "239a3dfc540bda5909e7b01321192c5ffd1791d7c56e8976092f229806d60d0c"
+  },
+  "base": "dc1c85edcf16597a4378eef1aac8cd496ce25dcb",
+  "quarantine": {
+    "snapshot_id": "83be50eb56126c7f5a1272c9ca6647aa1d1a924c87f852ab5af5417b2e4268aa",
+    "sha256": "57b8e43a377d8d95902253397d14ba363e2b97ae7a2960abfc57f077f96db837",
+    "policy": "LABEL_POLICY_V1",
+    "unique": 49396,
+    "counts": {
+      "SDDP": 43456,
+      "EMPTY_LABEL": 310,
+      "Kr00K": 5630
+    },
+    "blank_subset": 4,
+    "source_files": 11,
+    "candidate_records": 36913503,
+    "rogueap_quarantined": 0,
+    "supervised_release": false
+  },
+  "header": "CSV_HEADER_V1_PROVISIONAL",
+  "columns": 254,
+  "label_index": 253,
+  "transformation": {
+    "verified": 0,
+    "partial": 9,
+    "unresolved": 5
+  },
+  "boundary": {
+    "total": 732,
+    "epoch_regressions": 38,
+    "relative_delta_agrees": 38,
+    "independent_groups": 0
+  },
+  "acceptance": {
+    "strategy": "INTERNAL_EVIDENCE_BASED",
+    "policy": "APPROVED_INTERNAL",
+    "G2_01": "PENDING_REVIEW",
+    "matching": "NOT_RUN",
+    "official": "NOT_APPROVED",
+    "G2": "BLOCKED",
+    "inference": "DISABLED"
+  },
+  "checks": [
+    "block_identity",
+    "exact_rows",
+    "exact_sequences",
+    "overlapping_sequences",
+    "group_integrity",
+    "conflicting_labels",
+    "cross_configuration",
+    "required_provenance",
+    "unknown_lineage"
+  ]
+}

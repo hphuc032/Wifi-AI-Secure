@@ -1,4 +1,5 @@
 """Classifier evaluation on synthetic Validation, separate from AI-01 mock reports."""
+from collections.abc import Iterable, Sequence
 from math import isclose
 from pathlib import Path
 from time import perf_counter_ns
@@ -7,7 +8,7 @@ from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_s
 
 from src.evaluation.evaluate import _snapshot_metadata, evaluate
 from src.models.base import EvaluationProvenance
-from src.training.validation import Split, names, validate_git_sha, validate_split
+from src.training.validation import Split, labels_in, names, validate_git_sha, validate_split
 
 
 def classification_metrics(*, truth, predictions, class_order, metadata,
@@ -45,6 +46,46 @@ def classification_metrics(*, truth, predictions, class_order, metadata,
         raise ValueError("normal_label must belong to class_order")
 
     matrix = confusion_matrix(truth, predictions, labels=classes).tolist()
+    return _finish_metrics(report, matrix, truth=truth, scores=scores)
+
+
+def classification_metrics_batched(*, batches: Iterable[tuple[Sequence[str], Sequence[str]]],
+                                   class_order: Sequence[str], metadata: dict,
+                                   normal_label: str | None = None) -> dict:
+    """Consume (truth, predictions) pairs once, retaining only K² counts.
+
+    Pool counts before calculating ratios. Scores, AUC and timing are unavailable.
+    Input labels must already use the caller's canonical class vocabulary.
+    """
+    classes = names(class_order, "class_order")
+    if normal_label is not None and normal_label not in classes:
+        raise ValueError("normal_label must belong to class_order")
+    snapshot = _snapshot_metadata(metadata)
+    index = {label: i for i, label in enumerate(classes)}
+    matrix = [[0] * len(classes) for _ in classes]
+    count = 0
+    for truth, predictions in batches:
+        expected = labels_in(truth, classes, "truth")
+        actual = labels_in(predictions, classes, "predictions")
+        if len(expected) != len(actual):
+            raise ValueError("ground truth and prediction counts differ")
+        for label, prediction in zip(expected, actual, strict=True):
+            matrix[index[label]][index[prediction]] += 1
+        count += len(expected)
+    if not count:
+        raise ValueError("at least one nonempty batch is required")
+    if "validation_rows" in snapshot and (type(snapshot["validation_rows"]) is not int
+                                           or snapshot["validation_rows"] != count):
+        raise ValueError("metadata validation_rows does not match Validation")
+    report = dict(metadata=snapshot, class_order=list(classes), sample_count=count,
+                  scores_supplied=False, score_kind=None, prediction_rule="provided",
+                  normal_label=normal_label)
+    return _finish_metrics(report, matrix)
+
+
+def _finish_metrics(report, matrix, *, truth=None, scores=None):
+    classes = report["class_order"]
+    normal_label = report["normal_label"]
     supports = [sum(row) for row in matrix]
     totals = [sum(column) for column in zip(*matrix, strict=True)]
     per_class = {}
@@ -76,7 +117,7 @@ def classification_metrics(*, truth, predictions, class_order, metadata,
 
     auc = {}
     missing_auc = {}
-    n = len(truth)
+    n = report["sample_count"]
     if scores is not None:
         for i, label in enumerate(classes):
             positives = [row == label for row in truth]

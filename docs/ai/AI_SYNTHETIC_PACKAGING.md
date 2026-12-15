@@ -1,28 +1,47 @@
 # Synthetic training and candidate packaging
 
-Local experiment only. No DATA release, Test input, ranking, official selection or startup
-activation. Use the isolated combined source described below. The Wave 2 parent alone
-lacks DATA modules and contains an older loader. Do not deploy that tree or install its
-legacy requirements. The separate XGBoost service environment must not import training.
+Synthetic experiments only. No ranking, official selection or deployment.
+This candidate already contains the training code and DATA interfaces. Use a
+clean checkout directly. Never copy modules from another branch onto it.
 
-## Combined test source
+## Separate test processes
 
-Start with a clean archive of develop ab440699aa5bb05298a72f11954d1de39eaa2c67.
-Retain DATA, APP, the XGBoost loader, bundle, validation module and integrated
-tests/models/fixtures/app12_model_artifact.py. In a disposable directory only, supply
-the Wave 2 checkout's src/evaluation, src/training except validation.py,
-src/models/isolation_forest.py, and tests/models except the fixture above.
-The experimental mapping and preprocessing JSON already tracked in develop are
-needed for one older test. No recovered CSV, PKL or Test partition is needed.
+Start from the repository root with Python 3.11.9. Use two independent package
+environments. Do not add the training environment to the service import path.
 
-Verified training environment: CPython 3.11.9, NumPy 2.4.6, SciPy 1.16.3,
-scikit-learn 1.7.2, XGBoost 3.1.3, torch 2.10.0+cpu, skops 0.16.0.
-Do not use this as a service dependency change. Run from the combined root.
-Supply the full training commit SHA from the clean AI checkout as AI_REV.
-Record the develop SHA and hashes of overlay files independently.
+* Offline AI tests need the APP test stack, requirements-ai-xgboost.txt,
+  PyTorch 2.10.0+cpu from https://download.pytorch.org/whl/cpu and skops
+  0.16.0. These are observed test versions, not a new shared lock. Do not
+  install the historical Wave 2 dependency file.
+* APP integration uses requirements-app.txt and requirements-ai-xgboost.txt
+  without Torch or skops. The isolated check needs the original synthetic
+  pre-fitted baseline directories at WIFI_AI_PREFITTED_FIXTURES.
+  It must run in a fresh process. Do not collect the training suite here.
+* The full-regression setting is for offline tests only. Never start an APP
+  server with it. Run the following in separate PowerShell sessions with the
+  corresponding interpreter activated.
 
+Offline AI (includes RF rejection, positive FeedForward round trip, AI-09/10
+and packaging):
+
+    $env:WIFI_AI_RUNTIME_PROFILE = 'full-regression'
+    python -m pip check
+    python -B -m pytest tests/models -p no:cacheprovider -q --tb=short -rs
+
+Isolated XGBoost:
+
+    $env:WIFI_AI_RUNTIME_PROFILE = 'xgboost'
+    python -m pip check
+    python -B -m unittest discover -s tests/models -p check_xgboost_runtime.py -v
+    python -B -m pytest tests/api/test_replay_runtime.py tests/app/test_replay_dashboard_e2e.py -q
+
+## Optional new synthetic run
+
+Use the training environment only, a clean revision and an unused path.
+The existing APP handoff is immutable. Do not replace it with this output.
+
+    $env:AI_REV = git rev-parse HEAD
     python -m src.training.synthetic_package candidate --seed 42 --git-sha $env:AI_REV --export-family xgboost
-    python -m pytest tests/models/test_synthetic_package.py -q
 
 Omit --export-family for comparison without a model artifact. Use a fresh output
 directory. FeedForward export is for a separate offline process with

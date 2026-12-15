@@ -150,7 +150,7 @@ def transform(raw, state):
     return out
 
 
-def validate_reference(m, state, ref):
+def validate_reference_arrays(m, ref):
     raw = matrix(ref["raw"], 9)
     prepared = matrix(ref["prepared"], 71)
     probs = matrix(ref["probabilities"], len(m["class_order"]))
@@ -158,6 +158,11 @@ def validate_reference(m, state, ref):
             and np.allclose(probs.sum(axis=1), 1, atol=1e-7, rtol=0)
             and isinstance(ref["predictions"], list) and len(ref["predictions"]) == 257
             and all(label in m["class_order"] for label in ref["predictions"]), "oracle")
+    return raw, prepared
+
+
+def validate_reference(m, state, ref):
+    raw, prepared = validate_reference_arrays(m, ref)
     for start in range(0, 257, 256):
         batch = slice(start, start + 256)
         require(np.array_equal(transform(raw[batch], state), prepared[batch]), "prepared parity")

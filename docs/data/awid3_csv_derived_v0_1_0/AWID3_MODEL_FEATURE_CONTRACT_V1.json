@@ -1,0 +1,1882 @@
+{
+  "dataset": "AWID3-CSV-DERIVED-v0.1.0",
+  "contract_version": "1.0.0-draft.1",
+  "status": "DRAFT",
+  "approval": "Hoàng Phúc / DATA pending",
+  "snapshot_id": "83be50eb56126c7f5a1272c9ca6647aa1d1a924c87f852ab5af5417b2e4268aa",
+  "header_sha256": "239a3dfc540bda5909e7b01321192c5ffd1791d7c56e8976092f229806d60d0c",
+  "contract": "model",
+  "raw_contract": "AWID3_RAW_FEATURE_CONTRACT_V1.json",
+  "selection": "Domain proposal only, no fitted state, no Test or label correlation. Only the nine ordered inputs below are proposed for baseline.",
+  "baseline_raw_order": [
+    "frame.len",
+    "wlan.duration",
+    "wlan.fc.type",
+    "wlan.fc.subtype",
+    "wlan.fc.frag",
+    "wlan.fc.moredata",
+    "wlan.fc.protected",
+    "wlan.fc.pwrmgt",
+    "wlan.fc.retry"
+  ],
+  "optional_review_only": [
+    "wlan.fc.ds",
+    "wlan.fc.order",
+    "radiotap.datarate"
+  ],
+  "prepared_dtype": "float64",
+  "prepared_order": [
+    "frame.len",
+    "wlan.duration",
+    "fc_pair_00",
+    "fc_pair_01",
+    "fc_pair_02",
+    "fc_pair_03",
+    "fc_pair_04",
+    "fc_pair_05",
+    "fc_pair_06",
+    "fc_pair_07",
+    "fc_pair_08",
+    "fc_pair_09",
+    "fc_pair_10",
+    "fc_pair_11",
+    "fc_pair_12",
+    "fc_pair_13",
+    "fc_pair_14",
+    "fc_pair_15",
+    "fc_pair_16",
+    "fc_pair_17",
+    "fc_pair_18",
+    "fc_pair_19",
+    "fc_pair_20",
+    "fc_pair_21",
+    "fc_pair_22",
+    "fc_pair_23",
+    "fc_pair_24",
+    "fc_pair_25",
+    "fc_pair_26",
+    "fc_pair_27",
+    "fc_pair_28",
+    "fc_pair_29",
+    "fc_pair_30",
+    "fc_pair_31",
+    "fc_pair_32",
+    "fc_pair_33",
+    "fc_pair_34",
+    "fc_pair_35",
+    "fc_pair_36",
+    "fc_pair_37",
+    "fc_pair_38",
+    "fc_pair_39",
+    "fc_pair_40",
+    "fc_pair_41",
+    "fc_pair_42",
+    "fc_pair_43",
+    "fc_pair_44",
+    "fc_pair_45",
+    "fc_pair_46",
+    "fc_pair_47",
+    "fc_pair_48",
+    "fc_pair_49",
+    "fc_pair_50",
+    "fc_pair_51",
+    "fc_pair_52",
+    "fc_pair_53",
+    "fc_pair_54",
+    "fc_pair_55",
+    "fc_pair_56",
+    "fc_pair_57",
+    "fc_pair_58",
+    "fc_pair_59",
+    "fc_pair_60",
+    "fc_pair_61",
+    "fc_pair_62",
+    "fc_pair_63",
+    "wlan.fc.frag",
+    "wlan.fc.moredata",
+    "wlan.fc.protected",
+    "wlan.fc.pwrmgt",
+    "wlan.fc.retry"
+  ],
+  "features": [
+    {
+      "index": 0,
+      "name": "frame.encap_type",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 1,
+      "name": "frame.len",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Độ dài frame, tín hiệu về kích thước trao đổi."
+    },
+    {
+      "index": 2,
+      "name": "frame.number",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 3,
+      "name": "frame.time",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 4,
+      "name": "frame.time_delta",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 5,
+      "name": "frame.time_delta_displayed",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 6,
+      "name": "frame.time_epoch",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 7,
+      "name": "frame.time_relative",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 8,
+      "name": "radiotap.channel.flags.cck",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 9,
+      "name": "radiotap.channel.flags.ofdm",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 10,
+      "name": "radiotap.channel.freq",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 11,
+      "name": "radiotap.datarate",
+      "decision": "DEFER",
+      "risk": "medium",
+      "reason": "PHY rate is optional and capture-device dependent."
+    },
+    {
+      "index": 12,
+      "name": "radiotap.dbm_antsignal",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 13,
+      "name": "radiotap.length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 14,
+      "name": "radiotap.mactime",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 15,
+      "name": "radiotap.present.tsft",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 16,
+      "name": "radiotap.rxflags",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 17,
+      "name": "radiotap.timestamp.ts",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 18,
+      "name": "radiotap.vendor_oui",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 19,
+      "name": "wlan.duration",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Giá trị Duration/ID do dissector xuất, liên quan đặt trước môi trường truyền. Không diễn giải mọi giá trị là thời gian."
+    },
+    {
+      "index": 20,
+      "name": "wlan.analysis.kck",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Potential secret, nonce or content. Never expose, log or model."
+    },
+    {
+      "index": 21,
+      "name": "wlan.analysis.kek",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Potential secret, nonce or content. Never expose, log or model."
+    },
+    {
+      "index": 22,
+      "name": "wlan.bssid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 23,
+      "name": "wlan.country_info.fnm",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 24,
+      "name": "wlan.country_info.code",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 25,
+      "name": "wlan.da",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 26,
+      "name": "wlan.fc.ds",
+      "decision": "DEFER",
+      "risk": "medium",
+      "reason": "Hex bitmask direction, conditional on topology."
+    },
+    {
+      "index": 27,
+      "name": "wlan.fc.frag",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Báo còn fragment. Có thể hằng, cần kiểm tra TRAIN."
+    },
+    {
+      "index": 28,
+      "name": "wlan.fc.order",
+      "decision": "DEFER",
+      "risk": "medium",
+      "reason": "Order/HTC has type-specific meaning and may be constant."
+    },
+    {
+      "index": 29,
+      "name": "wlan.fc.moredata",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Chỉ báo dữ liệu còn chờ, quan sát tại frame."
+    },
+    {
+      "index": 30,
+      "name": "wlan.fc.protected",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Trạng thái bảo vệ, cần kiểm tra phụ thuộc cấu hình mạng."
+    },
+    {
+      "index": 31,
+      "name": "wlan.fc.pwrmgt",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Trạng thái quản lý năng lượng có thể liên quan hành vi trạm."
+    },
+    {
+      "index": 32,
+      "name": "wlan.fc.type",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Xác định họ frame quản lý, điều khiển hoặc dữ liệu."
+    },
+    {
+      "index": 33,
+      "name": "wlan.fc.retry",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Chỉ báo truyền lại ở MAC, có thể phản ánh nhiễu."
+    },
+    {
+      "index": 34,
+      "name": "wlan.fc.subtype",
+      "decision": "INCLUDE_CANDIDATE",
+      "risk": "medium",
+      "reason": "Phân biệt thao tác trong họ frame, phải dùng cùng type."
+    },
+    {
+      "index": 35,
+      "name": "wlan.fcs.bad_checksum",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 36,
+      "name": "wlan.fixed.beacon",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 37,
+      "name": "wlan.fixed.capabilities.ess",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 38,
+      "name": "wlan.fixed.capabilities.ibss",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 39,
+      "name": "wlan.fixed.reason_code",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 40,
+      "name": "wlan.fixed.timestamp",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 41,
+      "name": "wlan.ra",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 42,
+      "name": "wlan_radio.duration",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 43,
+      "name": "wlan.rsn.ie.gtk.key",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Potential secret, nonce or content. Never expose, log or model."
+    },
+    {
+      "index": 44,
+      "name": "wlan.rsn.ie.igtk.key",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Potential secret, nonce or content. Never expose, log or model."
+    },
+    {
+      "index": 45,
+      "name": "wlan.rsn.ie.pmkid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 46,
+      "name": "wlan.sa",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 47,
+      "name": "wlan.seq",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 48,
+      "name": "wlan.ssid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 49,
+      "name": "wlan.ta",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 50,
+      "name": "wlan.tag",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 51,
+      "name": "wlan.tag.length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 52,
+      "name": "wlan_radio.channel",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 53,
+      "name": "wlan_radio.data_rate",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 54,
+      "name": "wlan_radio.end_tsf",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 55,
+      "name": "wlan_radio.frequency",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 56,
+      "name": "wlan_radio.signal_dbm",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 57,
+      "name": "wlan_radio.start_tsf",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 58,
+      "name": "wlan_radio.phy",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Capture hardware, channel or export configuration signature."
+    },
+    {
+      "index": 59,
+      "name": "wlan_radio.timestamp",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 60,
+      "name": "wlan.rsn.capabilities.mfpc",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 61,
+      "name": "wlan_rsna_eapol.keydes.msgnr",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 62,
+      "name": "wlan_rsna_eapol.keydes.data",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 63,
+      "name": "wlan_rsna_eapol.keydes.data_len",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 64,
+      "name": "wlan_rsna_eapol.keydes.key_info.key_mic",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 65,
+      "name": "wlan_rsna_eapol.keydes.nonce",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Potential secret, nonce or content. Never expose, log or model."
+    },
+    {
+      "index": 66,
+      "name": "eapol.keydes.key_len",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 67,
+      "name": "eapol.keydes.replay_counter",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 68,
+      "name": "eapol.len",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 69,
+      "name": "eapol.type",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 70,
+      "name": "llc",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 71,
+      "name": "arp",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 72,
+      "name": "arp.hw.type",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 73,
+      "name": "arp.proto.type",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 74,
+      "name": "arp.hw.size",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 75,
+      "name": "arp.proto.size",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 76,
+      "name": "arp.opcode",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 77,
+      "name": "arp.src.hw_mac",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 78,
+      "name": "arp.src.proto_ipv4",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 79,
+      "name": "arp.dst.hw_mac",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 80,
+      "name": "arp.dst.proto_ipv4",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 81,
+      "name": "ip.dst",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 82,
+      "name": "ip.proto",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 83,
+      "name": "ip.src",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 84,
+      "name": "ip.ttl",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 85,
+      "name": "ip.version",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 86,
+      "name": "data.data",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 87,
+      "name": "data.len",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 88,
+      "name": "icmpv6.mldr.nb_mcast_records",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 89,
+      "name": "icmpv6.ni.nonce",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Potential secret, nonce or content. Never expose, log or model."
+    },
+    {
+      "index": 90,
+      "name": "tcp.ack",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 91,
+      "name": "tcp.ack_raw",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 92,
+      "name": "tcp.analysis",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 93,
+      "name": "tcp.analysis.flags",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 94,
+      "name": "tcp.analysis.retransmission",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 95,
+      "name": "tcp.analysis.reused_ports",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 96,
+      "name": "tcp.analysis.rto_frame",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 97,
+      "name": "tcp.checksum",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 98,
+      "name": "tcp.checksum.status",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 99,
+      "name": "tcp.flags.syn",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 100,
+      "name": "tcp.dstport",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 101,
+      "name": "tcp.flags.ack",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 102,
+      "name": "tcp.flags.fin",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 103,
+      "name": "tcp.flags.push",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 104,
+      "name": "tcp.flags.reset",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 105,
+      "name": "tcp.option_len",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 106,
+      "name": "tcp.payload",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 107,
+      "name": "tcp.seq",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 108,
+      "name": "tcp.seq_raw",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 109,
+      "name": "tcp.srcport",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 110,
+      "name": "tcp.time_delta",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 111,
+      "name": "tcp.time_relative",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 112,
+      "name": "udp.dstport",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 113,
+      "name": "udp.srcport",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 114,
+      "name": "udp.length",
+      "decision": "DEFER",
+      "risk": "high",
+      "reason": "Sparse outside its protocol; require online availability, privacy and TRAIN-only ablation."
+    },
+    {
+      "index": 115,
+      "name": "udp.payload",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 116,
+      "name": "udp.time_relative",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 117,
+      "name": "udp.time_delta",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 118,
+      "name": "nbns",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 119,
+      "name": "nbss.continuation_data",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 120,
+      "name": "nbss.type",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 121,
+      "name": "nbss.length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 122,
+      "name": "ldap",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 123,
+      "name": "smb.access.generic_execute",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 124,
+      "name": "smb.access.generic_read",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 125,
+      "name": "smb.access.generic_write",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 126,
+      "name": "smb.flags.notify",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 127,
+      "name": "smb.flags.response",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 128,
+      "name": "smb.flags2.nt_error",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 129,
+      "name": "smb.flags2.sec_sig",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 130,
+      "name": "smb.mid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 131,
+      "name": "smb.nt_status",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 132,
+      "name": "smb.server_component",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 133,
+      "name": "smb.pid.high",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 134,
+      "name": "smb.tid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 135,
+      "name": "smb2.acct",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 136,
+      "name": "smb2.auth_frame",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 137,
+      "name": "smb2.buffer_code",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 138,
+      "name": "smb2.cmd",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 139,
+      "name": "smb2.data_offset",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 140,
+      "name": "smb2.domain",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 141,
+      "name": "smb2.fid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 142,
+      "name": "smb2.filename",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 143,
+      "name": "smb2.header_len",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 144,
+      "name": "smb2.host",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 145,
+      "name": "smb2.msg_id",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 146,
+      "name": "smb2.pid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 147,
+      "name": "smb2.previous_sesid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 148,
+      "name": "smb2.protocol_id",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 149,
+      "name": "smb2.sesid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 150,
+      "name": "smb2.session_flags",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 151,
+      "name": "smb2.tid",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 152,
+      "name": "smb2.write_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 153,
+      "name": "dhcp",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 154,
+      "name": "dhcp.client_id.duid_ll_hw_type",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 155,
+      "name": "dhcp.cookie",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 156,
+      "name": "dhcp.hw.addr_padding",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 157,
+      "name": "dhcp.hw.mac_addr",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 158,
+      "name": "dhcp.id",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 159,
+      "name": "dhcp.ip.client",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 160,
+      "name": "dhcp.ip.relay",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 161,
+      "name": "dhcp.ip.server",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 162,
+      "name": "dhcp.option.broadcast_address",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 163,
+      "name": "dhcp.option.dhcp_server_id",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 164,
+      "name": "dhcp.option.router",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 165,
+      "name": "dhcp.option.vendor.bsdp.message_type",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 166,
+      "name": "mdns",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 167,
+      "name": "dns",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 168,
+      "name": "dns.a",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 169,
+      "name": "dns.count.add_rr",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 170,
+      "name": "dns.count.answers",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 171,
+      "name": "dns.count.auth_rr",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 172,
+      "name": "dns.count.labels",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 173,
+      "name": "dns.count.queries",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 174,
+      "name": "dns.flags.authoritative",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 175,
+      "name": "dns.flags.checkdisable",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 176,
+      "name": "dns.flags.opcode",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 177,
+      "name": "dns.flags.response",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 178,
+      "name": "dns.id",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 179,
+      "name": "dns.ptr.domain_name",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 180,
+      "name": "dns.qry.name",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 181,
+      "name": "dns.qry.name.len",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 182,
+      "name": "dns.resp.len",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 183,
+      "name": "dns.resp.name",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 184,
+      "name": "dns.resp.ttl",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 185,
+      "name": "dns.resp.len.1",
+      "decision": "UNKNOWN",
+      "risk": "unknown",
+      "reason": "Unverified suffix; no alias permitted."
+    },
+    {
+      "index": 186,
+      "name": "dns.retransmit_request",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 187,
+      "name": "dns.retransmit_response",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 188,
+      "name": "dns.time",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 189,
+      "name": "ssdp",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Subtype, protocol presence or retrospective dissector analysis risks scenario leakage."
+    },
+    {
+      "index": 190,
+      "name": "http.connection",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 191,
+      "name": "http.content_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 192,
+      "name": "http.content_type",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 193,
+      "name": "http.date",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 194,
+      "name": "http.file_data",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 195,
+      "name": "http.host",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 196,
+      "name": "http.last_modified",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 197,
+      "name": "http.location",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 198,
+      "name": "http.next_request_in",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 199,
+      "name": "http.next_response_in",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 200,
+      "name": "http.request.full_uri",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 201,
+      "name": "http.request.line",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 202,
+      "name": "http.request.method",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 203,
+      "name": "http.request.uri.path",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 204,
+      "name": "http.request.uri.query",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 205,
+      "name": "http.request.uri.query.parameter",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 206,
+      "name": "http.request.version",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 207,
+      "name": "http.request_in",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 208,
+      "name": "http.response.code",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 209,
+      "name": "http.response.code.desc",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 210,
+      "name": "http.response.line",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 211,
+      "name": "http.response.phrase",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 212,
+      "name": "http.response.version",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 213,
+      "name": "http.response_for.uri",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 214,
+      "name": "http.response_in",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 215,
+      "name": "http.referer",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 216,
+      "name": "http.time",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 217,
+      "name": "http.server",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 218,
+      "name": "json.value.string",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 219,
+      "name": "json.key",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Potential secret, nonce or content. Never expose, log or model."
+    },
+    {
+      "index": 220,
+      "name": "ssh.cookie",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 221,
+      "name": "ssh.compression_algorithms_client_to_server_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 222,
+      "name": "ssh.compression_algorithms_server_to_client_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 223,
+      "name": "ssh.direction",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 224,
+      "name": "ssh.dh_gex.max",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 225,
+      "name": "ssh.dh_gex.min",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 226,
+      "name": "ssh.dh_gex.nbits",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 227,
+      "name": "ssh.encryption_algorithms_client_to_server_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 228,
+      "name": "ssh.encryption_algorithms_server_to_client_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 229,
+      "name": "ssh.host_key.length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 230,
+      "name": "ssh.host_key.type_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 231,
+      "name": "ssh.kex_algorithms_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 232,
+      "name": "ssh.mac_algorithms_client_to_server_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 233,
+      "name": "ssh.mac_algorithms_server_to_client_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 234,
+      "name": "ssh.message_code",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 235,
+      "name": "ssh.mpint_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 236,
+      "name": "ssh.packet_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 237,
+      "name": "ssh.packet_length_encrypted",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 238,
+      "name": "ssh.padding_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 239,
+      "name": "ssh.padding_string",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 240,
+      "name": "ssh.protocol",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 241,
+      "name": "ssh.server_host_key_algorithms_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 242,
+      "name": "tls.alert_message.desc",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 243,
+      "name": "tls.alert_message.level",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 244,
+      "name": "tls.app_data_proto",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 245,
+      "name": "tls.compress_certificate.compressed_certificate_message.length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 246,
+      "name": "tls.connection_id",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Source, device, conversation or recording position can identify a capture."
+    },
+    {
+      "index": 247,
+      "name": "tls.handshake.extension.type",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 248,
+      "name": "tls.handshake.extensions_key_share_group",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 249,
+      "name": "tls.handshake.session_ticket_length",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 250,
+      "name": "tls.handshake.version",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 251,
+      "name": "tls.record.content_type",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    },
+    {
+      "index": 252,
+      "name": "tls.record.version",
+      "decision": "EXCLUDE",
+      "risk": "high",
+      "reason": "Sensitive content or protocol-specific shortcut; depends on application, decryption or reassembly."
+    }
+  ],
+  "raw_contract_sha256": "0930209c412d0bf994e397f1de9d718fe02809f07d9dc7506bee704aa81c353c",
+  "counts": {
+    "EXCLUDE": 220,
+    "INCLUDE_CANDIDATE": 9,
+    "DEFER": 23,
+    "UNKNOWN": 1
+  },
+  "raw_contract_hash_basis": "SHA-256 of Git blob content bytes (UTF-8, LF including final LF). Normalize checkout CRLF to LF for this document only."
+}

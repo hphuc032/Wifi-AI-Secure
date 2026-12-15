@@ -1,0 +1,4647 @@
+{
+  "dataset": "AWID3-CSV-DERIVED-v0.1.0",
+  "contract_version": "1.0.0-draft.1",
+  "status": "DRAFT",
+  "approval": "Hoàng Phúc / DATA pending",
+  "snapshot_id": "83be50eb56126c7f5a1272c9ca6647aa1d1a924c87f852ab5af5417b2e4268aa",
+  "header_sha256": "239a3dfc540bda5909e7b01321192c5ffd1791d7c56e8976092f229806d60d0c",
+  "contract": "raw",
+  "source": {
+    "archive_sha256": "ac661c03c066e1b12970f7bc11e2fb03b7a60f571df83262a6c08752c8d7ba17",
+    "manifest_sha256": "23424704206b7ab16ddd700bf9baeb503c7cf2b6b75e5cd317297169f833b153",
+    "readme_sha256": "c32ce142994e19439c9290ee334546a19e8543c3d03d71d4552aca317aca9c8f",
+    "publisher": "https://icsdweb.aegean.gr/awid/awid3",
+    "scope": "read_me.pdf pp. 1–2 and observed CSV_HEADER_V1_PROVISIONAL. No publisher attestation of this archive.",
+    "header_digest": "SHA256 of ordered 254 names, compact UTF-8 JSON, ensure_ascii=false",
+    "registry": "TShark 4.4.8 v4.4.8-0-g0d289c003bfb, -G fields, exact abbreviation match, not proof of export version",
+    "registry_sha256": "9d8935376aef81b4cffddeb31261240d57599819fadb0eea0d257981bad5602d",
+    "historical_pages": {
+      "http": "78f350dce68b1434319fb8799b4f1eb9d8a14f3a8d9c916c8197216a46f407c8",
+      "smb2": "e7c4c180b33868aedaf1297e8af377d00c11d345227686eb0c33280ac74bd6a6",
+      "wlan": "336d3e0b5370370cacee12d874dbc5352ea8478cdb2779fcfda6a49dde4f9897"
+    },
+    "date": "2026-12-15"
+  },
+  "sample": {
+    "method": "First 1024 logical records after header of lexicographically first manifest path per scenario. SHA verified, omit pinned quarantine members. No split or label association. Not representative.",
+    "shards": [
+      {
+        "path": "CSV/1.Deauth/Deauth_0.csv",
+        "sha256": "9d8f93c1cced0b047007988f85ca96648151b1d49c4343f4148253bf2a21e16f",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/10.SQL_Injection/SQL_Injection_0.csv",
+        "sha256": "4279487b54725151b700e68accf6591b083a4feae7d91774683424d765e54041",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/11.SSDP/SSDP_0.csv",
+        "sha256": "1b47a9456f2a76cc68b42f3d197e7109ec16756c82d2a70d492c49fd907863bf",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/12.Evil_Twin/Evil_Twin_0.csv",
+        "sha256": "69f12adce86abdd6e18822c9a08f771c5163ce32f7ebddaa3e0476b7419cbcb5",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/13.Website_spoofing/Website_spoofing_0.csv",
+        "sha256": "090a16c03e399a35c2c4caadb82adc964edf606bcda8a456f94b065485336591",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/2.Disas/Disas_0.csv",
+        "sha256": "8ec40e5f0d83075fc3dc3744490d1426b5cce2df48a2db6b1ac324bbb3c63aa7",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/3.(Re)Assoc/(Re)Assoc_0.csv",
+        "sha256": "36c919b0717b182d6cbb93e8aeaf65fc302c99958d8331bc7c6f98a907ba6867",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/4.Rogue_AP/RogueAP_0.csv",
+        "sha256": "f3e40595afe392c89a3b8ad1c598bc119c5fc4bc9e6d496f276c16c7b25ca872",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/5.Krack/Krack_0.csv",
+        "sha256": "ca847831ee0fa55553278cb88413613b59fd4553577804b5941f916b445e2fba",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/6.Kr00k/Kr00k_0.csv",
+        "sha256": "3508d41563e265a9f8e2d24d18c17a7d051d36a8f1c080cf41dafcf71a5365e0",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/7.SSH/SSH_0.csv",
+        "sha256": "d2ac72f18c58a2c01cd087e51efbe1a1b1d7589b6a87ab47d7f753936bebfbad",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/8.Botnet/Botnet_0.csv",
+        "sha256": "d40d51d14e1939a3691c4b2ed0c2c8773a522214e943d1d542e1e00eb23b37ec",
+        "prefix_rows": 1024,
+        "n": 1024
+      },
+      {
+        "path": "CSV/9.Malware/Malware_0.csv",
+        "sha256": "26a4ac4d826daeb79eb3f8679c001ee003429b698ee5a55fc9f46f51f438eb7a",
+        "prefix_rows": 1024,
+        "n": 1024
+      }
+    ],
+    "n": 13312,
+    "lexical": "decimal: signed ASCII decimal with optional exponent. hex: 0x/0X digits. text: remaining nonempty strings. No implicit NA conversion.",
+    "repetitions_after_first": {
+      "full": 0,
+      "features": 0,
+      "base": 12623
+    }
+  },
+  "label": {
+    "index": 253,
+    "name": "Label",
+    "role": "target only",
+    "dtype": "exact CSV string",
+    "policy": "LABEL_POLICY_V1.json"
+  },
+  "features": [
+    {
+      "index": 0,
+      "name": "frame.encap_type",
+      "meaning": "frame · Encapsulation type",
+      "documented_type": "FT_INT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F frame.encap_type",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 1,
+      "name": "frame.len",
+      "meaning": "frame · Frame length on the wire",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": "byte",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 220
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F frame.len",
+      "confidence": "high",
+      "unresolved": "Confirm range, online availability and stability on approved TRAIN."
+    },
+    {
+      "index": 2,
+      "name": "frame.number",
+      "meaning": "frame · Frame Number",
+      "documented_type": "FT_UINT32",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2048
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F frame.number",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 3,
+      "name": "frame.time",
+      "meaning": "frame · Arrival Time — Absolute time when this frame was captured, in local time",
+      "documented_type": "FT_ABSOLUTE_TIME",
+      "classification": "timestamp",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "text": 13312,
+        "distinct_including_empty": 13312
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F frame.time",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 4,
+      "name": "frame.time_delta",
+      "meaning": "frame · Time delta from previous captured frame",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 4758
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F frame.time_delta",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 5,
+      "name": "frame.time_delta_displayed",
+      "meaning": "frame · Time delta from previous displayed frame",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 4758
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F frame.time_delta_displayed",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 6,
+      "name": "frame.time_epoch",
+      "meaning": "frame · Epoch Arrival Time — Absolute time when this frame was captured, in Epoch time (also known as Unix time)",
+      "documented_type": "FT_ABSOLUTE_TIME",
+      "classification": "timestamp",
+      "unit": "s since Unix epoch",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 5284
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F frame.time_epoch",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 7,
+      "name": "frame.time_relative",
+      "meaning": "frame · Time since reference or first frame — Time relative to time reference or first frame",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 13205
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F frame.time_relative",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 8,
+      "name": "radiotap.channel.flags.cck",
+      "meaning": "radiotap · Complementary Code Keying (CCK) — Channel Flags Complementary Code Keying (CCK) Modulation",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.channel.flags.cck",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 9,
+      "name": "radiotap.channel.flags.ofdm",
+      "meaning": "radiotap · Orthogonal Frequency-Division Multiplexing (OFDM) — Channel Flags Orthogonal Frequency-Division Multiplexing (OFDM)",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.channel.flags.ofdm",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 10,
+      "name": "radiotap.channel.freq",
+      "meaning": "radiotap · Channel frequency — Channel frequency in megahertz that this frame was sent/received on",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": "MHz",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.channel.freq",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 11,
+      "name": "radiotap.datarate",
+      "meaning": "radiotap · Data rate (Mb/s) — Speed this frame was sent/received at",
+      "documented_type": "FT_FLOAT",
+      "classification": "numeric",
+      "unit": "Mb/s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 12388,
+        "empty": 924,
+        "distinct_including_empty": 16
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F radiotap.datarate",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 12,
+      "name": "radiotap.dbm_antsignal",
+      "meaning": "radiotap · Antenna signal — RF signal power at the antenna expressed as decibels from one milliwatt",
+      "documented_type": "FT_INT8",
+      "classification": "multi-value",
+      "unit": "dBm",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "text": 5120,
+        "decimal": 8192,
+        "distinct_including_empty": 607
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.dbm_antsignal",
+      "confidence": "medium",
+      "unresolved": "Repeated signed tokens possible. Delimiter and antenna ordering unverified."
+    },
+    {
+      "index": 13,
+      "name": "radiotap.length",
+      "meaning": "radiotap · Header length — Length of header including version, pad, length and data fields",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": "byte",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.length",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 14,
+      "name": "radiotap.mactime",
+      "meaning": "radiotap · MAC timestamp — Value in microseconds of the MAC's Time Synchronization Function timer when the first bit of the MPDU arrived at the MAC.",
+      "documented_type": "FT_UINT64",
+      "classification": "timestamp",
+      "unit": "µs",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 12342,
+        "empty": 970,
+        "distinct_including_empty": 12343
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.mactime",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 15,
+      "name": "radiotap.present.tsft",
+      "meaning": "radiotap · TSFT — Specifies if the Time Synchronization Function Timer field is present",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "multi-value",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "text": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.present.tsft",
+      "confidence": "medium",
+      "unresolved": "Repeated signed tokens possible. Delimiter and antenna ordering unverified."
+    },
+    {
+      "index": 16,
+      "name": "radiotap.rxflags",
+      "meaning": "radiotap · RX flags",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "hex": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.rxflags",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 17,
+      "name": "radiotap.timestamp.ts",
+      "meaning": "radiotap · timestamp",
+      "documented_type": "FT_UINT64",
+      "classification": "timestamp",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 12907
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.timestamp.ts",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 18,
+      "name": "radiotap.vendor_oui",
+      "meaning": "radiotap · Vendor OUI",
+      "documented_type": "FT_UINT24",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F radiotap.vendor_oui",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 19,
+      "name": "wlan.duration",
+      "meaning": "wlan · Duration",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 208
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.duration",
+      "confidence": "medium",
+      "unresolved": "Verify Duration/ID interpretation by subtype and extraction profile."
+    },
+    {
+      "index": 20,
+      "name": "wlan.analysis.kck",
+      "meaning": "wlan · KCK",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13286,
+        "text": 26,
+        "distinct_including_empty": 26
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.analysis.kck",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 21,
+      "name": "wlan.analysis.kek",
+      "meaning": "wlan · KEK",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13286,
+        "text": 26,
+        "distinct_including_empty": 26
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.analysis.kek",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 22,
+      "name": "wlan.bssid",
+      "meaning": "wlan · BSS Id — Basic Service Set ID",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 6653,
+        "empty": 6659,
+        "distinct_including_empty": 20
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.bssid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 23,
+      "name": "wlan.country_info.fnm",
+      "meaning": "wlan · Country Info",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 2379,
+        "empty": 10933,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.country_info.fnm",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 24,
+      "name": "wlan.country_info.code",
+      "meaning": "wlan · Code",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 2379,
+        "empty": 10933,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.country_info.code",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 25,
+      "name": "wlan.da",
+      "meaning": "wlan · Destination address — Destination Hardware Address",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 6653,
+        "empty": 6659,
+        "distinct_including_empty": 76
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.da",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 26,
+      "name": "wlan.fc.ds",
+      "meaning": "wlan · DS status — Data-frame DS-traversal status",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "hex": 13312,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.ds",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 27,
+      "name": "wlan.fc.frag",
+      "meaning": "wlan · More Fragments — More Fragments flag",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.frag",
+      "confidence": "high",
+      "unresolved": "Constant in sample. Does TRAIN have variation?"
+    },
+    {
+      "index": 28,
+      "name": "wlan.fc.order",
+      "meaning": "wlan · +HTC/Order flag — HT Control present/strictly ordered flag",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.order",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 29,
+      "name": "wlan.fc.moredata",
+      "meaning": "wlan · More Data — More data flag",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.moredata",
+      "confidence": "high",
+      "unresolved": "Confirm range, online availability and stability on approved TRAIN."
+    },
+    {
+      "index": 30,
+      "name": "wlan.fc.protected",
+      "meaning": "wlan · Protected flag",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.protected",
+      "confidence": "high",
+      "unresolved": "Confirm range, online availability and stability on approved TRAIN."
+    },
+    {
+      "index": 31,
+      "name": "wlan.fc.pwrmgt",
+      "meaning": "wlan · PWR MGT — Power management status",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.pwrmgt",
+      "confidence": "high",
+      "unresolved": "Confirm range, online availability and stability on approved TRAIN."
+    },
+    {
+      "index": 32,
+      "name": "wlan.fc.type",
+      "meaning": "wlan · Type — Frame type",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.type",
+      "confidence": "high",
+      "unresolved": "Confirm range, online availability and stability on approved TRAIN."
+    },
+    {
+      "index": 33,
+      "name": "wlan.fc.retry",
+      "meaning": "wlan · Retry — Retransmission flag",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.retry",
+      "confidence": "high",
+      "unresolved": "Confirm range, online availability and stability on approved TRAIN."
+    },
+    {
+      "index": 34,
+      "name": "wlan.fc.subtype",
+      "meaning": "wlan · Subtype — Frame subtype",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 11
+      },
+      "leakage_risk": "medium",
+      "semantic_source": "TShark -G fields F wlan.fc.subtype",
+      "confidence": "high",
+      "unresolved": "Confirm range, online availability and stability on approved TRAIN."
+    },
+    {
+      "index": 35,
+      "name": "wlan.fcs.bad_checksum",
+      "meaning": "wlan · Bad checksum",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.fcs.bad_checksum",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 36,
+      "name": "wlan.fixed.beacon",
+      "meaning": "wlan · Beacon Interval",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 2768,
+        "empty": 10544,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.fixed.beacon",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 37,
+      "name": "wlan.fixed.capabilities.ess",
+      "meaning": "wlan · ESS capabilities",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 2825,
+        "empty": 10487,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.fixed.capabilities.ess",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 38,
+      "name": "wlan.fixed.capabilities.ibss",
+      "meaning": "wlan · IBSS status — IBSS participation",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 2825,
+        "empty": 10487,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.fixed.capabilities.ibss",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 39,
+      "name": "wlan.fixed.reason_code",
+      "meaning": "wlan · Reason code — Reason for unsolicited notification",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13294,
+        "decimal": 18,
+        "distinct_including_empty": 4
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.fixed.reason_code",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 40,
+      "name": "wlan.fixed.timestamp",
+      "meaning": "wlan · Timestamp",
+      "documented_type": "FT_UINT64",
+      "classification": "timestamp",
+      "unit": "µs",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 2768,
+        "empty": 10544,
+        "distinct_including_empty": 2395
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.fixed.timestamp",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 41,
+      "name": "wlan.ra",
+      "meaning": "wlan · Receiver address — Receiving Station Hardware Address",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "text": 13312,
+        "distinct_including_empty": 75
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.ra",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 42,
+      "name": "wlan_radio.duration",
+      "meaning": "wlan_radio · Duration — Total duration of the frame in microseconds, including any preamble or plcp header. Calculated from the frame length, modulation and other phy data.",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": "µs",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 186
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.duration",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 43,
+      "name": "wlan.rsn.ie.gtk.key",
+      "meaning": "wlan · GTK",
+      "documented_type": "Byte sequence",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13286,
+        "text": 26,
+        "distinct_including_empty": 12
+      },
+      "leakage_risk": "high",
+      "semantic_source": "https://www.wireshark.org/docs/dfref/w/wlan.html#wlan.rsn.ie.gtk.key (3.0.0 to 3.6.24)",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 44,
+      "name": "wlan.rsn.ie.igtk.key",
+      "meaning": "wlan · IGTK",
+      "documented_type": "Byte sequence",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13286,
+        "text": 26,
+        "distinct_including_empty": 12
+      },
+      "leakage_risk": "high",
+      "semantic_source": "https://www.wireshark.org/docs/dfref/w/wlan.html#wlan.rsn.ie.igtk.key (3.0.0 to 3.6.24)",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 45,
+      "name": "wlan.rsn.ie.pmkid",
+      "meaning": "wlan · PMKID",
+      "documented_type": "FT_BYTES",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13287,
+        "text": 25,
+        "distinct_including_empty": 26
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.rsn.ie.pmkid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 46,
+      "name": "wlan.sa",
+      "meaning": "wlan · Source address — Source Hardware Address",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 6653,
+        "empty": 6659,
+        "distinct_including_empty": 31
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.sa",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 47,
+      "name": "wlan.seq",
+      "meaning": "wlan · Sequence number",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 6653,
+        "empty": 6659,
+        "distinct_including_empty": 3442
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.seq",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 48,
+      "name": "wlan.ssid",
+      "meaning": "wlan · SSID — Indicates the identity of an ESS or IBSS",
+      "documented_type": "FT_BYTES",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 2837,
+        "empty": 10475,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.ssid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 49,
+      "name": "wlan.ta",
+      "meaning": "wlan · Transmitter address — Transmitting Station Hardware Address",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 10909,
+        "empty": 2403,
+        "distinct_including_empty": 26
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.ta",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 50,
+      "name": "wlan.tag",
+      "meaning": "wlan · Tag",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 3171,
+        "empty": 10035,
+        "decimal": 106,
+        "distinct_including_empty": 17
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.tag",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 51,
+      "name": "wlan.tag.length",
+      "meaning": "wlan · Tag length — Length of tag",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "text": 3171,
+        "empty": 10035,
+        "decimal": 106,
+        "distinct_including_empty": 34
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.tag.length",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 52,
+      "name": "wlan_radio.channel",
+      "meaning": "wlan_radio · Channel — 802.11 channel number that this frame was sent/received on",
+      "documented_type": "FT_UINT32",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.channel",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 53,
+      "name": "wlan_radio.data_rate",
+      "meaning": "wlan_radio · Data rate — Speed at which this frame was sent/received",
+      "documented_type": "FT_FLOAT",
+      "classification": "numeric",
+      "unit": "Mb/s",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 30
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.data_rate",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 54,
+      "name": "wlan_radio.end_tsf",
+      "meaning": "wlan_radio · End — Calculated end time of the frame",
+      "documented_type": "FT_UINT64",
+      "classification": "timestamp",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 12342,
+        "empty": 970,
+        "distinct_including_empty": 12343
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.end_tsf",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 55,
+      "name": "wlan_radio.frequency",
+      "meaning": "wlan_radio · Frequency — Center frequency of the 802.11 channel that this frame was sent/received on",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": "MHz",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.frequency",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 56,
+      "name": "wlan_radio.signal_dbm",
+      "meaning": "wlan_radio · Signal strength (dBm)",
+      "documented_type": "FT_INT8",
+      "classification": "numeric",
+      "unit": "dBm",
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 58
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.signal_dbm",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 57,
+      "name": "wlan_radio.start_tsf",
+      "meaning": "wlan_radio · Start — Calculated start time of the frame",
+      "documented_type": "FT_UINT64",
+      "classification": "timestamp",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 12342,
+        "empty": 970,
+        "distinct_including_empty": 12343
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.start_tsf",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 58,
+      "name": "wlan_radio.phy",
+      "meaning": "wlan_radio · PHY type",
+      "documented_type": "FT_UINT32",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "No empty token observed in sample. Preserve any empty as missing.",
+      "sample": {
+        "decimal": 13312,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.phy",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 59,
+      "name": "wlan_radio.timestamp",
+      "meaning": "wlan_radio · TSF timestamp — Timing Synchronization Function timestamp",
+      "documented_type": "FT_UINT64",
+      "classification": "timestamp",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 12342,
+        "empty": 970,
+        "distinct_including_empty": 12343
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_radio.timestamp",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 60,
+      "name": "wlan.rsn.capabilities.mfpc",
+      "meaning": "wlan · Management Frame Protection Capable",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "decimal": 2851,
+        "empty": 10461,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan.rsn.capabilities.mfpc",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 61,
+      "name": "wlan_rsna_eapol.keydes.msgnr",
+      "meaning": "wlan_rsna_eapol · Message number",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13205,
+        "decimal": 107,
+        "distinct_including_empty": 9
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_rsna_eapol.keydes.msgnr",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 62,
+      "name": "wlan_rsna_eapol.keydes.data",
+      "meaning": "wlan_rsna_eapol · WPA Key Data",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13233,
+        "text": 79,
+        "distinct_including_empty": 53
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_rsna_eapol.keydes.data",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 63,
+      "name": "wlan_rsna_eapol.keydes.data_len",
+      "meaning": "wlan_rsna_eapol · WPA Key Data Length",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13205,
+        "decimal": 107,
+        "distinct_including_empty": 9
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_rsna_eapol.keydes.data_len",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 64,
+      "name": "wlan_rsna_eapol.keydes.key_info.key_mic",
+      "meaning": "wlan_rsna_eapol · Key MIC",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13205,
+        "decimal": 107,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_rsna_eapol.keydes.key_info.key_mic",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 65,
+      "name": "wlan_rsna_eapol.keydes.nonce",
+      "meaning": "wlan_rsna_eapol · WPA Key Nonce",
+      "documented_type": "FT_BYTES",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13205,
+        "text": 79,
+        "decimal": 28,
+        "distinct_including_empty": 53
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F wlan_rsna_eapol.keydes.nonce",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 66,
+      "name": "eapol.keydes.key_len",
+      "meaning": "eapol · Key Length",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13205,
+        "decimal": 107,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F eapol.keydes.key_len",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 67,
+      "name": "eapol.keydes.replay_counter",
+      "meaning": "eapol · Replay Counter",
+      "documented_type": "FT_UINT64",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13205,
+        "decimal": 107,
+        "distinct_including_empty": 29
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F eapol.keydes.replay_counter",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 68,
+      "name": "eapol.len",
+      "meaning": "eapol · Length",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": "byte",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12681,
+        "decimal": 631,
+        "distinct_including_empty": 72
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F eapol.len",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 69,
+      "name": "eapol.type",
+      "meaning": "eapol · Type",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12681,
+        "decimal": 631,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F eapol.type",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 70,
+      "name": "llc",
+      "meaning": "llc · Logical-Link Control protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 11186,
+        "text": 2126,
+        "distinct_including_empty": 4
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P llc",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 71,
+      "name": "arp",
+      "meaning": "arp · Address Resolution Protocol protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "text": 315,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P arp",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 72,
+      "name": "arp.hw.type",
+      "meaning": "arp · Hardware type",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "decimal": 315,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.hw.type",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 73,
+      "name": "arp.proto.type",
+      "meaning": "arp · Protocol type",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "hex": 315,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.proto.type",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 74,
+      "name": "arp.hw.size",
+      "meaning": "arp · Hardware size",
+      "documented_type": "FT_UINT8",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "decimal": 315,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.hw.size",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 75,
+      "name": "arp.proto.size",
+      "meaning": "arp · Protocol size",
+      "documented_type": "FT_UINT8",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "decimal": 315,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.proto.size",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 76,
+      "name": "arp.opcode",
+      "meaning": "arp · Opcode",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "decimal": 315,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.opcode",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 77,
+      "name": "arp.src.hw_mac",
+      "meaning": "arp · Sender MAC address",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "text": 315,
+        "distinct_including_empty": 11
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.src.hw_mac",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 78,
+      "name": "arp.src.proto_ipv4",
+      "meaning": "arp · Sender IP address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "text": 315,
+        "distinct_including_empty": 12
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.src.proto_ipv4",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 79,
+      "name": "arp.dst.hw_mac",
+      "meaning": "arp · Target MAC address",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "text": 315,
+        "distinct_including_empty": 10
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.dst.hw_mac",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 80,
+      "name": "arp.dst.proto_ipv4",
+      "meaning": "arp · Target IP address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12997,
+        "text": 315,
+        "distinct_including_empty": 17
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F arp.dst.proto_ipv4",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 81,
+      "name": "ip.dst",
+      "meaning": "ip · Destination Address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12411,
+        "text": 901,
+        "distinct_including_empty": 34
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ip.dst",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 82,
+      "name": "ip.proto",
+      "meaning": "ip · Protocol",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12411,
+        "decimal": 888,
+        "text": 13,
+        "distinct_including_empty": 9
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ip.proto",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 83,
+      "name": "ip.src",
+      "meaning": "ip · Source Address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12411,
+        "text": 901,
+        "distinct_including_empty": 30
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ip.src",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 84,
+      "name": "ip.ttl",
+      "meaning": "ip · Time to Live",
+      "documented_type": "FT_UINT8",
+      "classification": "numeric",
+      "unit": "hop limit",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12411,
+        "decimal": 888,
+        "text": 13,
+        "distinct_including_empty": 20
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ip.ttl",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 85,
+      "name": "ip.version",
+      "meaning": "ip · Version",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12189,
+        "decimal": 1110,
+        "text": 13,
+        "distinct_including_empty": 7
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ip.version",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 86,
+      "name": "data.data",
+      "meaning": "data · Data",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12851,
+        "text": 461,
+        "distinct_including_empty": 459
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F data.data",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 87,
+      "name": "data.len",
+      "meaning": "data · Length",
+      "documented_type": "FT_INT32",
+      "classification": "numeric",
+      "unit": "byte",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12851,
+        "decimal": 460,
+        "text": 1,
+        "distinct_including_empty": 42
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F data.len",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 88,
+      "name": "icmpv6.mldr.nb_mcast_records",
+      "meaning": "icmpv6 · Number of Multicast Address Records — Specifies how many Multicast Address Records are present in this Report",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13225,
+        "decimal": 87,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F icmpv6.mldr.nb_mcast_records",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 89,
+      "name": "icmpv6.ni.nonce",
+      "meaning": "icmpv6 · Nonce — An opaque 64-bit field",
+      "documented_type": "FT_UINT64",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F icmpv6.ni.nonce",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 90,
+      "name": "tcp.ack",
+      "meaning": "tcp · Acknowledgment Number",
+      "documented_type": "FT_UINT32",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 181
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.ack",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 91,
+      "name": "tcp.ack_raw",
+      "meaning": "tcp · Acknowledgment number (raw) — This shows the raw value of the acknowledgment number",
+      "documented_type": "FT_UINT32",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 273
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.ack_raw",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 92,
+      "name": "tcp.analysis",
+      "meaning": "tcp · SEQ/ACK analysis — This frame has some of the TCP analysis shown",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12793,
+        "decimal": 518,
+        "text": 1,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.analysis",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 93,
+      "name": "tcp.analysis.flags",
+      "meaning": "tcp · TCP Analysis Flags — This frame has some of the TCP analysis flags set",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13253,
+        "decimal": 59,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.analysis.flags",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 94,
+      "name": "tcp.analysis.retransmission",
+      "meaning": "tcp · This frame is a (suspected) retransmission",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13286,
+        "decimal": 26,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.analysis.retransmission",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 95,
+      "name": "tcp.analysis.reused_ports",
+      "meaning": "tcp · A new tcp session is started with the same ports as an earlier session in this trace",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.analysis.reused_ports",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 96,
+      "name": "tcp.analysis.rto_frame",
+      "meaning": "tcp · RTO based on delta from frame — This is the frame we measure the RTO from",
+      "documented_type": "FT_FRAMENUM",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13286,
+        "decimal": 26,
+        "distinct_including_empty": 17
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.analysis.rto_frame",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 97,
+      "name": "tcp.checksum",
+      "meaning": "tcp · Checksum — Details at: https://www.wireshark.org/docs/wsug_html_chunked/ChAdvChecksums.html",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "hex": 652,
+        "text": 10,
+        "distinct_including_empty": 615
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.checksum",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 98,
+      "name": "tcp.checksum.status",
+      "meaning": "tcp · Checksum Status",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.checksum.status",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 99,
+      "name": "tcp.flags.syn",
+      "meaning": "tcp · Syn",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 8
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.flags.syn",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 100,
+      "name": "tcp.dstport",
+      "meaning": "tcp · Destination Port",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 63
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.dstport",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 101,
+      "name": "tcp.flags.ack",
+      "meaning": "tcp · Acknowledgment",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 10
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.flags.ack",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 102,
+      "name": "tcp.flags.fin",
+      "meaning": "tcp · Fin",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.flags.fin",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 103,
+      "name": "tcp.flags.push",
+      "meaning": "tcp · Push",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 10
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.flags.push",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 104,
+      "name": "tcp.flags.reset",
+      "meaning": "tcp · Reset",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 7
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.flags.reset",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 105,
+      "name": "tcp.option_len",
+      "meaning": "tcp · Length — Length of this TCP option in bytes (including kind and length fields)",
+      "documented_type": "FT_UINT8",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12912,
+        "decimal": 348,
+        "text": 52,
+        "distinct_including_empty": 13
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.option_len",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 106,
+      "name": "tcp.payload",
+      "meaning": "tcp · TCP payload — The TCP payload of this packet",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12924,
+        "text": 388,
+        "distinct_including_empty": 350
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.payload",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 107,
+      "name": "tcp.seq",
+      "meaning": "tcp · Sequence Number",
+      "documented_type": "FT_UINT32",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 303
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.seq",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 108,
+      "name": "tcp.seq_raw",
+      "meaning": "tcp · Sequence Number (raw) — This shows the raw value of the sequence number",
+      "documented_type": "FT_UINT32",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 454
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.seq_raw",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 109,
+      "name": "tcp.srcport",
+      "meaning": "tcp · Source Port",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 82
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.srcport",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 110,
+      "name": "tcp.time_delta",
+      "meaning": "tcp · Time since previous frame in this TCP stream — Time delta from previous frame in this TCP stream",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 373
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.time_delta",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 111,
+      "name": "tcp.time_relative",
+      "meaning": "tcp · Time since first frame in this TCP stream — Time relative to first frame in this TCP stream",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 12650,
+        "decimal": 652,
+        "text": 10,
+        "distinct_including_empty": 609
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tcp.time_relative",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 112,
+      "name": "udp.dstport",
+      "meaning": "udp · Destination Port",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13060,
+        "decimal": 249,
+        "text": 3,
+        "distinct_including_empty": 33
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F udp.dstport",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 113,
+      "name": "udp.srcport",
+      "meaning": "udp · Source Port",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13060,
+        "decimal": 249,
+        "text": 3,
+        "distinct_including_empty": 50
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F udp.srcport",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 114,
+      "name": "udp.length",
+      "meaning": "udp · Length — Length in octets including this header and the data",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": "byte",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13060,
+        "decimal": 249,
+        "text": 3,
+        "distinct_including_empty": 41
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F udp.length",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 115,
+      "name": "udp.payload",
+      "meaning": "udp · Payload",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13060,
+        "text": 252,
+        "distinct_including_empty": 117
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F udp.payload",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 116,
+      "name": "udp.time_relative",
+      "meaning": "udp · Time since first frame — Time relative to first frame in this UDP stream",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13060,
+        "decimal": 249,
+        "text": 3,
+        "distinct_including_empty": 153
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F udp.time_relative",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 117,
+      "name": "udp.time_delta",
+      "meaning": "udp · Time since previous frame — Time delta from previous frame in this UDP stream",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13060,
+        "decimal": 249,
+        "text": 3,
+        "distinct_including_empty": 148
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F udp.time_delta",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 118,
+      "name": "nbns",
+      "meaning": "nbns · NetBIOS Name Service protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "text": 14,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P nbns",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 119,
+      "name": "nbss.continuation_data",
+      "meaning": "nbss · Continuation data",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F nbss.continuation_data",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 120,
+      "name": "nbss.type",
+      "meaning": "nbss · Message Type — NBSS message type",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13296,
+        "hex": 15,
+        "text": 1,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F nbss.type",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 121,
+      "name": "nbss.length",
+      "meaning": "nbss · Length — Length of trailer (payload) following this field in bytes",
+      "documented_type": "FT_UINT24",
+      "classification": "numeric",
+      "unit": "byte",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13296,
+        "decimal": 15,
+        "text": 1,
+        "distinct_including_empty": 12
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F nbss.length",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 122,
+      "name": "ldap",
+      "meaning": "ldap · Lightweight Directory Access Protocol protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13301,
+        "text": 11,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P ldap",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 123,
+      "name": "smb.access.generic_execute",
+      "meaning": "smb · Generic Execute — Is generic execute allowed for this object?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.access.generic_execute",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 124,
+      "name": "smb.access.generic_read",
+      "meaning": "smb · Generic Read — Is generic read allowed for this object?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.access.generic_read",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 125,
+      "name": "smb.access.generic_write",
+      "meaning": "smb · Generic Write — Is generic write allowed for this object?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.access.generic_write",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 126,
+      "name": "smb.flags.notify",
+      "meaning": "smb · Notify — Notify on open or all?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.flags.notify",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 127,
+      "name": "smb.flags.response",
+      "meaning": "smb · Request/Response — Is this a request or a response?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.flags.response",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 128,
+      "name": "smb.flags2.nt_error",
+      "meaning": "smb · Error Code Type — Are error codes NT or DOS format?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.flags2.nt_error",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 129,
+      "name": "smb.flags2.sec_sig",
+      "meaning": "smb · Security Signatures — Are security signatures supported?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.flags2.sec_sig",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 130,
+      "name": "smb.mid",
+      "meaning": "smb · Multiplex ID",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.mid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 131,
+      "name": "smb.nt_status",
+      "meaning": "smb · NT Status — NT Status code",
+      "documented_type": "FT_UINT32",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.nt_status",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 132,
+      "name": "smb.server_component",
+      "meaning": "smb · Server Component",
+      "documented_type": "FT_UINT32",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "hex": 2,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.server_component",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 133,
+      "name": "smb.pid.high",
+      "meaning": "smb · Process ID High — Process ID High Bytes",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.pid.high",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 134,
+      "name": "smb.tid",
+      "meaning": "smb · Tree ID",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13310,
+        "decimal": 2,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb.tid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 135,
+      "name": "smb2.acct",
+      "meaning": "smb2 · Account — Account Name",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.acct",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 136,
+      "name": "smb2.auth_frame",
+      "meaning": "smb2 · Authenticated in Frame — Which frame this user was authenticated in",
+      "documented_type": "FT_FRAMENUM",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13307,
+        "decimal": 4,
+        "text": 1,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.auth_frame",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 137,
+      "name": "smb2.buffer_code",
+      "meaning": "smb2 · StructureSize",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "hex": 13,
+        "text": 1,
+        "distinct_including_empty": 8
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.buffer_code",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 138,
+      "name": "smb2.cmd",
+      "meaning": "smb2 · Command — SMB2 Command Opcode",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "decimal": 13,
+        "text": 1,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.cmd",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 139,
+      "name": "smb2.data_offset",
+      "meaning": "smb2 · Data Offset — Offset to data",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.data_offset",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 140,
+      "name": "smb2.domain",
+      "meaning": "smb2 · Domain — Domain Name",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.domain",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 141,
+      "name": "smb2.fid",
+      "meaning": "smb2 · File Id — SMB2 File Id",
+      "documented_type": "FT_GUID",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13307,
+        "text": 5,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.fid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 142,
+      "name": "smb2.filename",
+      "meaning": "smb2 · Filename",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.filename",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 143,
+      "name": "smb2.header_len",
+      "meaning": "smb2 · Header Length — SMB2 Size of Header",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "decimal": 13,
+        "text": 1,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.header_len",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 144,
+      "name": "smb2.host",
+      "meaning": "smb2 · Host — Host Name",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.host",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 145,
+      "name": "smb2.msg_id",
+      "meaning": "smb2 · Message ID",
+      "documented_type": "FT_UINT64",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "decimal": 13,
+        "text": 1,
+        "distinct_including_empty": 8
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.msg_id",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 146,
+      "name": "smb2.pid",
+      "meaning": "smb2 · Process Id",
+      "documented_type": "Unsigned integer (32 bits)",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "hex": 13,
+        "text": 1,
+        "distinct_including_empty": 4
+      },
+      "leakage_risk": "high",
+      "semantic_source": "https://www.wireshark.org/docs/dfref/s/smb2.html#smb2.pid (1.0.0 to 4.2.14)",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 147,
+      "name": "smb2.previous_sesid",
+      "meaning": "smb2 · Previous Session Id",
+      "documented_type": "FT_UINT64",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "hex": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.previous_sesid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 148,
+      "name": "smb2.protocol_id",
+      "meaning": "smb2 · ProtocolId",
+      "documented_type": "FT_UINT32",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "hex": 13,
+        "text": 1,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.protocol_id",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 149,
+      "name": "smb2.sesid",
+      "meaning": "smb2 · Session Id",
+      "documented_type": "FT_UINT64",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "hex": 13,
+        "text": 1,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.sesid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 150,
+      "name": "smb2.session_flags",
+      "meaning": "smb2 · Session Flags",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "hex": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.session_flags",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 151,
+      "name": "smb2.tid",
+      "meaning": "smb2 · Tree Id",
+      "documented_type": "FT_UINT32",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13298,
+        "hex": 13,
+        "text": 1,
+        "distinct_including_empty": 4
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.tid",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 152,
+      "name": "smb2.write_length",
+      "meaning": "smb2 · Write Length — Amount of data to write",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F smb2.write_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 153,
+      "name": "dhcp",
+      "meaning": "dhcp · Dynamic Host Configuration Protocol protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "text": 49,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P dhcp",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 154,
+      "name": "dhcp.client_id.duid_ll_hw_type",
+      "meaning": "dhcp · Hardware type — Client Identifier DUID LL Hardware type",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.client_id.duid_ll_hw_type",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 155,
+      "name": "dhcp.cookie",
+      "meaning": "dhcp · Magic cookie",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "text": 49,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.cookie",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 156,
+      "name": "dhcp.hw.addr_padding",
+      "meaning": "dhcp · Client hardware address padding",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "decimal": 49,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.hw.addr_padding",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 157,
+      "name": "dhcp.hw.mac_addr",
+      "meaning": "dhcp · Client MAC address",
+      "documented_type": "FT_ETHER",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "text": 49,
+        "distinct_including_empty": 8
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.hw.mac_addr",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 158,
+      "name": "dhcp.id",
+      "meaning": "dhcp · Transaction ID",
+      "documented_type": "FT_UINT32",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "hex": 49,
+        "distinct_including_empty": 21
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.id",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 159,
+      "name": "dhcp.ip.client",
+      "meaning": "dhcp · Client IP address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "text": 49,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.ip.client",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 160,
+      "name": "dhcp.ip.relay",
+      "meaning": "dhcp · Relay agent IP address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "text": 49,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.ip.relay",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 161,
+      "name": "dhcp.ip.server",
+      "meaning": "dhcp · Next server IP address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "text": 49,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.ip.server",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 162,
+      "name": "dhcp.option.broadcast_address",
+      "meaning": "dhcp · Broadcast Address — Option 28: Broadcast Address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13297,
+        "text": 15,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.option.broadcast_address",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 163,
+      "name": "dhcp.option.dhcp_server_id",
+      "meaning": "dhcp · DHCP Server Identifier — Option 54: DHCP Server Identifier",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13289,
+        "text": 23,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.option.dhcp_server_id",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 164,
+      "name": "dhcp.option.router",
+      "meaning": "dhcp · Router — Option 3: Router",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13297,
+        "text": 15,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.option.router",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 165,
+      "name": "dhcp.option.vendor.bsdp.message_type",
+      "meaning": "dhcp · Message Type",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dhcp.option.vendor.bsdp.message_type",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 166,
+      "name": "mdns",
+      "meaning": "mdns · Multicast Domain Name System protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13230,
+        "text": 82,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P mdns",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 167,
+      "name": "dns",
+      "meaning": "dns · Domain Name System protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13263,
+        "text": 49,
+        "distinct_including_empty": 4
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P dns",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 168,
+      "name": "dns.a",
+      "meaning": "dns · Address — Response IPv4 Address",
+      "documented_type": "FT_IPv4",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13282,
+        "text": 30,
+        "distinct_including_empty": 9
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.a",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 169,
+      "name": "dns.count.add_rr",
+      "meaning": "dns · Additional RRs — Number of additional records in packet",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13163,
+        "decimal": 146,
+        "text": 3,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.count.add_rr",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 170,
+      "name": "dns.count.answers",
+      "meaning": "dns · Answer RRs — Number of answers in packet",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13168,
+        "decimal": 141,
+        "text": 3,
+        "distinct_including_empty": 7
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.count.answers",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 171,
+      "name": "dns.count.auth_rr",
+      "meaning": "dns · Authority RRs — Number of authoritative records in packet",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13168,
+        "decimal": 141,
+        "text": 3,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.count.auth_rr",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 172,
+      "name": "dns.count.labels",
+      "meaning": "dns · Label Count — Query Label Count",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13177,
+        "decimal": 129,
+        "text": 6,
+        "distinct_including_empty": 11
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.count.labels",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 173,
+      "name": "dns.count.queries",
+      "meaning": "dns · Questions — Number of queries in packet",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13168,
+        "decimal": 141,
+        "text": 3,
+        "distinct_including_empty": 7
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.count.queries",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 174,
+      "name": "dns.flags.authoritative",
+      "meaning": "dns · Authoritative — Is the server is an authority for the domain?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13280,
+        "decimal": 32,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.flags.authoritative",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 175,
+      "name": "dns.flags.checkdisable",
+      "meaning": "dns · Non-authenticated data — Is non-authenticated data acceptable?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13181,
+        "decimal": 128,
+        "text": 3,
+        "distinct_including_empty": 4
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.flags.checkdisable",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 176,
+      "name": "dns.flags.opcode",
+      "meaning": "dns · Opcode — Operation code",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13163,
+        "decimal": 146,
+        "text": 3,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.flags.opcode",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 177,
+      "name": "dns.flags.response",
+      "meaning": "dns · Response — Is the message a response?",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13163,
+        "decimal": 146,
+        "text": 3,
+        "distinct_including_empty": 5
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.flags.response",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 178,
+      "name": "dns.id",
+      "meaning": "dns · Transaction ID — Identification of transaction",
+      "documented_type": "FT_UINT16",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13163,
+        "hex": 146,
+        "text": 3,
+        "distinct_including_empty": 35
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.id",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 179,
+      "name": "dns.ptr.domain_name",
+      "meaning": "dns · Domain Name",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.ptr.domain_name",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 180,
+      "name": "dns.qry.name",
+      "meaning": "dns · Name — Query Name",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13177,
+        "text": 135,
+        "distinct_including_empty": 23
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.qry.name",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 181,
+      "name": "dns.qry.name.len",
+      "meaning": "dns · Name Length — Query Name Len",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13177,
+        "decimal": 129,
+        "text": 6,
+        "distinct_including_empty": 17
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.qry.name.len",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 182,
+      "name": "dns.resp.len",
+      "meaning": "dns · Data length — Response Length",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": "byte",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.resp.len",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 183,
+      "name": "dns.resp.name",
+      "meaning": "dns · Name — Response Name",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13232,
+        "text": 80,
+        "distinct_including_empty": 14
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.resp.name",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 184,
+      "name": "dns.resp.ttl",
+      "meaning": "dns · Time to live — Response TTL",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13279,
+        "text": 27,
+        "decimal": 6,
+        "distinct_including_empty": 11
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.resp.ttl",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 185,
+      "name": "dns.resp.len.1",
+      "meaning": "dns · Unresolved suffixed header. No verified alias for dns.resp.len.",
+      "documented_type": "unknown",
+      "classification": "unknown",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13232,
+        "decimal": 53,
+        "text": 27,
+        "distinct_including_empty": 11
+      },
+      "leakage_risk": "unknown",
+      "semantic_source": "CSV_HEADER_V1_PROVISIONAL index 185, original header only",
+      "confidence": "low",
+      "unresolved": "Why does the suffix exist? Require original export command and header lineage."
+    },
+    {
+      "index": 186,
+      "name": "dns.retransmit_request",
+      "meaning": "dns · DNS query retransmission",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13252,
+        "decimal": 60,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.retransmit_request",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 187,
+      "name": "dns.retransmit_response",
+      "meaning": "dns · DNS response retransmission",
+      "documented_type": "FT_NONE",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13301,
+        "decimal": 11,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.retransmit_response",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 188,
+      "name": "dns.time",
+      "meaning": "dns · Time — The time between the Query and the Response",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13296,
+        "decimal": 16,
+        "distinct_including_empty": 17
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F dns.time",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 189,
+      "name": "ssdp",
+      "meaning": "ssdp · Simple Service Discovery Protocol protocol marker",
+      "documented_type": "protocol",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13307,
+        "text": 5,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields P ssdp",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 190,
+      "name": "http.connection",
+      "meaning": "http · Connection — HTTP Connection",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13306,
+        "text": 6,
+        "distinct_including_empty": 3
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.connection",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 191,
+      "name": "http.content_length",
+      "meaning": "http · Content length",
+      "documented_type": "FT_UINT64",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.content_length",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 192,
+      "name": "http.content_type",
+      "meaning": "http · Content-Type — HTTP Content-Type header",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.content_type",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 193,
+      "name": "http.date",
+      "meaning": "http · Date — HTTP Date",
+      "documented_type": "FT_STRING",
+      "classification": "timestamp",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "text": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.date",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 194,
+      "name": "http.file_data",
+      "meaning": "http · File Data",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.file_data",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 195,
+      "name": "http.host",
+      "meaning": "http · Host — HTTP Host",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13299,
+        "text": 13,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.host",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 196,
+      "name": "http.last_modified",
+      "meaning": "http · Last-Modified — HTTP Last Modified",
+      "documented_type": "FT_STRING",
+      "classification": "timestamp",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.last_modified",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 197,
+      "name": "http.location",
+      "meaning": "http · Location — HTTP Location",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "text": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.location",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 198,
+      "name": "http.next_request_in",
+      "meaning": "http · Next request in frame",
+      "documented_type": "Frame number",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "https://www.wireshark.org/docs/dfref/h/http.html#http.next_request_in (1.10.0 to 4.2.14)",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 199,
+      "name": "http.next_response_in",
+      "meaning": "http · Next response in frame",
+      "documented_type": "Frame number",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "https://www.wireshark.org/docs/dfref/h/http.html#http.next_response_in (1.10.0 to 4.2.14)",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 200,
+      "name": "http.request.full_uri",
+      "meaning": "http · Full request URI — The full requested URI (including host name)",
+      "documented_type": "FT_STRING",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13299,
+        "text": 13,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request.full_uri",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 201,
+      "name": "http.request.line",
+      "meaning": "http · Request line",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13299,
+        "text": 13,
+        "distinct_including_empty": 6
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request.line",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 202,
+      "name": "http.request.method",
+      "meaning": "http · Request Method — HTTP Request Method",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13299,
+        "text": 13,
+        "distinct_including_empty": 4
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request.method",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 203,
+      "name": "http.request.uri.path",
+      "meaning": "http · Request URI Path — HTTP Request-URI Path",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request.uri.path",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 204,
+      "name": "http.request.uri.query",
+      "meaning": "http · Request URI Query — HTTP Request-URI Query",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request.uri.query",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 205,
+      "name": "http.request.uri.query.parameter",
+      "meaning": "http · Request URI Query Parameter — HTTP Request-URI Query Parameter",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request.uri.query.parameter",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 206,
+      "name": "http.request.version",
+      "meaning": "http · Request Version — HTTP Request HTTP-Version",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13299,
+        "text": 13,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request.version",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 207,
+      "name": "http.request_in",
+      "meaning": "http · Request in frame — This packet is a response to the packet with this number",
+      "documented_type": "FT_FRAMENUM",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.request_in",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 208,
+      "name": "http.response.code",
+      "meaning": "http · Status Code — HTTP Response Status Code",
+      "documented_type": "FT_UINT24",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.response.code",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 209,
+      "name": "http.response.code.desc",
+      "meaning": "http · Status Code Description — HTTP Response Status Code Description",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "text": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.response.code.desc",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 210,
+      "name": "http.response.line",
+      "meaning": "http · Response line",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "text": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.response.line",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 211,
+      "name": "http.response.phrase",
+      "meaning": "http · Response Phrase — HTTP Response Reason Phrase",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "text": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.response.phrase",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 212,
+      "name": "http.response.version",
+      "meaning": "http · Response Version — HTTP Response HTTP-Version",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "text": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.response.version",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 213,
+      "name": "http.response_for.uri",
+      "meaning": "http · Request URI",
+      "documented_type": "Character string",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "text": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "https://www.wireshark.org/docs/dfref/h/http.html#http.response_for.uri (2.6.7 to 4.2.14)",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 214,
+      "name": "http.response_in",
+      "meaning": "http · Response in frame — This packet will be responded in the packet with this number",
+      "documented_type": "FT_FRAMENUM",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.response_in",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 215,
+      "name": "http.referer",
+      "meaning": "http · Referer — HTTP Referer",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.referer",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 216,
+      "name": "http.time",
+      "meaning": "http · Time since request — Time since the request was sent",
+      "documented_type": "FT_RELATIVE_TIME",
+      "classification": "numeric",
+      "unit": "s",
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.time",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 217,
+      "name": "http.server",
+      "meaning": "http · Server — HTTP Server",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F http.server",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 218,
+      "name": "json.value.string",
+      "meaning": "json · String value — JSON string value",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F json.value.string",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 219,
+      "name": "json.key",
+      "meaning": "json · Key",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F json.key",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 220,
+      "name": "ssh.cookie",
+      "meaning": "ssh · Cookie",
+      "documented_type": "FT_BYTES",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.cookie",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 221,
+      "name": "ssh.compression_algorithms_client_to_server_length",
+      "meaning": "ssh · compression_algorithms_client_to_server length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.compression_algorithms_client_to_server_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 222,
+      "name": "ssh.compression_algorithms_server_to_client_length",
+      "meaning": "ssh · compression_algorithms_server_to_client length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.compression_algorithms_server_to_client_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 223,
+      "name": "ssh.direction",
+      "meaning": "ssh · Direction — Message direction",
+      "documented_type": "FT_BOOLEAN",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.direction",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 224,
+      "name": "ssh.dh_gex.max",
+      "meaning": "ssh · DH GEX Max — Maximal acceptable group size",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.dh_gex.max",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 225,
+      "name": "ssh.dh_gex.min",
+      "meaning": "ssh · DH GEX Min — Minimal acceptable group size",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.dh_gex.min",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 226,
+      "name": "ssh.dh_gex.nbits",
+      "meaning": "ssh · DH GEX Number of Bits — Preferred group size",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.dh_gex.nbits",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 227,
+      "name": "ssh.encryption_algorithms_client_to_server_length",
+      "meaning": "ssh · encryption_algorithms_client_to_server length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.encryption_algorithms_client_to_server_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 228,
+      "name": "ssh.encryption_algorithms_server_to_client_length",
+      "meaning": "ssh · encryption_algorithms_server_to_client length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.encryption_algorithms_server_to_client_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 229,
+      "name": "ssh.host_key.length",
+      "meaning": "ssh · Host key length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.host_key.length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 230,
+      "name": "ssh.host_key.type_length",
+      "meaning": "ssh · Host key type length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.host_key.type_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 231,
+      "name": "ssh.kex_algorithms_length",
+      "meaning": "ssh · kex_algorithms length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.kex_algorithms_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 232,
+      "name": "ssh.mac_algorithms_client_to_server_length",
+      "meaning": "ssh · mac_algorithms_client_to_server length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.mac_algorithms_client_to_server_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 233,
+      "name": "ssh.mac_algorithms_server_to_client_length",
+      "meaning": "ssh · mac_algorithms_server_to_client length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.mac_algorithms_server_to_client_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 234,
+      "name": "ssh.message_code",
+      "meaning": "ssh · Message Code",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.message_code",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 235,
+      "name": "ssh.mpint_length",
+      "meaning": "ssh · Multi Precision Integer Length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.mpint_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 236,
+      "name": "ssh.packet_length",
+      "meaning": "ssh · Packet Length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.packet_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 237,
+      "name": "ssh.packet_length_encrypted",
+      "meaning": "ssh · Packet Length (encrypted)",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.packet_length_encrypted",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 238,
+      "name": "ssh.padding_length",
+      "meaning": "ssh · Padding Length",
+      "documented_type": "FT_UINT8",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.padding_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 239,
+      "name": "ssh.padding_string",
+      "meaning": "ssh · Padding String",
+      "documented_type": "FT_BYTES",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.padding_string",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 240,
+      "name": "ssh.protocol",
+      "meaning": "ssh · Protocol",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.protocol",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 241,
+      "name": "ssh.server_host_key_algorithms_length",
+      "meaning": "ssh · server_host_key_algorithms length",
+      "documented_type": "FT_UINT32",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F ssh.server_host_key_algorithms_length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 242,
+      "name": "tls.alert_message.desc",
+      "meaning": "tls · Description — Alert message description",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.alert_message.desc",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 243,
+      "name": "tls.alert_message.level",
+      "meaning": "tls · Level — Alert message level",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.alert_message.level",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 244,
+      "name": "tls.app_data_proto",
+      "meaning": "tls · Application Data Protocol",
+      "documented_type": "FT_STRING",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13182,
+        "text": 130,
+        "distinct_including_empty": 9
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.app_data_proto",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 245,
+      "name": "tls.compress_certificate.compressed_certificate_message.length",
+      "meaning": "tls · Length",
+      "documented_type": "FT_UINT24",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.compress_certificate.compressed_certificate_message.length",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 246,
+      "name": "tls.connection_id",
+      "meaning": "tls · Connection ID",
+      "documented_type": "FT_BYTES",
+      "classification": "identifier",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13312,
+        "distinct_including_empty": 1
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.connection_id",
+      "confidence": "medium",
+      "unresolved": "All empty in sample. Verify nonempty representation on approved TRAIN and incoming captures."
+    },
+    {
+      "index": 247,
+      "name": "tls.handshake.extension.type",
+      "meaning": "tls · Type — Hello extension type",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13240,
+        "text": 72,
+        "distinct_including_empty": 19
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.handshake.extension.type",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 248,
+      "name": "tls.handshake.extensions_key_share_group",
+      "meaning": "tls · Group",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13300,
+        "decimal": 4,
+        "text": 8,
+        "distinct_including_empty": 9
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.handshake.extensions_key_share_group",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 249,
+      "name": "tls.handshake.session_ticket_length",
+      "meaning": "tls · Session Ticket Length — New Session Ticket Length",
+      "documented_type": "FT_UINT16",
+      "classification": "numeric",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13311,
+        "decimal": 1,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.handshake.session_ticket_length",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 250,
+      "name": "tls.handshake.version",
+      "meaning": "tls · Version — Maximum version supported by client [legacy_version if supported_versions ext is present]",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13240,
+        "hex": 72,
+        "distinct_including_empty": 2
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.handshake.version",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 251,
+      "name": "tls.record.content_type",
+      "meaning": "tls · Content Type",
+      "documented_type": "FT_UINT8",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13045,
+        "decimal": 161,
+        "text": 106,
+        "distinct_including_empty": 13
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.record.content_type",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    },
+    {
+      "index": 252,
+      "name": "tls.record.version",
+      "meaning": "tls · Version — Record layer version",
+      "documented_type": "FT_UINT16",
+      "classification": "categorical",
+      "unit": null,
+      "missing": "Empty token observed, retain as missing.",
+      "sample": {
+        "empty": 13040,
+        "hex": 165,
+        "text": 107,
+        "distinct_including_empty": 7
+      },
+      "leakage_risk": "high",
+      "semantic_source": "TShark -G fields F tls.record.version",
+      "confidence": "medium",
+      "unresolved": "Confirm exporter version, representation and repeat handling before activation."
+    }
+  ]
+}

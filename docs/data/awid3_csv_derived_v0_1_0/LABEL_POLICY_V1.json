@@ -1,0 +1,160 @@
+{
+  "dataset": "AWID3-CSV-DERIVED-v0.1.0",
+  "contract_version": "1.0.0-draft.1",
+  "status": "DRAFT",
+  "approval": "Hoàng Phúc / DATA pending",
+  "snapshot_id": "83be50eb56126c7f5a1272c9ca6647aa1d1a924c87f852ab5af5417b2e4268aa",
+  "header_sha256": "239a3dfc540bda5909e7b01321192c5ffd1791d7c56e8976092f229806d60d0c",
+  "contract": "labels",
+  "label_column": "Label",
+  "index": 253,
+  "encoding": "Exact case-sensitive string. Normal first, then accepted raw tokens in Unicode code point order. IDs local to this draft. Never infer from directory.",
+  "class_order": [
+    "Normal",
+    "(Re)Assoc",
+    "Botnet",
+    "Deauth",
+    "Disas",
+    "Evil_Twin",
+    "Kr00k",
+    "Krack",
+    "Malware",
+    "RogueAP",
+    "SQL_Injection",
+    "SSDP",
+    "SSH",
+    "Website_spoofing"
+  ],
+  "normal_id": 0,
+  "normal_label": "Normal",
+  "classes": [
+    {
+      "id": 0,
+      "raw": "Normal",
+      "canonical": "Normal",
+      "role": "normal",
+      "raw_count": 30387099
+    },
+    {
+      "id": 1,
+      "raw": "(Re)Assoc",
+      "canonical": "(Re)Assoc",
+      "role": "attack",
+      "raw_count": 5502
+    },
+    {
+      "id": 2,
+      "raw": "Botnet",
+      "canonical": "Botnet",
+      "role": "attack",
+      "raw_count": 56891
+    },
+    {
+      "id": 3,
+      "raw": "Deauth",
+      "canonical": "Deauth",
+      "role": "attack",
+      "raw_count": 38942
+    },
+    {
+      "id": 4,
+      "raw": "Disas",
+      "canonical": "Disas",
+      "role": "attack",
+      "raw_count": 75131
+    },
+    {
+      "id": 5,
+      "raw": "Evil_Twin",
+      "canonical": "Evil_Twin",
+      "role": "attack",
+      "raw_count": 104827
+    },
+    {
+      "id": 6,
+      "raw": "Kr00k",
+      "canonical": "Kr00k",
+      "role": "attack",
+      "raw_count": 186173
+    },
+    {
+      "id": 7,
+      "raw": "Krack",
+      "canonical": "Krack",
+      "role": "attack",
+      "raw_count": 49990
+    },
+    {
+      "id": 8,
+      "raw": "Malware",
+      "canonical": "Malware",
+      "role": "attack",
+      "raw_count": 131611
+    },
+    {
+      "id": 9,
+      "raw": "RogueAP",
+      "canonical": "RogueAP",
+      "role": "attack",
+      "raw_count": 1310
+    },
+    {
+      "id": 10,
+      "raw": "SQL_Injection",
+      "canonical": "SQL_Injection",
+      "role": "attack",
+      "raw_count": 2629
+    },
+    {
+      "id": 11,
+      "raw": "SSDP",
+      "canonical": "SSDP",
+      "role": "attack",
+      "raw_count": 5456395
+    },
+    {
+      "id": 12,
+      "raw": "SSH",
+      "canonical": "SSH",
+      "role": "attack",
+      "raw_count": 11882
+    },
+    {
+      "id": 13,
+      "raw": "Website_spoofing",
+      "canonical": "Website_spoofing",
+      "role": "attack",
+      "raw_count": 405121
+    }
+  ],
+  "quarantine": [
+    {
+      "raw": "SDDP",
+      "count": 43456,
+      "model_id": null,
+      "action": "TEMPORARY_QUARANTINE"
+    },
+    {
+      "raw": "",
+      "count": 310,
+      "model_id": null,
+      "action": "TEMPORARY_QUARANTINE"
+    },
+    {
+      "raw": "Kr00K",
+      "count": 5630,
+      "model_id": null,
+      "action": "TEMPORARY_QUARANTINE"
+    }
+  ],
+  "raw_count": 36962899,
+  "candidate_before_eligibility": 36913503,
+  "ledger_sha256": "57b8e43a377d8d95902253397d14ba363e2b97ae7a2960abfc57f077f96db837",
+  "ledger": "G2-INTERNAL-ACCEPTANCE-V1/QUARANTINE_MANIFEST.jsonl",
+  "membership": "Require matching snapshot, CSV hash, relative path, logical ordinal and exact record range/hash. Check ledger before feature parsing. Token and membership disagreement stops release. Four blank records already counted in 310. RogueAP retained.",
+  "unknown": "Reject from supervised and anomaly pools, report separately and stop release for owner review. Never trim, relabel or merge.",
+  "eligibility": "Known class AND outside ledger AND valid schema and features AND approved lineage, duplicate and split checks. No row approved yet.",
+  "supervised": "Single-label frame classification. No upsampling before split. Never use label as input.",
+  "isolation_forest": "Fit only eligible Normal in TRAIN. Calibrate threshold on Normal Validation only. Continuous anomaly score is not confidence or class ID.",
+  "source": "G2-FINAL-HANDOFF/01-archive-inventory/AWID3_CSV_MANIFEST.json per-file labels and G2-INTERNAL-ACCEPTANCE-V1/LABEL_POLICY_V1.md"
+}

@@ -155,6 +155,7 @@ def validate_reference(m, state, ref):
     prepared = matrix(ref["prepared"], 71)
     probs = matrix(ref["probabilities"], len(m["class_order"]))
     require(((0 <= probs) & (probs <= 1)).all()
+            and np.allclose(probs.sum(axis=1), 1, atol=1e-7, rtol=0)
             and isinstance(ref["predictions"], list) and len(ref["predictions"]) == 257
             and all(label in m["class_order"] for label in ref["predictions"]), "oracle")
     for start in range(0, 257, 256):

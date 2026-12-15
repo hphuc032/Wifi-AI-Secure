@@ -27,6 +27,9 @@ def _finite_score(value: object) -> int | float | None:
 
 
 def render_event_table(events: Sequence[DetectionEvent], *, persisted: bool = False) -> None:
+    if persisted and any(event.source in {"synthetic_m2_binary", "synthetic_m2_multiclass"}
+                         for event in events):
+        st.caption("M2 · SYNTHETIC / EXPERIMENTAL (khai báo) · Dữ liệu mô phỏng, không phải lưu lượng thực.")
     rows = []
     for event in events:
         row = event.model_dump(mode="json", exclude={"details"})

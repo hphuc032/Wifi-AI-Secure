@@ -4,6 +4,7 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Protocol
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -11,7 +12,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from src.api.inference import ExperimentalInference
-from src.api.replay_runtime import ReplayRuntimeConfig
+from src.api.replay_runtime import ReplayExecution
 from src.api.routes import experimental_router, router
 from src.api.replay_routes import replay_router
 from src.api.services import EventNotFound
@@ -25,6 +26,10 @@ from src.database.repository import (
 from src.database.replay_repository import ReplayRepository
 
 logger = logging.getLogger(__name__)
+
+
+class ReplayLoader(Protocol):
+    def load(self) -> ReplayExecution: ...
 
 
 async def database_error_response(request: Request, error: DatabaseError) -> JSONResponse:
@@ -62,7 +67,7 @@ def create_app(
     *,
     experimental_inference: ExperimentalInference | None = None,
     experimental_inference_token: str | None = None,
-    experimental_replay_runtime: ReplayRuntimeConfig | None = None,
+    experimental_replay_runtime: ReplayLoader | None = None,
 ) -> FastAPI:
     requires_experimental_token = (
         experimental_inference is not None or experimental_replay_runtime is not None
@@ -111,6 +116,12 @@ def create_app(
         lifespan=lifespan,
     )
     application.state.event_repository = repository
+    if getattr(experimental_replay_runtime, "loopback_only", False):
+        @application.middleware("http")
+        async def restrict_m2(request: Request, call_next):
+            if not request.client or request.client.host not in ("127.0.0.1", "::1"):
+                return JSONResponse({"detail": "Local demo only"}, status_code=403)
+            return await call_next(request)
     application.state.replay_repository = replay_repository
     application.state.experimental_inference = experimental_inference
     application.state.replay_execution = None

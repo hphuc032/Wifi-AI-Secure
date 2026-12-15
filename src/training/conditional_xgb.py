@@ -1,11 +1,11 @@
-"""Opt-in DATA-to-AI connection for the conditional 18-file pilot only."""
+"""Opt-in DATA-to-AI connection for the authorized expanded pilot."""
 import heapq
 
 import numpy as np
 
 from src.training.csv_adapter import Dataset, check
 
-DATA_PILOT = "38e721306e6c2a93976b64cfa2f17afabbf5d5ee"
+DATA_PILOT = "256d03b749e47ce0f085831e21af72b0c41bbe42"
 SOURCE = "AWID3_CSV_DERIVED"
 
 
@@ -19,6 +19,9 @@ class Approved(Dataset):
         from src.data.awid3_csv_derived.conditional import materialize
         from src.data.awid3_csv_derived.temporal import PIN
 
+        from src.training.csv_adapter import git
+        from pathlib import Path
+        check(git(Path(api.__file__).parent, "rev-parse", "HEAD") == DATA_PILOT, "DATA pilot revision")
         check(reviewed(trusted), "no independently reviewed passing decision")
         check(decision and decision.is_file() and api.file_sha(decision) == trusted, "decision digest")
         scope = api.decode(decision.read_bytes())
@@ -30,6 +33,7 @@ class Approved(Dataset):
         split, state = materialize(raw, decision.parent / "candidate.json", decision, trusted,
                                    snapshot, DATA_PILOT, cfg["seed"])
         self.api, self.folder, self.pin = api, raw, split["dataset"]
+        self.segments = {s["source_id"]: s for s in split["segments"]}
         self.mapping = snapshot / "assignment.jsonl"
         self.split = dict(assignment_sha256=split["assignments"])
         self.split_pin = api.digest(split)
@@ -42,7 +46,7 @@ class Approved(Dataset):
                                capture_independent=False, partition_support=split["support"])
 
     def stream(self, size=256):
-        from src.data.awid3_csv_derived.temporal import candidate
+        from src.data.awid3_csv_derived.conditional import role as assigned
 
         sources = self.api.verify_release(self.folder, self.pin)["sources"]
         check(self.api.file_sha(self.mapping) == self.split["assignment_sha256"], "partition pin")
@@ -50,7 +54,9 @@ class Approved(Dataset):
             for x, y, rows in self.api.iter_batches(self.folder, self.pin, size):
                 roles = []
                 for row in rows:
-                    role = candidate(row["ordinal"], sources[row["source"]]["logical_records"])
+                    segment = self.segments[row["source"]]
+                    check(segment["frames"] == sources[row["source"]]["logical_records"], "source drift")
+                    role = assigned(row["ordinal"], segment)
                     check(self.api.decode(handle.readline(256)) == [row["id"], role], "partition drift")
                     roles.append(role)
                 yield x, y, rows, np.asarray(roles)
@@ -70,7 +76,7 @@ class Approved(Dataset):
                 if len(heap) > limit:
                     heapq.heappop(heap)
                 position += 1
-        check(all(pools.values()), "missing TRAIN class")
+        check(all(len(pool) >= 100 for pool in pools.values()), "insufficient sampled TRAIN support")
         retained = sorted((r for heap in pools.values() for r in heap), key=lambda r: r[1])
         _, _, ids, xs, ys = zip(*retained, strict=True)
         return np.stack(xs), np.asarray(ys, dtype="<i8"), self.api.digest(ids)

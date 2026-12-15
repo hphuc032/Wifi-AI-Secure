@@ -12,6 +12,7 @@ import numpy as np
 
 DATA_SHA = "efa1671fdcce3775100fed3fb7992b0ea1e7485a"
 # Preserve verification of the previously published pilot checkout.
+AUDIT_57 = "38e721306e6c2a93976b64cfa2f17afabbf5d5ee"
 PREVIOUS_PILOT = "b4a9d8a8c1cdc95f760a7f068e5a853afb643791"
 AI = Path(__file__).resolve().parents[2]
 BINARY = ("Normal", "Attack")
@@ -32,7 +33,7 @@ def dependency(root):
     root = root.resolve(strict=True)
     from src.training.conditional_xgb import DATA_PILOT
     revision = git(root, "rev-parse", "HEAD")
-    check(revision in (DATA_SHA, DATA_PILOT, PREVIOUS_PILOT), "Wave 2 revision")
+    check(revision in (DATA_SHA, DATA_PILOT, PREVIOUS_PILOT, AUDIT_57), "Wave 2 revision")
     package = "src/data/awid3_csv_derived"
     listing = git(root, "ls-tree", "-r", revision, package, "src/data/g2_internal.py",
                   "docs/data/G2_INTERNAL_V1.json", "docs/data/awid3_csv_derived_v0_1_0")

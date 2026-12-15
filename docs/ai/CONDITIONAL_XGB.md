@@ -1,22 +1,22 @@
 # Conditional CSV pilot · EXPERIMENTAL only
 
-The current 18-file candidate fails. No owner pin is installed. Neither a CLI
-digest nor an existing synthetic artifact can authorize training. This runbook
-supersedes the preflight-only instructions for these two local branches.
+Use the clean DATA revision 256d03b749e47ce0f085831e21af72b0c41bbe42 as WAVE2_ROOT.
+From DATA with Python 3.11.9, run in a private single-writer workspace.
 
-Use a private single-writer workspace. Python 3.11.9, M2 offline dependencies.
-Set WAVE2_ROOT to the clean DATA pilot checkout b4a9d8a8c1cdc95f760a7f068e5a853afb643791.
-For the diagnostic only, run from that DATA checkout with the original extracted
-root, pinned CSV manifest, quarantine ledger, sequence file and a fresh filename.
+    python -B -m src.data.awid3_csv_derived.expanded ROOT INVENTORY LEDGER SEQUENCE candidate.json --jobs 8 --cache PRIVATE_CACHE
 
-    python -B -m src.data.awid3_csv_derived.temporal ROOT INVENTORY LEDGER SEQUENCE OUTPUT
-
-The scanner tests floor(4*N/5) separately per file as a hypothesis. No verified
-joins. It screens the cut and both 1024-frame edges for epoch and relative ties.
-Any unresolved timestamp discontinuity or reset invalidates the file. No short
-segment adjustment or class-dependent rescue. Counts for invalid boundaries are
-diagnostic only. Reuse exact-feature and adjacent-pair evidence only after checking
-each ordered record digest. No claim of capture independence or full leakage clearance.
+SEQUENCE pins the original 18. The new candidate binds the exact union with all
+RogueAP, SSDP and Evil_Twin files by sorted path, digest and logical length.
+Use fresh private cache or the same trusted local invocation only. Never accept
+cache files supplied by another party. Keep indexes and raw staging out of Git.
+Reject frame gaps, missing or decreasing clocks, inconsistent relative deltas,
+offset spans over one second and absence of subsecond positive steps. Compare
+relative time only inside each file. Exclude whole groups tying across retained
+ends after a 1024-frame embargo per side of floor(4*N/5). Exclude empty sides.
+Do not interpret shared Raw9 bins alone as source leakage. The legacy
+csv_approval path still pins the original sequence inventory and cannot issue
+expanded approvals. The new path is conditional_xgb.Approved and DATA.review.
+A candidate hash alone never authorizes model fitting.
 
 Only for a future passing decision, DATA independently reviews leakage and source
 continuity, verifies the immutable Wave 2 raw/ release against the pilot, and pins

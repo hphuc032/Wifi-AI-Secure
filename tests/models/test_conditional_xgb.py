@@ -55,6 +55,7 @@ def test_conditional_consumer(tmp_path, monkeypatch):
             self.api.verify_release = lambda *_: {"sources": sources}
             self.api.iter_batches = batches
             self.folder, self.pin = tmp_path, release
+            self.segments = {"fixture": dict(frames=n, last_train=5376, first_validation=7425)}
             self.owner_pin, self.mapping = "TEST_DOUBLE", mapping
             self.split_pin, self.split = split_pin, dict(assignment_sha256=split["assignments"])
             self.state, self.state_pin = frozen, api.sha(frozen)
@@ -65,6 +66,8 @@ def test_conditional_consumer(tmp_path, monkeypatch):
     cfg = api.decode((AI / "docs/ai/m2.json").read_bytes())
     cfg["models"]["xgb"]["n_estimators"] = 3
     cfg["max_per_class"] = 110
+    with pytest.raises(ValueError, match="insufficient sampled TRAIN support"):
+        view.sample(42, 99)
     retained, ids, _ = view.sample(42, 110)
     assert np.all(np.diff(retained[:, 0]) > 0)
     assert np.bincount(ids).tolist() == [110] * 14

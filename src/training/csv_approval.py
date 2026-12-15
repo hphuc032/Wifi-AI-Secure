@@ -8,6 +8,7 @@ import numpy as np
 
 from src.training.csv_adapter import DATA_SHA, check
 
+LEGACY_SCOPE = "15bc6b890659f1d145bb807a031a1747be05c7f3195edf0bb687275ce08cc142"
 SEQUENCE = "21e34a33220a48780b0870de24de564ca5020b3b02944680103eebdae385ca92"
 SOURCE = "AWID3_CSV_DERIVED"
 # Update only after independent owner review. A CLI argument cannot grant permission.
@@ -39,9 +40,12 @@ def verify_sources(api, manifest, sequence):
           "dataset schema")
     expected = {s["source_id"]: {k: s[k] for k in ("path", "logical_records", "sha256", "size")}
                 for s in sequence["selected"]}
-    check(len(expected) == len(sequence["selected"]) == 18 and expected == manifest["sources"] and
+    check(len(expected) == len(sequence["selected"]) and expected == manifest["sources"] and
           all(api.digest([SNAPSHOT, s["path"], s["sha256"]]) == sid for sid, s in expected.items()),
-          "18 source identities")
+          "source identities")
+    scope = sorted([s["path"], s["sha256"], s["logical_records"]] for s in expected.values())
+    check(api.digest(scope) == LEGACY_SCOPE,
+          "legacy sequence scope")
     check(set(manifest["counts"]) == {"raw", "eligible", "quarantined", "missing", "invalid", "range"}
           and all(n == sequence["counts"].get(k, 0) for k, n in manifest["counts"].items())
           and manifest["labels"] == sequence["projection_support"], "projection mismatch")

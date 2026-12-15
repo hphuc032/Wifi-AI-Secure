@@ -144,7 +144,7 @@ def test_no_self_approval():
 
 
 @pytest.mark.parametrize("change", ["none", "source", "pin", "scope", "counts", "schema"])
-def test_identity_contract(proof, change):
+def test_identity_contract(proof, change, monkeypatch):
     from src.data.awid3_csv_derived.source import POLICY, RAW, SNAPSHOT
 
     api = proof.api
@@ -164,6 +164,11 @@ def test_identity_contract(proof, change):
                    dataset="AWID3-CSV-DERIVED-v0.1.0", spec=api.SPECIFICATION, classes=list(api.CLASSES),
                    sources=sources, labels={"Normal": 36},
                    counts=dict(raw=36, eligible=36, missing=0, quarantined=0, invalid=0, range=0))
+    # A consistent fixture with the former file count still fails the real inventory pin.
+    with pytest.raises(ValueError, match="legacy sequence scope"):
+        gate.verify_sources(api, release, seq)
+    fixture = sorted([s["path"], s["sha256"], s["logical_records"]] for s in evidence)
+    monkeypatch.setattr(gate, "LEGACY_SCOPE", api.digest(fixture))
     if change == "none":
         gate.verify_sources(api, release, seq)
         return

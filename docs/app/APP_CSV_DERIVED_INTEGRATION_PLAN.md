@@ -1,4 +1,4 @@
-# APP-FINAL-04 — Kế hoạch tích hợp CSV-derived
+# APP-FINAL-04B — Kế hoạch tích hợp CSV-derived
 
 **Quyết định hiện tại: BLOCKED cho replay CSV-derived.** Chỉ chuẩn bị thiết kế và ca nghiệm thu. Không tạo split, fit preprocessing, huấn luyện hay bật inference. Official inference DISABLED. G2/G3/G4 BLOCKED, G5 chưa phê duyệt.
 
@@ -6,7 +6,23 @@
 
 Đối chiếu branch `feature/app-csv-derived-integration` tại `c3d2806e98c13e647cd62b4463598c5ff20d27b0`, trùng develop sau merge PR #36. [Bằng chứng APP trước đó](APP_AI_ARTIFACT_ACCEPTANCE.md) chỉ áp dụng cho ZIP XGBoost synthetic 16 cột đã ghim. Không chuyển kết quả, class order, digest hay ngưỡng từ gói đó sang CSV-derived.
 
-Theo trạng thái do nhóm cung cấp, DATA Wave 2 đã được review kỹ thuật và cho phép push. **9 Raw → 71 Prepared → 14 lớp** là baseline thử nghiệm. Chưa xác minh commit Wave 2 hoặc bộ artifact đã phê duyệt trong checkout này. Quyền push không cấp quyền chia thời gian hoặc train dữ liệu thật.
+### Trạng thái bàn giao tại PR #37
+
+| Hạng mục | Bằng chứng | Quyết định APP |
+|---|---|---|
+| DATA Wave 2 | GitHub xác nhận nhánh `feature/data-awid3-csv-derived-wave2` tại [efa1671fdcce3775100fed3fb7992b0ea1e7485a](https://github.com/hphuc032/Wifi-AI-Secure/commit/efa1671fdcce3775100fed3fb7992b0ea1e7485a). | PUBLISHED. Đã kiểm tra revision và tài liệu nguồn. Chưa nghiệm thu dataset, sequence, split hay model. |
+| M2 synthetic binary | AI báo có XGBoost `m2-xgb/v1`, 9 Raw → 71 Prepared, 257 vector tham chiếu. | REPORTED / NOT VERIFIED. Chưa kiểm file, chưa chấp nhận. |
+| M2 synthetic multiclass | AI báo có XGBoost cùng format và chiều đầu vào, 257 vector tham chiếu. | REPORTED / NOT VERIFIED. Cần hồ sơ và kết quả riêng. |
+| Model dữ liệu thật | Chưa có bằng chứng APP nhận bundle gắn split đã duyệt và state TRAIN_ONLY. | BLOCKED. Không dùng M2 synthetic thay cho handoff dữ liệu thật. |
+
+[README Wave 2 tại commit đã đối chiếu](https://github.com/hphuc032/Wifi-AI-Secure/blob/efa1671fdcce3775100fed3fb7992b0ea1e7485a/src/data/awid3_csv_derived/README.md) chỉ dẫn lấy thứ tự từ `manifest.spec.raw` (9), `manifest.spec.prepared` (71) và `manifest.classes` (14, Normal ở index 0). Đây là baseline DATA thử nghiệm. Khi nhận gói, kiểm manifest và digest thực tế. Không suy ra positive class hay thứ tự cột xác suất của model từ index này.
+
+**Đánh giá thăm dò chỉ dùng Train/Validation. Không có Test trong phạm vi này.** Chỉ fit trên Train khi được phép, giữ Validation riêng để đánh giá. Việc công bố Wave 2 không cấp phép temporal split hoặc train dữ liệu thật. Sequence vẫn chờ bằng chứng và quyết định của owner.
+
+### Hai đường tiếp nhận
+
+- **Synthetic M2** — Có thể kiểm hồ sơ riêng từng model khi nhận file và SHA-256 qua kênh độc lập. Xác minh format, task, model_name, model_version, fingerprint, state synthetic và oracle theo [checklist](APP_MODEL_HANDOFF_CHECKLIST.md). Binary và multiclass có thể khác class_order và shape xác suất. Nếu xác nhận đủ 257 hàng tương ứng trong từng gói, chạy cả Raw và Prepared theo 256 + 1. So từng hàng, đặc biệt index 255 và 256. Không tạo thêm vector nếu thiếu.
+- **Dữ liệu thật** — Các điều kiện bên dưới áp dụng độc lập với kết quả synthetic. Cần sequence, phê duyệt split và quyền train riêng trước khi tạo bằng chứng thực. Không đổi nhãn state synthetic thành TRAIN_ONLY.
 
 Đối chiếu chỉ đọc tại ref cục bộ `origin/feature/data-awid3-csv-derived-wave1`, SHA `7f7490755501da74723f563fae698a9c6d462de9`, thư mục `docs/data/awid3_csv_derived_v0_1_0/`. Hai tệp `AWID3_RAW_FEATURE_CONTRACT_V1.json` và `AWID3_MODEL_FEATURE_CONTRACT_V1.json` có trạng thái DRAFT, phiên bản 1.0.0-draft.1. Bản nháp tách header nguồn 254 trường khỏi chín đầu vào đề xuất. Thứ tự Prepared trong nháp gồm hai trường đầu, 64 cột fc_pair_00…63 và năm cờ, dtype float64. Đây là căn cứ để thiết kế kiểm thử thay đổi chiều. Không hardcode các tên, công thức hoặc dtype này làm contract Wave 2. `SPLIT_STRATEGY_PROPOSAL.md` là đề xuất, không phải manifest partition đã duyệt.
 
@@ -26,7 +42,7 @@ Theo trạng thái do nhóm cung cấp, DATA Wave 2 đã được review kỹ th
 | [Streamlit](../../src/app/main.py), [metrics](../../src/app/dashboard_metrics.py), [history](../../src/app/history.py), [alerts](../../src/app/alerts.py), [event table](../../src/app/event_table.py) | Trang persisted đọc summary và events, hiển thị theo source và details. | Giữ navigation và MOCK/DEMO. Source do người gọi khai không chứng minh provenance. Không tính tổng DB từ một trang, không coi alert là tấn công đã xác nhận. |
 | [ZIP adapter](../../tests/api/ai_handoff.py), [gate PR #36](../../scripts/Verify-AppAiHandoff.ps1) | Digest cố định, 14 entry, hai CSV 1024 × 16, probe và oracle theo gói cũ. | Gate hiện tại chỉ dùng regression legacy. Cần gate CSV-derived riêng sau review, không thay pin cũ hay tự chấp nhận schema theo nội dung ZIP. |
 
-## Thứ tự mở khóa và thiết kế đề xuất
+## Điều kiện cho dữ liệu thật và thiết kế APP đề xuất
 
 1. **DATA** cung cấp bằng chứng sequence, liên hệ nguồn và quy tắc thứ tự, xử lý trùng thời gian, khoảng trống, overlap và biên shard. Owner phê duyệt temporal split trước khi tạo partition. Không suy thời gian từ filename, index hoặc thứ tự đọc. Nếu chưa đủ, dừng ở kiểm tra tài liệu.
 2. **DATA + AI** chốt Raw Contract, Model Feature Contract và label mapping, xác nhận giới hạn leakage. Sau phê duyệt split, DATA bàn giao state TRAIN_ONLY gắn Train fingerprint. Không fit từ Validation, Test hoặc CSV upload. TRAIN_ONLY mô tả nguồn fit, execution_mode vẫn EXPERIMENTAL.

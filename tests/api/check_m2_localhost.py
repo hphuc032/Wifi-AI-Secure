@@ -43,11 +43,14 @@ def server(args, env, url):
         child.wait(timeout=10)
 
 
-def test_blocked_restart(tmp_path):
+def test_blocked_restart(tmp_path, monkeypatch):
+    from streamlit.testing.v1 import AppTest
     token = secrets.token_hex(32)
     database = tmp_path / "smoke.db"
     api_port = free_port()
     api = f"http://{HOST}:{api_port}"
+    monkeypatch.setenv("WIFI_AI_API_BASE_URL", api)
+    monkeypatch.setenv("NO_PROXY", HOST)
     headers = {"Content-Type": "text/csv", "Idempotency-Key": secrets.token_hex(16),
                "X-Replay-Manifest": "{}"}
     for task in ("binary", "multiclass"):
@@ -65,9 +68,17 @@ def test_blocked_restart(tmp_path):
                     url = "/experimental/replays"
                     assert client.post(url, headers=headers, content=b"x").status_code == 401
                     auth = headers | {"Authorization": f"Bearer {token}"}
+                    assert client.post(url, headers=auth, content=b"x" * (2**20 + 1)).status_code == 413
                     for _ in range(2):
                         assert client.post(url, headers=auth, content=b"x").status_code == 503
                     assert client.get("/dashboard/event-summary").json()["total_events"] == 0
+                script = Path(__file__).resolve().parents[2] / "src/app/main.py"
+                ui = AppTest.from_file(str(script), default_timeout=15).run()
+                assert not ui.exception and not ui.error
+                assert {m.label: m.value for m in ui.metric}["Total Events"] == "0"
+                for page in ("Detection History", "Alert Management"):
+                    ui.sidebar.radio[0].set_value(page).run()
+                    assert not ui.exception and not ui.error and not ui.dataframe
         with closing(sqlite3.connect(database)) as db:
             assert db.execute("SELECT COUNT(*) FROM detection_events").fetchone() == (0,)
             assert db.execute("SELECT COUNT(*) FROM replay_runs").fetchone() == (0,)

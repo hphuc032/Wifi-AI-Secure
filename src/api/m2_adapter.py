@@ -1,7 +1,6 @@
-"""M2 synthetic profile. No native model loader or externally trusted pins yet."""
+"""M2 synthetic qualification only. No approved serving profile."""
 from dataclasses import dataclass
 from hmac import compare_digest
-from hashlib import sha256
 from types import MappingProxyType
 from pathlib import Path
 from typing import Never
@@ -11,10 +10,14 @@ import numpy as np
 
 from src.api.m2_preflight import (
     CLASSES, RAW, PREPARED, M2Profile, inspect_files, validate_metadata,
-    validate_reference, validate_reference_arrays, transform, require, read_file,
+    validate_reference, validate_reference_arrays, transform, require, inspect_snapshot,
 )
 
-OWNER_PINS = MappingProxyType({})
+# Independent AI Owner confirmation relayed by the APP owner for APP-FINAL-05.
+OWNER_PINS = MappingProxyType({
+    "binary": "28d4898f34928d67dc6cad2547fd6d3d3d6dbcef3b487879963a392fbb857b50",
+    "multiclass": "2d34bef0193001c301b2fa3b5daa5eae21dad57cad0584f816b61472998d6bcd",
+})
 
 
 @dataclass(frozen=True)
@@ -45,21 +48,60 @@ class M2RuntimeConfig:
     task: str
 
     def load(self) -> Never:
+        self.qualify()
+        raise PermissionError("M2_REPLAY_CONTRACT_UNAPPROVED")
+
+    def qualify(self) -> dict[str, float]:
+        """Run only with a reviewed task pin. Never return a native handle."""
         require(self.task in CLASSES, "unsupported M2 task")
-        # The trust store is intentionally empty. Never source a pin from the
-        # package, request, offline profile or local regression expectations.
+        # Never source a pin from the package, request or regression expectations.
         pin = OWNER_PINS.get(self.task)
         if not pin:
             raise PermissionError("M2_ARTIFACT_UNVERIFIED")
         directory = self.root / f"xgb-{self.task}"
-        measured = sha256(read_file(directory / "manifest.json")).hexdigest()
-        compare_identity(pin, measured, "MANIFEST")
         profile = M2Profile(directory, self.task, pin)
-        manifest, state, ref = inspect_files(profile)
+        manifest, state, ref, payload = inspect_snapshot(profile)
         validate_metadata(self.task, manifest, state)
-        validate_reference(manifest, state, ref)
-        # No AI verifier available to measure the loaded serving instance.
-        raise PermissionError("M2_VERIFIER_UNAVAILABLE")
+        raw, prepared = validate_reference_arrays(manifest, ref)
+        projected = np.vstack([transform(raw[i:i + 256], state) for i in range(0, len(raw), 256)])
+        require(np.array_equal(projected, prepared), "prepared parity")
+
+        # AI csv_handoff.verify_package at be2d1e6. Only verified snapshot bytes
+        # reach the native loader, never a freshly reopened filesystem path.
+        from xgboost import XGBClassifier
+        from src.models.verified_replay_bundle import loaded_model_sha256
+        from src.models.xgboost_classifier import XGBoost, XGBoostConfig
+
+        ctx = manifest["context"]
+        config = XGBoostConfig(**ctx["parameters"])
+        order = tuple(manifest["class_order"])
+        model = XGBoost(tuple(PREPARED), order, config)
+        backend = XGBClassifier(**ctx["parameters"], random_state=ctx["seed"], device="cpu")
+        backend.load_model(bytearray(payload))
+        require(backend.n_features_in_ == len(PREPARED)
+                and tuple(backend.classes_) == tuple(range(len(order))), "backend schema")
+        model._model, model.fitted_seed = backend, ctx["seed"]
+
+        def verify():
+            compare_identity(manifest["model_artifact_sha256"], loaded_model_sha256(model),
+                             "FINGERPRINT")
+
+        verify()
+        deltas = {}
+        for mode, matrix in (("raw", projected), ("prepared", prepared)):
+            for size in (1, 255, 256, 257):
+                outputs = []
+                for start in range(0, size, 256):
+                    rows = matrix[start:min(start + 256, size)].tolist()
+                    verify()
+                    scores = model.predict_proba(rows)
+                    labels = model.predict(rows)
+                    verify()
+                    outputs.extend(M2Prediction(self.task, manifest["model_name"],
+                                                manifest["model_version"], order, label, tuple(row))
+                                   for label, row in zip(labels, scores, strict=True))
+                deltas[f"{mode}/{size}"] = _compare(manifest, ref, outputs, size)
+        return deltas
 
 
 def offline_batches(profile: M2Profile, mode: str, names: tuple[str, ...]):
@@ -83,9 +125,15 @@ def check_outputs(profile: M2Profile, outputs: tuple[M2Prediction, ...]) -> None
     manifest, state, ref = inspect_files(profile)
     validate_metadata(profile.task, manifest, state)
     validate_reference(manifest, state, ref)
-    require(len(outputs) == len(ref["predictions"]), "prediction count")
-    for output, label, vector in zip(outputs, ref["predictions"], ref["probabilities"], strict=True):
-        require(output.task == profile.task and output.model_name == manifest["model_name"]
+    _compare(manifest, ref, outputs, len(ref["predictions"]))
+
+
+def _compare(manifest, ref, outputs, count):
+    require(len(outputs) == count, "prediction count")
+    delta = 0.0
+    for output, label, vector in zip(outputs, ref["predictions"][:count],
+                                     ref["probabilities"][:count], strict=True):
+        require(output.task == manifest["context"]["task"] and output.model_name == manifest["model_name"]
                 and output.model_version == manifest["model_version"]
                 and output.class_order == tuple(manifest["class_order"])
                 and output.confidence is None and output.label == label, "prediction metadata")
@@ -93,3 +141,5 @@ def check_outputs(profile: M2Profile, outputs: tuple[M2Prediction, ...]) -> None
         require(values.shape == (len(vector),) and values.dtype.kind == "f"
                 and np.all((values >= 0) & (values <= 1))
                 and np.allclose(values, vector, atol=1e-7, rtol=0), "probability parity")
+        delta = max(delta, float(np.abs(values - vector).max()))
+    return delta

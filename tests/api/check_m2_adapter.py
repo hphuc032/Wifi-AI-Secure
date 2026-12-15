@@ -1,4 +1,4 @@
-"""External M2 inventory required. Never authorize the local regression digests."""
+"""External M2 inventory required. Only server-owned pins authorize native loading."""
 from contextlib import closing
 from dataclasses import replace
 import secrets
@@ -66,8 +66,9 @@ def test_identity(profile):
 
 
 def test_disabled_restart_and_retry(profile, tmp_path, monkeypatch):
+    monkeypatch.setattr(adapter, "OWNER_PINS", {})
     config = adapter.M2RuntimeConfig(profile.directory.parent, profile.task)
-    monkeypatch.setattr(adapter, "read_file", lambda *_: pytest.fail("read before trust"))
+    monkeypatch.setattr(adapter, "inspect_snapshot", lambda *_: pytest.fail("read before trust"))
     with pytest.raises(PermissionError, match="M2_ARTIFACT_UNVERIFIED"):
         config.load()
     db = tmp_path / "offline.sqlite"
@@ -90,3 +91,44 @@ def test_disabled_restart_and_retry(profile, tmp_path, monkeypatch):
             assert connection.execute("SELECT COUNT(*) FROM detection_events").fetchone() == (0,)
             assert connection.execute("SELECT COUNT(*) FROM replay_runs").fetchone() == (0,)
     db.unlink()
+
+
+def test_owner_pinned_native_parity(profile):
+    result = adapter.M2RuntimeConfig(profile.directory.parent, profile.task).qualify()
+    assert set(result) == {f"{mode}/{n}" for mode in ("raw", "prepared") for n in (1, 255, 256, 257)}
+    assert max(result.values()) <= 1e-7
+    print(profile.task, result)
+
+
+@pytest.mark.parametrize("field,value", [
+    ("source", "AWID3"), ("evaluation", "EXPLORATORY"),
+    ("capture_independent", False), ("approval_sha256", "a" * 64),
+])
+def test_future_real_context_never_inherits_synthetic_approval(profile, field, value):
+    manifest, state, _ = adapter.inspect_files(profile)
+    manifest["context"][field] = value
+    with pytest.raises(ValueError, match="unsupported provenance"):
+        adapter.validate_metadata(profile.task, manifest, state)
+
+
+def test_consistent_but_unknown_mapping(profile):
+    manifest, state, _ = adapter.inspect_files(profile)
+    for mapping in (manifest["mapping"], state["spec"]["hashes"]):
+        mapping["LABEL_POLICY_V1"] = "f" * 64
+    with pytest.raises(ValueError, match="identity"):
+        adapter.validate_metadata(profile.task, manifest, state)
+
+
+def test_wrong_external_pin_stops_before_deserialization(profile, monkeypatch):
+    monkeypatch.setattr(adapter, "OWNER_PINS", {profile.task: "0" * 64})
+    config = adapter.M2RuntimeConfig(profile.directory.parent, profile.task)
+    with pytest.raises(ValueError, match="manifest digest"):
+        config.qualify()
+
+
+def test_modified_manifest(profile, tmp_path):
+    from dataclasses import replace
+
+    (tmp_path / "manifest.json").write_bytes((profile.directory / "manifest.json").read_bytes() + b" ")
+    with pytest.raises(ValueError, match="manifest digest"):
+        adapter.inspect_snapshot(replace(profile, directory=tmp_path))

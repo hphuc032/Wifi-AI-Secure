@@ -16,6 +16,12 @@ PREPARED = RAW[:2] + [f"fc_pair_{i:02}" for i in range(64)] + RAW[4:]
 MULTI = "Normal (Re)Assoc Botnet Deauth Disas Evil_Twin Kr00k Krack Malware RogueAP SQL_Injection SSDP SSH Website_spoofing".split()
 CLASSES = {"binary": ["Normal", "Attack"], "multiclass": MULTI}
 FILES = {"model.ubj", "state.json", "reference.json"}
+# DATA source.py at efa1671. These identify contracts, never model publishers.
+DATA_CONTRACTS = {
+    "AWID3_MODEL_FEATURE_CONTRACT_V1": "f64910d97abb1696aa540b0b25f253d1fbc8209846d002c615f4bd5ebe3c6e90",
+    "AWID3_RAW_FEATURE_CONTRACT_V1": "0930209c412d0bf994e397f1de9d718fe02809f07d9dc7506bee704aa81c353c",
+    "LABEL_POLICY_V1": "78bec413416b2e107ab2d74678f4a3a6a5f4b5df11f5b9010a2bd5e9e743d78c",
+}
 LIMITS = {"manifest.json": 16384, "SHA256SUMS": 2048, "model.ubj": 1048576,
           "report.json": 32768, "reference.json": 262144, "state.json": 16384}
 
@@ -60,6 +66,10 @@ def unique(pairs):
 
 
 def inspect_files(profile):
+    return inspect_snapshot(profile)[:3]
+
+
+def inspect_snapshot(profile):
     root = profile.directory
     observed = profile.observed_manifest_sha256
     require(profile.task in CLASSES and isinstance(observed, str) and re.fullmatch("[a-f0-9]{64}", observed),
@@ -85,14 +95,16 @@ def inspect_files(profile):
             require(digest == m["files"][name], "manifest checksum")
         if name in ("state.json", "reference.json"):
             docs[name] = json.loads(data, object_pairs_hook=unique)
-    return m, docs["state.json"], docs["reference.json"]
+        elif name == "model.ubj":
+            payload = data
+    require(payload.startswith(b"{L" + (7).to_bytes(8, "big") + b"learner{"), "UBJ identity")
+    return m, docs["state.json"], docs["reference.json"], payload
 
 
 def validate_metadata(task, m, state):
     ctx, spec = m["context"], state["spec"]
     require(task in CLASSES and set(m["files"]) == FILES
-            and set(m["mapping"]) == {"AWID3_MODEL_FEATURE_CONTRACT_V1",
-                                      "AWID3_RAW_FEATURE_CONTRACT_V1", "LABEL_POLICY_V1"}
+            and m["mapping"] == DATA_CONTRACTS
             and all(isinstance(d, str) and re.fullmatch("[a-f0-9]{64}", d)
                     for d in (*m["mapping"].values(), *m["files"].values(),
                               ctx["dataset"], ctx["split"], ctx["train_sha256"],
@@ -103,6 +115,9 @@ def validate_metadata(task, m, state):
             and ctx["task"] == task and ctx["ablate"] is False
             and m["source"] == state["source"] == "SYNTHETIC"
             and m["execution_mode"] == "EXPERIMENTAL", "profile")
+    require(ctx.get("source", "SYNTHETIC") == "SYNTHETIC"
+            and "evaluation" not in ctx and "capture_independent" not in ctx
+            and "approval_sha256" not in ctx, "unsupported provenance")
     require(m["artifact_file_sha256"] == m["files"]["model.ubj"]
             and ctx["state_sha256"] == m["files"]["state.json"], "identity")
     require(ctx["data_commit"] == "efa1671fdcce3775100fed3fb7992b0ea1e7485a"

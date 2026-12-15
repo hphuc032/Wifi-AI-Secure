@@ -101,19 +101,30 @@ def test_corrupt_export_never_enables_replay(handoff, tmp_path):
 
 
 def test_replay_vectors_and_pinned_retry(handoff, tmp_path, monkeypatch):
+    verify_replay(handoff, tmp_path, monkeypatch)
+
+
+def verify_replay(handoff, tmp_path, monkeypatch):
     config, pin, ref, kind = handoff
     raw = np.asarray(ref["raw_input"], dtype=np.float64)
     assert raw.shape == (len(raw), 16) and np.isfinite(raw).all()
     fixture_bundle = config.load().bundle
     if kind == "reference":
         assert json.loads(json.dumps(fixture_bundle.preprocessing_metadata)) == ref["preprocessing_metadata"]
-    prepared = fixture_bundle.transform_raw(raw, feature_names=pin.feature_order).matrix
+    if kind == "zip":
+        prepared = ref["prepared"]
+    else:
+        prepared = fixture_bundle.transform_raw(raw, feature_names=pin.feature_order).matrix
     transform, predict = DataPreprocessor.transform, XGBoost.predict_proba
     transforms, vectors = [], []
 
     def track_transform(self, *args, **kwargs):
+        result = transform(self, *args, **kwargs)
+        if kind == "zip":
+            start = len(transforms) * 256
+            np.testing.assert_array_equal(result.matrix, prepared[start:start + 256])
         transforms.append(1)
-        return transform(self, *args, **kwargs)
+        return result
 
     def track_scores(self, features):
         assert tuple(self.class_order) == pin.class_order
@@ -156,13 +167,16 @@ def test_replay_vectors_and_pinned_retry(handoff, tmp_path, monkeypatch):
                     pin.identity.model_name, pin.identity.model_version
                 )
                 assert prediction.items() <= event.items()
+                assert event["source"] == "synthetic"
                 assert event["confidence"] is None
                 assert event["details"]["replay"] == dict(
                     replay_id=KEY, row_index=i, input_mode=mode, execution_mode="EXPERIMENTAL"
                 )
             if mode == "raw":
                 raw_vectors = tuple(vectors)
-            if kind == "reference":
+            if kind in ("reference", "zip"):
+                print(mode, len(rows), "max delta",
+                      np.max(np.abs(np.asarray(vectors) - ref["expected_probabilities"])))
                 check_vectors(vectors, ref["expected_probabilities"], pin.class_order,
                               ref["expected_predictions"])
             if mode == "prepared":

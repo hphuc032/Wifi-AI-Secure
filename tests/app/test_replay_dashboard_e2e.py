@@ -2,6 +2,7 @@
 from contextlib import closing
 from dataclasses import asdict
 import json
+import os
 from pathlib import Path
 import runpy
 import sqlite3
@@ -103,8 +104,13 @@ def check_views(client, events, monkeypatch):
 def test_verified_replay_to_dashboard(mode, tmp_path, monkeypatch):
     with TemporaryDirectory(dir=tmp_path) as scratch:
         directory = Path(scratch)
-        build = runpy.run_path(str(ROOT / "tests/models/fixtures/app12_model_artifact.py"))
-        artifact, manifest, mapping, state, raw, reference = build["build_fixture"](directory)
+        if "APP_AI_ZIP" in os.environ:
+            adapter = runpy.run_path(str(ROOT / "tests/api/ai_handoff.py"))
+            files = adapter["prefitted_files"](os.environ["APP_AI_ZIP"], directory)
+        else:
+            build = runpy.run_path(str(ROOT / "tests/models/fixtures/app12_model_artifact.py"))
+            files = build["build_fixture"](directory)
+        artifact, manifest, mapping, state, raw, reference = files
         metadata = json.loads(manifest.read_text(encoding="utf-8"))
         # Use pre-export predictions as the oracle. No AWID3 severity assumptions.
         flagged = reference[0]["predicted_label"]

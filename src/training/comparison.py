@@ -59,7 +59,7 @@ def benchmark_classifier(model, rows, *, batch_size=256, repeats=5):
 
 def compare_validation(*, config, train, validation, normal_label, git_sha,
                        train_ids, validation_ids, fixture_version, target_fpr, min_normal_support,
-                       benchmark_repeats=None):
+                       benchmark_repeats=None, on_evaluated=None):
     """Use supplied transformed splits. Test data is outside this interface."""
     validate_git_sha(git_sha)
     classes = config.class_order
@@ -126,6 +126,8 @@ def compare_validation(*, config, train, validation, normal_label, git_sha,
             "decision_policy": "canonical_argmax_then_non_normal",
             "score_semantics": "sum_of_non_normal_probability_columns_uncalibrated",
         }
+        if on_evaluated is not None:
+            on_evaluated(name, model, predictions)
     _, anomaly = train_isolation_forest(
         config=config, train=train, validation=validation, normal_label=normal_label,
         target_fpr=target_fpr, min_normal_support=min_normal_support, git_sha=git_sha,

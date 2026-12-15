@@ -116,6 +116,12 @@ def create_app(
         lifespan=lifespan,
     )
     application.state.event_repository = repository
+    if getattr(experimental_replay_runtime, "loopback_only", False):
+        @application.middleware("http")
+        async def restrict_m2(request: Request, call_next):
+            if not request.client or request.client.host not in ("127.0.0.1", "::1"):
+                return JSONResponse({"detail": "Local demo only"}, status_code=403)
+            return await call_next(request)
     application.state.replay_repository = replay_repository
     application.state.experimental_inference = experimental_inference
     application.state.replay_execution = None

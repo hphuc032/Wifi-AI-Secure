@@ -1,9 +1,8 @@
-"""M2 synthetic qualification only. No approved serving profile."""
+"""Native M2 qualification. Only LocalM2Config opts into loopback replay."""
 from dataclasses import dataclass
 from hmac import compare_digest
 from types import MappingProxyType
 from pathlib import Path
-from typing import Never
 import re
 
 import numpy as np
@@ -42,17 +41,20 @@ def compare_identity(expected: str, measured: str, kind: str) -> None:
 
 @dataclass(frozen=True)
 class M2RuntimeConfig:
-    """Server selection only. No override for the missing owner trust decision."""
+    """Qualification-only configuration. No request-supplied identity overrides."""
 
     root: Path
     task: str
 
-    def load(self) -> Never:
+    def load(self):
         self.qualify()
-        raise PermissionError("M2_REPLAY_CONTRACT_UNAPPROVED")
+        raise PermissionError("M2_LOCAL_PROFILE_REQUIRED")
 
     def qualify(self) -> dict[str, float]:
         """Run only with a reviewed task pin. Never return a native handle."""
+        return self._validated()[0]
+
+    def _validated(self):
         require(self.task in CLASSES, "unsupported M2 task")
         # Never source a pin from the package, request or regression expectations.
         pin = OWNER_PINS.get(self.task)
@@ -101,7 +103,7 @@ class M2RuntimeConfig:
                                                 manifest["model_version"], order, label, tuple(row))
                                    for label, row in zip(labels, scores, strict=True))
                 deltas[f"{mode}/{size}"] = _compare(manifest, ref, outputs, size)
-        return deltas
+        return deltas, profile, model, manifest, state, ref
 
 
 def offline_batches(profile: M2Profile, mode: str, names: tuple[str, ...]):

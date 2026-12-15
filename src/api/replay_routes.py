@@ -95,7 +95,7 @@ def _identity_error() -> HTTPException:
 
 
 def _verified(projection, manifest: ReplayManifest) -> VerifiedReplayProvenance:
-    verified = VerifiedReplayProvenance.model_validate(projection)
+    verified = getattr(type(manifest), "provenance_type", VerifiedReplayProvenance).model_validate(projection)
     if any(getattr(manifest, key) != value for key, value in verified.model_dump().items()):
         raise ValueError("Manifest mismatch")
     return verified
@@ -147,11 +147,11 @@ def _repository(request: Request) -> ReplayRepository:
     return request.app.state.replay_repository
 
 
-def _manifest_from_header(value: str) -> ReplayManifest:
+def _manifest_from_header(value: str, schema=ReplayManifest) -> ReplayManifest:
     if len(value.encode("utf-8")) > MAX_MANIFEST_HEADER_BYTES:
         raise HTTPException(413, "Replay manifest too large")
     try:
-        return ReplayManifest.model_validate_json(value)
+        return schema.model_validate_json(value)
     except (ValidationError, ValueError, UnicodeError):
         raise HTTPException(422, "Invalid replay manifest") from None
 
@@ -170,7 +170,7 @@ def _validate_complete_csv(payload: bytes, manifest: ReplayManifest) -> int:
     rows = 0
     try:
         for batch in iter_validated_csv_batches(
-            BytesIO(payload), _csv_schema(manifest), limits=CsvLimits()
+            BytesIO(payload), _csv_schema(manifest), limits=getattr(type(manifest), "limits", CsvLimits())
         ):
             rows += len(batch)
     except CsvValidationError as error:
@@ -204,7 +204,7 @@ def _extract_rows(
     row_index = 0
     try:
         for batch in iter_validated_csv_batches(
-            BytesIO(payload), _csv_schema(manifest), limits=CsvLimits()
+            BytesIO(payload), _csv_schema(manifest), limits=getattr(type(manifest), "limits", CsvLimits())
         ):
             for row in batch:
                 if start_row <= row_index < stop_row:
@@ -238,6 +238,9 @@ def _event_for_row(
             "execution_mode": "EXPERIMENTAL",
         }
     }
+    if type(manifest) is not ReplayManifest and manifest.feature_schema_version == "m2-xgb/v1":
+        values["details"]["model_artifact_sha256"] = manifest.model_artifact_sha256
+        values["details"]["preprocessing_state_sha256"] = manifest.preprocessing_state_sha256
     normalized = CreateDetectionEvent.model_validate(values)
     if (normalized.model_name, normalized.model_version) != (
         manifest.model_name, manifest.model_version
@@ -258,7 +261,7 @@ def create_experimental_replay(
     ],
 ) -> ReplayCreated:
     execution = _execution(request)
-    manifest = _manifest_from_header(manifest_header)
+    manifest = _manifest_from_header(manifest_header, getattr(execution, "manifest_type", ReplayManifest))
     total_rows = _validate_complete_csv(csv_payload, manifest)
 
     try:
@@ -266,6 +269,8 @@ def create_experimental_replay(
         if pin["execution_mode"] != "EXPERIMENTAL":
             raise IdentityMismatch
         verified = _verified(projection, manifest)
+        if hasattr(execution, "verify_csv"):
+            execution.verify_csv(manifest, csv_payload, total_rows)
     except IdentityMismatch:
         raise _identity_error() from None
     except Exception:
@@ -336,7 +341,7 @@ def replay_experimental_batch(
         provenance = run["provenance"]
         pin = provenance["bundle_identity"]
         expected = execution.restore(pin)
-        manifest = ReplayManifest.model_validate(provenance["manifest"])
+        manifest = getattr(execution, "manifest_type", ReplayManifest).model_validate(provenance["manifest"])
         verified = _verified(expected.app_provenance(), manifest)
         if (provenance["verified"] != verified.model_dump()
                 or provenance["execution_mode"] != pin["execution_mode"]
@@ -367,6 +372,11 @@ def replay_experimental_batch(
         csv_payload = repository.get_payload(replay_id)
         if hashlib.sha256(csv_payload).hexdigest() != run["csv_sha256"]:
             raise HTTPException(409, "Staged replay checksum mismatch")
+        if hasattr(execution, "verify_csv"):
+            try:
+                execution.verify_csv(manifest, csv_payload, int(run["total_rows"]))
+            except ValueError:
+                raise _identity_error() from None
         rows, hashes = _extract_rows(
             csv_payload, manifest, payload.start_row, payload.row_count
         )

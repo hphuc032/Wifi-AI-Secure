@@ -167,3 +167,41 @@ Trước và sau restart, đếm SQLite 2048 dòng, 2048 ID khác nhau, 2048 map
 | pip check và git -c safe.directory=C:/Wifi-AI-Security/Wifi-AI-Secure diff --check | PASS | 0 |
 
 Các loại trừ và nguyên nhân giữ nguyên như mục 4–5. SHA-256 của ZIP gốc sau kiểm thử trùng digest mục 1. Không thay đổi quyết định G2/G3/G4/G5 hoặc phạm vi EXPERIMENTAL.
+
+## 7. APP-AI-COMPAT-03 — Xử lý review P3 của PR #36
+
+Ngày 15/12/2026, HEAD và remote-tracking branch cùng ở `70d67dcaff506dc383950d71e1abc6b18bd354d0`, working tree sạch trước sửa. Kết quả mục này áp dụng cho HEAD đó cộng thay đổi chưa commit. Các mục trước là bằng chứng lịch sử.
+
+| Finding | Contract đã đối chiếu | Xử lý và bằng chứng |
+|---|---|---|
+| P3-1 — metadata của oracle | [AI runtime](../../tests/models/check_xgboost_runtime.py) yêu cầu baseline_versions đúng bằng {"torch":"2.8.0+cpu","skops":"0.13.0"} trong reference.json. [Fixture nguồn](../../tests/models/fixtures/app12_model_artifact.py) lưu model_version trên từng prediction. | Đã sửa. Kiểm metadata trước ReplayRuntimeConfig.load. So ba digest với manifest ở reference cũ. Kiểm từng model_name, model_version và nhãn thuộc class_order trên cả expected_predictions và records. Phiên bản baseline mô tả môi trường nguồn, không yêu cầu cài Torch/Skops ở APP. |
+| P3-2 — định dạng và nguồn Prepared | ZIP thực có references.json và prepared.csv, không khai báo baseline_versions hoặc version của adapter. Model version của manifest là synthetic-14-v1. | Đã xác nhận đường đọc Prepared có sẵn tại HEAD này. Thêm policy APP `app-xgboost-synthetic-zip/v1` trên receive, từ chối version khác trước khi mở file. Không thêm field cho ZIP. Giữ nguyên pin SHA-256, 14 tên và các trần mục 1. |
+
+Trong target ZIP, [adapter](../../tests/api/ai_handoff.py) đọc prepared.csv đã kiểm digest. [Harness](../../tests/api/check_ai_compatibility.py) so từng lô Raw sau transform với các hàng CSV cùng ordinal bằng assert_array_equal, rồi đưa chính ma trận CSV qua đường Prepared. Không tạo lại nhãn hay vector. Kết quả cả hai mode ở 255, 256, 257 và 1024 hàng có max absolute error 0.0 so với references.json.
+
+[Test metadata](../../tests/api/check_ai_metadata.py) gồm 1 control schema và 18 ca âm: 7 baseline thiếu/sai cấu trúc hoặc giá trị, 5 lỗi version/name/label từng hàng, 3 digest mâu thuẫn, 2 lỗi version tại hàng cuối ZIP và 1 version adapter không hỗ trợ. Fixture schema tạm sao chép ba hàng oracle đã xác minh. Ca ZIP âm chỉ thay bản sao record trong RAM và gọi validator, không sửa archive hay thay pin. Tất cả 19 ca kiểm runtime loader, decoder và predict_proba không được gọi. Đây chưa phải nghiệm thu chéo phiên bản trên bộ prefitted cũ.
+
+```powershell
+$env:APP_AI_ZIP = Join-Path $HOME 'Downloads/ai-xgboost-synthetic-app-handoff.zip'
+$py = '.\.venv-xgb\Scripts\python.exe'
+& $py -m pytest tests/api/check_ai_metadata.py tests/api/check_ai_zip_security.py -q -s --tb=short
+& $py -m pytest tests/api/check_ai_zip.py -q -s --tb=short
+& $py -m pytest tests/app/test_replay_dashboard_e2e.py tests/app/test_inference_dashboard_e2e.py -q --tb=short
+& $py -m pytest tests --ignore=tests/api/test_replay_runtime.py -q -rs --tb=short
+& $py -m pip check
+Get-Content ../APP-AI-COMPAT-02-evidence/runtime.py -Raw | & $py -
+git diff --check
+```
+
+Python 3.11.9, các lệnh đều trả mã thoát 0.
+
+| Lượt P3 | Kết quả |
+|---|---|
+| Metadata + ZIP security | 19 + 20 passed |
+| ZIP compatibility | 18 passed |
+| Dashboard E2E | 3 passed |
+| Regression áp dụng | 680 passed, 3 skipped |
+| Runtime XGBoost riêng | 4 passed |
+| pip check và git diff --check | PASS |
+
+Hai cảnh báo deprecation mỗi lượt pytest. Ba skip DATA và các giới hạn ở mục 4–5 vẫn giữ nguyên, gồm cả phụ thuộc script runtime.py ngoài Git. Không chạy lại browser trong lượt P3. Chỉ nghiệm thu SYNTHETIC / EXPERIMENTAL. G2/G3/G4 BLOCKED, G5 NOT APPROVED, official inference DISABLED.

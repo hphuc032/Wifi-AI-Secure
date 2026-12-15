@@ -15,6 +15,8 @@ from src.models.model_artifact import TrustedModelManifest
 
 
 ZIP_SHA256 = "3684c269cc2ca5c348b5b20a2b409518aa098713dd1102a9c735473fa981b0bb"
+# Receiver policy only. The pinned archive does not declare an adapter version.
+ZIP_FORMAT = "app-xgboost-synthetic-zip/v1"
 CHUNK = 64 * 1024
 MAX_ZIP = MAX_ENTRY = 1024 * 1024
 MAX_TOTAL = 3 * 1024 * 1024
@@ -88,7 +90,23 @@ def _read_entries(z):
     return files, sums
 
 
-def receive(archive: Path, directory: Path):
+def validate_predictions(records, model_name, model_version, class_order):
+    if not isinstance(model_version, str) or not model_version.strip():
+        raise ValueError("Missing manifest model_version")
+    if not isinstance(records, list) or not records:
+        raise ValueError("Missing reference records")
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            raise ValueError(f"Invalid reference record {index}")
+        if record.get("model_version") != model_version:
+            raise ValueError(f"Reference model_version mismatch at row {index}")
+        if record.get("model_name") != model_name or record.get("predicted_label") not in class_order:
+            raise ValueError(f"Reference identity or label mismatch at row {index}")
+
+
+def receive(archive: Path, directory: Path, *, adapter_format=ZIP_FORMAT):
+    if adapter_format != ZIP_FORMAT:
+        raise ValueError("Unsupported handoff adapter format")
     if not __debug__:
         raise RuntimeError("Verification requires assertions")
     with _snapshot(archive) as snapshot, ZipFile(snapshot) as z:
@@ -117,6 +135,9 @@ def receive(archive: Path, directory: Path):
     ref, probe = read("references"), read("probe")
     order = [mapping["class_names"][str(i)] for i in range(14)]
     assert ref["class_order"] == manifest["class_order"] == identity["classes"] == order
+    validate_predictions(ref["records"], manifest["model_name"], manifest.get("model_version"), order)
+    validate_predictions(probe["expected_predictions"], manifest["model_name"],
+                         manifest.get("model_version"), order)
     assert ref["source"] == "synthetic" and ref["execution_mode"] == "EXPERIMENTAL"
     assert probe["feature_order"] == ref["feature_order"] == names
     assert len(ref["records"]) == 1024

@@ -12,6 +12,7 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
+from ai_handoff import validate_predictions
 from src.alerts.rules import AlertPolicy
 from src.api.replay_runtime import ReplayRuntimeConfig
 from src.data.preprocessing import DataPreprocessor
@@ -21,11 +22,11 @@ from src.models.xgboost_classifier import XGBoost
 from test_replay_runtime import AUTH, KEY, ROOT, RUN, application, batch, mismatch, upload
 
 
-@pytest.fixture
-def handoff(tmp_path):
+def read_prefitted_case(tmp_path):
     root = Path(os.environ["WIFI_AI_PREFITTED_FIXTURES"]) / "xgboost"
     kind = os.environ.get("APP_COMPAT_CASE", "reference")
-    assert kind in ("probe", "reference")
+    if kind not in ("probe", "reference"):
+        raise ValueError("Unsupported prefitted case")
 
     def pinned(name, variable):
         data = (root / name).read_bytes()
@@ -40,15 +41,30 @@ def handoff(tmp_path):
     ref = json.loads(pinned(f"{kind}.json", "APP_COMPAT_CASE_SHA256"))
     assert ref["feature_order"] == list(pin.feature_order)
     if kind == "reference":
+        # Source environment in tests/models/check_xgboost_runtime.py, not this venv.
+        if ref.get("baseline_versions") != {"torch": "2.8.0+cpu", "skops": "0.13.0"}:
+            raise ValueError("Invalid baseline_versions")
         assert ref["fixture_kind"] == "PREFITTED_SYNTHETIC"
         assert ref["class_order"] == list(pin.class_order)
-        assert ref["artifact_file_sha256"] == pin.artifact_file_sha256
-        assert ref["model_artifact_sha256"] == pin.identity.model_artifact_sha256
-        assert ref["preprocessing_sha256"] == pin.identity.preprocessing_state_sha256
+        for field, digest in (
+            ("artifact_file_sha256", pin.artifact_file_sha256),
+            ("model_artifact_sha256", pin.identity.model_artifact_sha256),
+            ("preprocessing_sha256", pin.identity.preprocessing_state_sha256),
+        ):
+            if ref.get(field) != digest:
+                raise ValueError(f"Reference mismatch: {field}")
         assert len(ref["expected_probabilities"]) == len(ref["raw_input"])
     else:
         assert (ref["source"], ref["execution_mode"]) == ("SYNTHETIC", "EXPERIMENTAL")
     assert len(ref["raw_input"]) == len(ref["expected_predictions"]) >= 2
+    validate_predictions(ref["expected_predictions"], pin.identity.model_name,
+                         pin.identity.model_version, pin.class_order)
+    return root, manifest, pin, ref, kind
+
+
+@pytest.fixture
+def handoff(tmp_path):
+    root, manifest, pin, ref, kind = read_prefitted_case(tmp_path)
     policy = AlertPolicy(
         model_name=pin.identity.model_name, model_version=pin.identity.model_version,
         known_labels=pin.class_order, label_rules=(), anomaly_rule=None,

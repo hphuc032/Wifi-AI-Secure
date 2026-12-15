@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "format",
+    "execution_mode",
+    "mode",
+    "status",
+    "training_authorized",
+    "publisher_authenticity",
+    "dataset",
+    "scope",
+    "snapshot",
+    "inventory_sha256",
+    "ledger_sha256",
+    "sources",
+    "spec",
+    "pins",
+    "classes",
+    "groups",
+    "counts",
+    "labels",
+    "shards",
+    "shard_rows",
+    "files"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "raw-staging/v1"
+    },
+    "execution_mode": {
+      "const": "EXPERIMENTAL"
+    },
+    "mode": {
+      "const": "RAW"
+    },
+    "status": {
+      "const": "NOT_OFFICIAL"
+    },
+    "training_authorized": {
+      "const": false
+    },
+    "publisher_authenticity": {
+      "const": "UNVERIFIED"
+    },
+    "dataset": {
+      "const": "AWID3-CSV-DERIVED-v0.1.0"
+    },
+    "scope": {
+      "enum": [
+        "SYNTHETIC",
+        "SAMPLE",
+        "INTERNAL"
+      ]
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "inventory_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "ledger_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "path",
+          "size",
+          "sha256",
+          "logical_records"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "logical_records": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "version",
+        "contract",
+        "hashes",
+        "raw",
+        "prepared",
+        "dtype",
+        "bounds",
+        "encoding",
+        "scaling"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "projection/v1"
+        },
+        "contract": {
+          "type": "string"
+        },
+        "hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "raw": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 9,
+          "maxItems": 9,
+          "uniqueItems": true
+        },
+        "prepared": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 71,
+          "maxItems": 71,
+          "uniqueItems": true
+        },
+        "dtype": {
+          "const": "<f8"
+        },
+        "bounds": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "encoding": {
+          "type": "string"
+        },
+        "scaling": {
+          "type": "string"
+        }
+      }
+    },
+    "pins": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 14,
+      "maxItems": 14,
+      "uniqueItems": true
+    },
+    "groups": {
+      "type": "object",
+      "required": [
+        "status",
+        "verified_independent_groups",
+        "proxy_count",
+        "duplicate_rows",
+        "repeated_across_sources",
+        "duplicate_features",
+        "conflicting_labels",
+        "repeated_adjacent_pairs",
+        "basis",
+        "sequence_overlap",
+        "capture_independence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "BLOCKED"
+        },
+        "verified_independent_groups": {
+          "const": 0
+        },
+        "proxy_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repeated_across_sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_features": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conflicting_labels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repeated_adjacent_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string"
+        },
+        "sequence_overlap": {
+          "type": "string"
+        },
+        "capture_independence": {
+          "const": "UNVERIFIED"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "raw",
+        "eligible",
+        "quarantined",
+        "missing",
+        "invalid",
+        "range"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quarantined": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "range": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "shards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "prefix",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "prefix": {
+            "type": "string",
+            "pattern": "^part-[0-9]{8}$"
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          }
+        }
+      }
+    },
+    "shard_rows": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    }
+  }
+}

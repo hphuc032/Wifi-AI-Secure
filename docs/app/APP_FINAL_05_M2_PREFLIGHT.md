@@ -1,5 +1,9 @@
 # APP-FINAL-05 — M2 offline preflight
 
+**Historical checkpoint.** The trust and activation status below describes the
+initial offline inspection. [Current synthetic acceptance and demo](APP_FINAL_05_M2_RUNBOOK.md)
+supersede those decisions for the two pinned localhost profiles only.
+
 Working tree based on `7bc56ea8d6beeefd89e251f96053b8ca6f0bcfe8`, Windows Python 3.11.9,
 NumPy 2.4.6, scikit-learn 1.7.2, XGBoost 3.1.3. **Activation BLOCKED**.
 The [offline checker](../../src/api/m2_preflight.py) has no route, model loader or database access.

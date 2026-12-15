@@ -28,6 +28,20 @@ class TrainingConfig:
 def train_and_validate(*, config: TrainingConfig, train: Split, validation: Split,
                        mock_factory: Callable[[], Classifier]) -> dict:
     """Validate both splits before fitting. The interface has no Test input."""
+    x_train, y_train, x_validation, y_validation, metadata = prepare_splits(
+        config=config, train=train, validation=validation
+    )
+    metadata["model_kind"] = "mock"
+    logger.info("Fitting synthetic mock with %d training rows", len(x_train))
+    model = mock_factory()
+    model.fit(x_train, y_train, seed=config.seed)
+    logger.info("Validating synthetic mock on %d rows", len(x_validation))
+    return evaluate(truth=y_validation, predictions=model.predict(x_validation),
+                    class_order=config.class_order, metadata=metadata)
+
+
+def prepare_splits(*, config: TrainingConfig, train: Split, validation: Split):
+    """Validate Train and Validation before a model is created or fitted."""
     if not isinstance(config, TrainingConfig):
         raise ValueError("config must be a TrainingConfig")
     x_train, y_train = validate_split(train, config.feature_names, config.class_order)
@@ -41,7 +55,6 @@ def train_and_validate(*, config: TrainingConfig, train: Split, validation: Spli
     validation_labels = set(y_validation)
     metadata = {
         "data_source": "synthetic",
-        "model_kind": "mock",
         "split": "validation",
         "seed": config.seed,
         "feature_names": list(config.feature_names),
@@ -53,9 +66,4 @@ def train_and_validate(*, config: TrainingConfig, train: Split, validation: Spli
             label for label in config.class_order if label not in validation_labels
         ],
     }
-    logger.info("Fitting synthetic mock with %d training rows", len(x_train))
-    model = mock_factory()
-    model.fit(x_train, y_train, seed=config.seed)
-    logger.info("Validating synthetic mock on %d rows", len(x_validation))
-    return evaluate(truth=y_validation, predictions=model.predict(x_validation),
-                    class_order=config.class_order, metadata=metadata)
+    return x_train, y_train, x_validation, y_validation, metadata

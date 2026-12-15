@@ -1,6 +1,6 @@
 # APP-AI-COMPAT-02 — XGBoost synthetic handoff
 
-15/12/2026 · Windows x64 · branch `feature/app-ai-compatibility-harness`. HEAD sạch ban đầu `4d4e8476fe2f4fc2969598e0d6f25c15cce14f71`. Kết quả dưới đây dùng HEAD này cùng adapter/test chưa commit. Không có SHA mới.
+15/12/2026 · Windows x64 · branch `feature/app-ai-compatibility-harness`. Bản tổng hợp COMPAT-04 tách kết quả trên commit sạch khỏi các lượt lịch sử tại mục 1–7.
 
 | Phạm vi | Quyết định | Căn cứ |
 |---|---|---|
@@ -10,6 +10,60 @@
 | INDEPENDENT ARTIFACT ACCEPTANCE (EXPERIMENTAL) | PASS giới hạn | APP chạy độc lập trên đúng ZIP SYNTHETIC / EXPERIMENTAL và so với oracle do AI bàn giao |
 
 Chấp nhận kỹ thuật chỉ áp dụng cho đúng digest dưới đây. APP không xác minh độc lập quá trình huấn luyện hoặc tạo oracle. Không dùng làm đánh giá chất lượng, lựa chọn model hoặc chứng nhận publisher. Official inference DISABLED. G2/G3/G4 BLOCKED. G5 NOT APPROVED.
+
+### Nguồn bằng chứng
+
+| Tệp | Phạm vi |
+|---|---|
+| `probe.json` | Smoke test 3 hàng. Probe đã dùng có nhãn kỳ vọng, không có vector xác suất độc lập. Đối chiếu Raw/Prepared với nhau chỉ kiểm tra tính nhất quán. |
+| `reference.json` | Contract prefitted synthetic cũ, có `baseline_versions`, `expected_predictions` và `expected_probabilities`. Test schema dùng dữ liệu mẫu, chưa chạy baseline cross-version đầy đủ. |
+| `references.json` | AI cung cấp 1.024 nhãn và ma trận 1.024 × 14 trong ZIP. APP chạy lại cả hai đường, đối chiếu từng hàng theo `class_order`. Không sinh lại oracle. |
+
+APP xác minh độc lập việc tích hợp và khả năng tái hiện đầu ra AI. Nhãn dự đoán của AI không phải ground truth để đánh giá khoa học chất lượng model.
+
+### Lịch sử thực thi
+
+| Mốc Git | Nguồn thực thi thực tế |
+|---|---|
+| `4d4e8476fe2f4fc2969598e0d6f25c15cce14f71` — COMPAT-01, baseline của COMPAT-02 | Probe 4 và regression 100 chạy trước commit trên `ab440699aa5bb05298a72f11954d1de39eaa2c67` kèm thay đổi COMPAT-01. |
+| `70d67dcaff506dc383950d71e1abc6b18bd354d0` — COMPAT-02, ZIP | Kiểm tra ZIP, parity và regression trước commit dùng `4d4e847` kèm thay đổi COMPAT-02. Cả hai lượt HTTP/Chrome thật dùng working tree này trước khi bổ sung giới hạn ZIP. Không lưu SHA riêng cho snapshot chưa commit. |
+| `9a8ef79ec09a6fa8fe07c3f16509892962484b01` — COMPAT-03, metadata và adapter | Lượt P3 trước commit dùng `70d67dc` kèm thay đổi COMPAT-03. Lượt COMPAT-04 chạy lại trên **commit sạch 9a8ef79** trước khi sửa tài liệu. Không chạy lại browser, không tạo ảnh mới. |
+
+### COMPAT-04 — kiểm tra trên commit sạch
+
+Windows x64, `.venv-xgb`, CPython 3.11.9, pip 24.0, pytest 9.2.0, XGBoost 3.1.3, NumPy 2.4.6, scikit-learn 1.7.2, FastAPI 0.165.0, Uvicorn 0.54.0, Streamlit 1.67.0. Cần ZIP đã duyệt ở Downloads và script cục bộ ngoài Git cho 4 ca runtime riêng.
+
+```powershell
+git status --porcelain
+git rev-parse HEAD
+$env:APP_AI_ZIP = Join-Path $HOME 'Downloads/ai-xgboost-synthetic-app-handoff.zip'
+$py = '.\.venv-xgb\Scripts\python.exe'
+& $py -m pytest tests/api/check_ai_metadata.py -q --tb=short
+& $py -m pytest tests/api/check_ai_zip_security.py -q --tb=short
+& $py -m pytest tests/api/check_ai_zip.py -q -s --tb=short
+& $py -m pytest tests/app/test_replay_dashboard_e2e.py tests/app/test_inference_dashboard_e2e.py -q --tb=short
+& $py -m pytest tests --ignore=tests/api/test_replay_runtime.py -q -rs --tb=short
+& $py -m pip check
+Get-Content ../APP-AI-COMPAT-02-evidence/runtime.py -Raw | & $py -
+git diff --check
+git rev-parse HEAD
+git status --porcelain
+```
+
+HEAD trước và sau đều là `9a8ef79ec09a6fa8fe07c3f16509892962484b01`, cả hai lần kiểm tra working tree đều sạch. Mọi lệnh kiểm thử trả 0.
+
+| Suite | Đạt | Bỏ qua | Cảnh báo |
+|---|---:|---:|---:|
+| Metadata | 19 | 0 | 2 |
+| ZIP security | 20 | 0 | 0 |
+| ZIP compatibility | 18 | 0 | 2 |
+| Dashboard E2E trong tiến trình | 3 | 0 | 2 |
+| Regression áp dụng | 680 | 3 | 2 |
+| Runtime AI tách riêng | 4 | 0 | 0 |
+
+`pip check` và `git diff --check` đạt. Không cộng các nhóm trùng. Cảnh báo deprecation FastAPI/OpenTelemetry và Starlette/httpx. Ba skip DATA cần `WIFI_ZENODO_ROOT` tại test_data08_audit.py:161, test_preprocessing_real_pkl.py:19 và test_splitter.py:193.
+
+Loại 12 ca test_replay_runtime.py khỏi regression mặc định do fixture gọi fit. Chạy lại 11 ca trong target ZIP với bundle có sẵn. Chưa chạy test_weight_swap_rollback_and_restore vì cần fit model thứ hai. Hai ca AI riêng test_cross_version và test_reject_real_synthetic_exports_before_decode thiếu baseline cũ và export RF/FeedForward. Script runtime.py dùng bốn test AI với nguồn fixture thay bằng ZIP trong bộ nhớ. Không có kết luận cross-version.
 
 ## 1. Kiểm tra trước khi nạp
 
@@ -124,7 +178,7 @@ Không cộng các suite trùng. Hai cảnh báo FastAPI/OpenTelemetry và Starl
 
 ## 5. Đối chiếu trước commit ngày 15/12/2026
 
-Cùng HEAD và Python của mục 4. Chạy lại đúng các lệnh pytest, pip và runtime.py trong mục 4, thêm `& $py -m pytest tests --collect-only -q` để đối chiếu. Thu thập 695 ca. Baseline lịch sử 692 đạt + 3 skip. Loại đúng 12 ca của tests/api/test_replay_runtime.py khỏi lượt mặc định vì fixture gốc gọi fit, còn 683 ca = 680 đạt + 3 skip. Không có failure, xfail hay skip bổ sung. Không so trực tiếp thời gian hoặc môi trường của baseline cũ với lượt này.
+Lượt audit trên `4d4e847` cùng thay đổi COMPAT-02 trước giới hạn ZIP. Chạy compatibility, E2E, regression, pip và runtime.py ở mục 4, thêm `& $py -m pytest tests --collect-only -q` để đối chiếu. Target security chỉ chạy từ mục 6. Thu thập 695 ca. Baseline lịch sử 692 đạt + 3 skip. Loại 12 ca tests/api/test_replay_runtime.py vì fixture gốc gọi fit, còn 683 ca = 680 đạt + 3 skip. Không có failure, xfail hay skip bổ sung.
 
 | Ca được loại ở lượt mặc định | Số | Đối chiếu ở target ZIP |
 |---|---:|---|
@@ -155,7 +209,7 @@ Trước và sau restart, đếm SQLite 2048 dòng, 2048 ID khác nhau, 2048 map
 
 ## 6. Xác minh sau khi giới hạn ZIP
 
-**Low — ZIP resource consumption: CLOSED** trong adapter test cho gói đã ghim. Ngày 15/12/2026, cùng HEAD và venv ở mục 4, chạy các lệnh security, compatibility, E2E, regression, pip và runtime.py của mục 4. Không chạy lại live.py, bằng chứng trình duyệt thuộc lượt trước. Hai target check_ai_zip*.py cần gọi riêng vì pytest mặc định không thu thập chúng.
+**Low — ZIP resource consumption: CLOSED** trong adapter test cho gói đã ghim. Ngày 15/12/2026, trên `4d4e847` cùng thay đổi chưa commit bổ sung giới hạn ZIP, chạy các lệnh security, compatibility, E2E, regression, pip và runtime.py của mục 4. Không chạy lại live.py, bằng chứng trình duyệt thuộc lượt trước. Hai target check_ai_zip*.py cần gọi riêng vì pytest mặc định không thu thập chúng.
 
 | Lượt sau sửa | Kết quả | Exit |
 |---|---|---:|
@@ -164,7 +218,7 @@ Trước và sau restart, đếm SQLite 2048 dòng, 2048 ID khác nhau, 2048 map
 | Dashboard E2E | 3 passed, 2 warnings, 5,45 giây | 0 |
 | Regression áp dụng | 680 passed, 3 skipped, 2 warnings, 35,75 giây | 0 |
 | Runtime AI tách riêng | 4 passed, 2,243 giây | 0 |
-| pip check và git -c safe.directory=C:/Wifi-AI-Security/Wifi-AI-Secure diff --check | PASS | 0 |
+| pip check và git diff --check | PASS | 0 |
 
 Các loại trừ và nguyên nhân giữ nguyên như mục 4–5. SHA-256 của ZIP gốc sau kiểm thử trùng digest mục 1. Không thay đổi quyết định G2/G3/G4/G5 hoặc phạm vi EXPERIMENTAL.
 

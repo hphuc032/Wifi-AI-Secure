@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "max_per_class": 5000,
+  "batch_size": 256,
+  "models": {
+    "xgb": {
+      "n_estimators": 64,
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "n_jobs": 1
+    },
+    "rf": {
+      "n_estimators": 64,
+      "max_depth": 12,
+      "n_jobs": 1,
+      "class_weight": "balanced"
+    },
+    "ff": {
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "epochs": 12,
+      "patience": 4,
+      "batch_size": 16,
+      "class_weight": "balanced",
+      "threads": 1
+    },
+    "if": {
+      "n_estimators": 100,
+      "max_samples": "auto"
+    }
+  },
+  "calibration": {
+    "target_fpr": 0.05,
+    "min_normal_support": 10,
+    "max_calibration": 1000000
+  }
+}

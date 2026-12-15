@@ -5,7 +5,7 @@ import numpy as np
 
 from src.training.csv_adapter import Dataset, check
 
-DATA_PILOT = "b4a9d8a8c1cdc95f760a7f068e5a853afb643791"
+DATA_PILOT = "38e721306e6c2a93976b64cfa2f17afabbf5d5ee"
 SOURCE = "AWID3_CSV_DERIVED"
 
 

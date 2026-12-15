@@ -64,7 +64,8 @@ class ClassificationTests(unittest.TestCase):
             artifact = Path(tmp) / "test.bin"
             artifact.write_bytes(b"abc")
             report = evaluate_validation(
-                model=Mock(predict=predict), validation=valid, metadata=baseline["metadata"],
+                model=Mock(predict=predict), validation=valid,
+                metadata=baseline["metadata"] | {"model_kind": "mock"},
                 normal_label="synthetic_class_0", score_predictor=score,
                 score_class_order=config.class_order, artifact=artifact,
             )

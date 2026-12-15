@@ -1,0 +1,40 @@
+{
+  "audit_configuration": {
+    "minority_threshold_percent": 1,
+    "official_overlap_rows": 25,
+    "overlap_checks": {
+      "exact_block": "SHA-256 of canonical float64 rows with label in source position",
+      "label_categories": "Same-label and different-label matches can both occur for one smaller block",
+      "matching": "All contained starts in larger blocks; rolling filter confirmed by SHA-256 of ordered row fingerprints",
+      "near_only": "At least 90% prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "partial_only": "Half-length prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "row_fingerprint": "SHA-256 of canonical little-endian float64 feature rows"
+    },
+    "representative_blocks_per_file": 2,
+    "representative_examples_per_kind": 4
+  },
+  "blocks_examined": 149481,
+  "content_sha256": "9fc0165f128c3641ec1395c59e8da8d461f8536cbd6457029c1c982908a05b96",
+  "created_at": "2026-12-09T17:56:25+00:00",
+  "dataset_name": "awid3_feature_fusion",
+  "dataset_version": "zenodo_v1",
+  "feature_mapping_sha256": "8a2bf97cbde0ed447e130c9c2174d3dc3fd575f6ddab246ecc6bdf92726cd109",
+  "feature_mapping_version": "1.0",
+  "files_examined": 39,
+  "fingerprint_method": "SHA-256 of compact UTF-8 JSON with keys sorted; created_at excluded from report digest",
+  "g2": "BLOCKED",
+  "imbalance": "VERIFIED",
+  "implementation": "IMPLEMENTED",
+  "inventory_sha256": "8ab502a462721712807ee2300f5dffd67e3d5a3b70eb4b7d1ac8525103afe8d9",
+  "limitations": [
+    "Original capture/session/PCAP and source-sequence identity are unresolved.",
+    "No claim of leakage-free evaluation.",
+    "No balancing operations were applied."
+  ],
+  "methodology": "Reconcile independent DATA-01/02/06 evidence against a fresh PKL block scan.",
+  "official_split_certification": "BLOCKED",
+  "release_content_detection": "VERIFIED",
+  "report_version": "1.0",
+  "reproduce": "python -m src.data.data08_audit <extracted-root> <input-evidence-dir> <new-output-dir>",
+  "status": "PARTIAL"
+}

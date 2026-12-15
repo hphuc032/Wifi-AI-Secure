@@ -40,8 +40,9 @@ def seed(api, count):
 
 
 def open_history() -> AppTest:
-    app = AppTest.from_file(str(APP_PATH), default_timeout=10).run()
-    app.sidebar.radio[0].set_value("Detection History").run()
+    app = AppTest.from_file(str(APP_PATH), default_timeout=10)
+    app.session_state["dashboard_page"] = "Detection History"
+    app.run()
     assert not app.exception
     return app
 

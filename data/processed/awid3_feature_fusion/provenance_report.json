@@ -1,0 +1,4969 @@
+{
+  "capture_based_split": "BLOCKED",
+  "configurations": [
+    {
+      "adjacent_pairs": 85414,
+      "block_size": 50,
+      "blocks": 85427,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 85414,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4271350
+    },
+    {
+      "adjacent_pairs": 42694,
+      "block_size": 100,
+      "blocks": 42707,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 42694,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4270700
+    },
+    {
+      "adjacent_pairs": 21334,
+      "block_size": 200,
+      "blocks": 21347,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 21334,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4269400
+    }
+  ],
+  "dataset_version": "zenodo_v1",
+  "files": [
+    {
+      "adjacent_pairs": 118,
+      "block_index_range": [
+        0,
+        118
+      ],
+      "block_size": 100,
+      "blocks": 119,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 11900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 118,
+      "label_counts_by_block": {
+        "0.0": 46,
+        "10.0": 73
+      },
+      "measured_stride": 50,
+      "scenario_id": 10,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_10_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 5998,
+      "block_index_range": [
+        0,
+        5998
+      ],
+      "block_size": 100,
+      "blocks": 5999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 5998,
+      "label_counts_by_block": {
+        "0.0": 3001,
+        "11.0": 2998
+      },
+      "measured_stride": 50,
+      "scenario_id": 11,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_11_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 5998,
+      "block_index_range": [
+        0,
+        5998
+      ],
+      "block_size": 100,
+      "blocks": 5999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 5998,
+      "label_counts_by_block": {
+        "0.0": 1870,
+        "12.0": 4129
+      },
+      "measured_stride": 50,
+      "scenario_id": 12,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_12_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 5998,
+      "block_index_range": [
+        0,
+        5998
+      ],
+      "block_size": 100,
+      "blocks": 5999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 5998,
+      "label_counts_by_block": {
+        "0.0": 1864,
+        "13.0": 4135
+      },
+      "measured_stride": 50,
+      "scenario_id": 13,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_13_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 2278,
+      "block_index_range": [
+        0,
+        2278
+      ],
+      "block_size": 100,
+      "blocks": 2279,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 227900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 2278,
+      "label_counts_by_block": {
+        "0.0": 1037,
+        "1.0": 1242
+      },
+      "measured_stride": 50,
+      "scenario_id": 1,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_1_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 418,
+      "block_index_range": [
+        0,
+        418
+      ],
+      "block_size": 100,
+      "blocks": 419,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 41900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 418,
+      "label_counts_by_block": {
+        "0.0": 202,
+        "2.0": 217
+      },
+      "measured_stride": 50,
+      "scenario_id": 2,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_2_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 298,
+      "block_index_range": [
+        0,
+        298
+      ],
+      "block_size": 100,
+      "blocks": 299,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 29900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 298,
+      "label_counts_by_block": {
+        "0.0": 123,
+        "3.0": 176
+      },
+      "measured_stride": 50,
+      "scenario_id": 3,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_3_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 58,
+      "block_index_range": [
+        0,
+        58
+      ],
+      "block_size": 100,
+      "blocks": 59,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 5900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 58,
+      "label_counts_by_block": {
+        "0.0": 23,
+        "4.0": 36
+      },
+      "measured_stride": 50,
+      "scenario_id": 4,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_4_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 2938,
+      "block_index_range": [
+        0,
+        2938
+      ],
+      "block_size": 100,
+      "blocks": 2939,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 293900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 2938,
+      "label_counts_by_block": {
+        "0.0": 1798,
+        "5.0": 1141
+      },
+      "measured_stride": 50,
+      "scenario_id": 5,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_5_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 8998,
+      "block_index_range": [
+        0,
+        8998
+      ],
+      "block_size": 100,
+      "blocks": 8999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 899900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 8998,
+      "label_counts_by_block": {
+        "0.0": 3551,
+        "6.0": 5448
+      },
+      "measured_stride": 50,
+      "scenario_id": 6,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_6_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 598,
+      "block_index_range": [
+        0,
+        598
+      ],
+      "block_size": 100,
+      "blocks": 599,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 59900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 598,
+      "label_counts_by_block": {
+        "0.0": 223,
+        "7.0": 376
+      },
+      "measured_stride": 50,
+      "scenario_id": 7,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_7_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 2998,
+      "block_index_range": [
+        0,
+        2998
+      ],
+      "block_size": 100,
+      "blocks": 2999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 299900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 2998,
+      "label_counts_by_block": {
+        "0.0": 847,
+        "8.0": 2152
+      },
+      "measured_stride": 50,
+      "scenario_id": 8,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_8_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 5998,
+      "block_index_range": [
+        0,
+        5998
+      ],
+      "block_size": 100,
+      "blocks": 5999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599900,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599900,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 5998,
+      "label_counts_by_block": {
+        "0.0": 2964,
+        "9.0": 3035
+      },
+      "measured_stride": 50,
+      "scenario_id": 9,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_100_rows/100_9_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 58,
+      "block_index_range": [
+        0,
+        58
+      ],
+      "block_size": 200,
+      "blocks": 59,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 11800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 58,
+      "label_counts_by_block": {
+        "0.0": 22,
+        "10.0": 37
+      },
+      "measured_stride": 100,
+      "scenario_id": 10,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_10_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 2998,
+      "block_index_range": [
+        0,
+        2998
+      ],
+      "block_size": 200,
+      "blocks": 2999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 2998,
+      "label_counts_by_block": {
+        "0.0": 1495,
+        "11.0": 1504
+      },
+      "measured_stride": 100,
+      "scenario_id": 11,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_11_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 2998,
+      "block_index_range": [
+        0,
+        2998
+      ],
+      "block_size": 200,
+      "blocks": 2999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 2998,
+      "label_counts_by_block": {
+        "0.0": 838,
+        "12.0": 2161
+      },
+      "measured_stride": 100,
+      "scenario_id": 12,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_12_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 2998,
+      "block_index_range": [
+        0,
+        2998
+      ],
+      "block_size": 200,
+      "blocks": 2999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 2998,
+      "label_counts_by_block": {
+        "0.0": 891,
+        "13.0": 2108
+      },
+      "measured_stride": 100,
+      "scenario_id": 13,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_13_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 1138,
+      "block_index_range": [
+        0,
+        1138
+      ],
+      "block_size": 200,
+      "blocks": 1139,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 227800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 1138,
+      "label_counts_by_block": {
+        "0.0": 518,
+        "1.0": 621
+      },
+      "measured_stride": 100,
+      "scenario_id": 1,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_1_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 208,
+      "block_index_range": [
+        0,
+        208
+      ],
+      "block_size": 200,
+      "blocks": 209,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 41800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 208,
+      "label_counts_by_block": {
+        "0.0": 100,
+        "2.0": 109
+      },
+      "measured_stride": 100,
+      "scenario_id": 2,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_2_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 148,
+      "block_index_range": [
+        0,
+        148
+      ],
+      "block_size": 200,
+      "blocks": 149,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 29800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 148,
+      "label_counts_by_block": {
+        "0.0": 61,
+        "3.0": 88
+      },
+      "measured_stride": 100,
+      "scenario_id": 3,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_3_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 28,
+      "block_index_range": [
+        0,
+        28
+      ],
+      "block_size": 200,
+      "blocks": 29,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 5800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 28,
+      "label_counts_by_block": {
+        "0.0": 11,
+        "4.0": 18
+      },
+      "measured_stride": 100,
+      "scenario_id": 4,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_4_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 1468,
+      "block_index_range": [
+        0,
+        1468
+      ],
+      "block_size": 200,
+      "blocks": 1469,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 293800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 1468,
+      "label_counts_by_block": {
+        "0.0": 898,
+        "5.0": 571
+      },
+      "measured_stride": 100,
+      "scenario_id": 5,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_5_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 4498,
+      "block_index_range": [
+        0,
+        4498
+      ],
+      "block_size": 200,
+      "blocks": 4499,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 899800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 4498,
+      "label_counts_by_block": {
+        "0.0": 1771,
+        "6.0": 2728
+      },
+      "measured_stride": 100,
+      "scenario_id": 6,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_6_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 298,
+      "block_index_range": [
+        0,
+        298
+      ],
+      "block_size": 200,
+      "blocks": 299,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 59800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 298,
+      "label_counts_by_block": {
+        "0.0": 110,
+        "7.0": 189
+      },
+      "measured_stride": 100,
+      "scenario_id": 7,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_7_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 1498,
+      "block_index_range": [
+        0,
+        1498
+      ],
+      "block_size": 200,
+      "blocks": 1499,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 299800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 1498,
+      "label_counts_by_block": {
+        "0.0": 412,
+        "8.0": 1087
+      },
+      "measured_stride": 100,
+      "scenario_id": 8,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_8_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 2998,
+      "block_index_range": [
+        0,
+        2998
+      ],
+      "block_size": 200,
+      "blocks": 2999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599800,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599800,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 2998,
+      "label_counts_by_block": {
+        "0.0": 1435,
+        "9.0": 1564
+      },
+      "measured_stride": 100,
+      "scenario_id": 9,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_200_rows/200_9_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 238,
+      "block_index_range": [
+        0,
+        238
+      ],
+      "block_size": 50,
+      "blocks": 239,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 11950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 11950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 238,
+      "label_counts_by_block": {
+        "0.0": 93,
+        "10.0": 146
+      },
+      "measured_stride": 25,
+      "scenario_id": 10,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_10_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 11998,
+      "block_index_range": [
+        0,
+        11998
+      ],
+      "block_size": 50,
+      "blocks": 11999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 11998,
+      "label_counts_by_block": {
+        "0.0": 6013,
+        "11.0": 5986
+      },
+      "measured_stride": 25,
+      "scenario_id": 11,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_11_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 11998,
+      "block_index_range": [
+        0,
+        11998
+      ],
+      "block_size": 50,
+      "blocks": 11999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 11998,
+      "label_counts_by_block": {
+        "0.0": 4446,
+        "12.0": 7553
+      },
+      "measured_stride": 25,
+      "scenario_id": 12,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_12_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 11998,
+      "block_index_range": [
+        0,
+        11998
+      ],
+      "block_size": 50,
+      "blocks": 11999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 11998,
+      "label_counts_by_block": {
+        "0.0": 3822,
+        "13.0": 8177
+      },
+      "measured_stride": 25,
+      "scenario_id": 13,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_13_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 4558,
+      "block_index_range": [
+        0,
+        4558
+      ],
+      "block_size": 50,
+      "blocks": 4559,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 227950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 227950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 4558,
+      "label_counts_by_block": {
+        "0.0": 2075,
+        "1.0": 2484
+      },
+      "measured_stride": 25,
+      "scenario_id": 1,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_1_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 838,
+      "block_index_range": [
+        0,
+        838
+      ],
+      "block_size": 50,
+      "blocks": 839,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 41950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 41950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 838,
+      "label_counts_by_block": {
+        "0.0": 407,
+        "2.0": 432
+      },
+      "measured_stride": 25,
+      "scenario_id": 2,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_2_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 598,
+      "block_index_range": [
+        0,
+        598
+      ],
+      "block_size": 50,
+      "blocks": 599,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 29950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 29950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 598,
+      "label_counts_by_block": {
+        "0.0": 248,
+        "3.0": 351
+      },
+      "measured_stride": 25,
+      "scenario_id": 3,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_3_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 118,
+      "block_index_range": [
+        0,
+        118
+      ],
+      "block_size": 50,
+      "blocks": 119,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 5950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 5950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 118,
+      "label_counts_by_block": {
+        "0.0": 47,
+        "4.0": 72
+      },
+      "measured_stride": 25,
+      "scenario_id": 4,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_4_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 5878,
+      "block_index_range": [
+        0,
+        5878
+      ],
+      "block_size": 50,
+      "blocks": 5879,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 293950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 293950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 5878,
+      "label_counts_by_block": {
+        "0.0": 3603,
+        "5.0": 2276
+      },
+      "measured_stride": 25,
+      "scenario_id": 5,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_5_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 17998,
+      "block_index_range": [
+        0,
+        17998
+      ],
+      "block_size": 50,
+      "blocks": 17999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 899950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 899950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 17998,
+      "label_counts_by_block": {
+        "0.0": 7112,
+        "6.0": 10887
+      },
+      "measured_stride": 25,
+      "scenario_id": 6,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_6_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 1198,
+      "block_index_range": [
+        0,
+        1198
+      ],
+      "block_size": 50,
+      "blocks": 1199,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 59950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 59950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 1198,
+      "label_counts_by_block": {
+        "0.0": 459,
+        "7.0": 740
+      },
+      "measured_stride": 25,
+      "scenario_id": 7,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_7_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 5998,
+      "block_index_range": [
+        0,
+        5998
+      ],
+      "block_size": 50,
+      "blocks": 5999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 299950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 299950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 5998,
+      "label_counts_by_block": {
+        "0.0": 1731,
+        "8.0": 4268
+      },
+      "measured_stride": 25,
+      "scenario_id": 8,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_8_attack.pkl"
+    },
+    {
+      "adjacent_pairs": 11998,
+      "block_index_range": [
+        0,
+        11998
+      ],
+      "block_size": 50,
+      "blocks": 11999,
+      "capture_provenance_status": "UNRESOLVED",
+      "column_kinds": [
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 599950,
+          "int": 0,
+          "nonfinite_float": 0
+        },
+        {
+          "bool": 0,
+          "float": 0,
+          "int": 599950,
+          "nonfinite_float": 0
+        }
+      ],
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 11998,
+      "label_counts_by_block": {
+        "0.0": 6113,
+        "9.0": 5886
+      },
+      "measured_stride": 25,
+      "scenario_id": 9,
+      "scenario_status": "INFERRED",
+      "source_file": "data_blocks_w_50_rows/50_9_attack.pkl"
+    }
+  ],
+  "inferred": {
+    "alternate_representations": {
+      "confidence": "high",
+      "evidence": "Adjacent half-stride matches and cross-size ordered containment support related source sequences at release level"
+    },
+    "scenario": {
+      "confidence": "high",
+      "evidence": "INFO.pdf scenario numbering and per-file block counts match release filenames"
+    }
+  },
+  "label_index": 16,
+  "method": {
+    "exact_block": "SHA-256 of canonical float64 rows with label in source position",
+    "label_categories": "Same-label and different-label matches can both occur for one smaller block",
+    "matching": "All contained starts in larger blocks; rolling filter confirmed by SHA-256 of ordered row fingerprints",
+    "near_only": "At least 90% prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+    "partial_only": "Half-length prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+    "row_fingerprint": "SHA-256 of canonical little-endian float64 feature rows"
+  },
+  "pairs": [
+    {
+      "counts": {
+        "near_only": 3,
+        "partial_only": 16,
+        "same_features": 68963,
+        "same_features_different_label": 1304,
+        "same_features_same_label": 68159
+      },
+      "larger_block_size": 100,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0035117702833998617,
+        "partial_only": 0.01872944151146593,
+        "same_features": 80.72740468470155,
+        "same_features_different_label": 1.5264494831844733,
+        "same_features_same_label": 79.78625024875039
+      },
+      "smaller_block_count": 85427,
+      "smaller_block_size": 50
+    },
+    {
+      "counts": {
+        "near_only": 3,
+        "partial_only": 16,
+        "same_features": 68963,
+        "same_features_different_label": 2175,
+        "same_features_same_label": 67391
+      },
+      "larger_block_size": 200,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0035117702833998617,
+        "partial_only": 0.01872944151146593,
+        "same_features": 80.72740468470155,
+        "same_features_different_label": 2.5460334554649,
+        "same_features_same_label": 78.88723705620004
+      },
+      "smaller_block_count": 85427,
+      "smaller_block_size": 50
+    },
+    {
+      "counts": {
+        "near_only": 0,
+        "partial_only": 0,
+        "same_features": 42707,
+        "same_features_different_label": 522,
+        "same_features_same_label": 42394
+      },
+      "larger_block_size": 200,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0,
+        "partial_only": 0.0,
+        "same_features": 100.0,
+        "same_features_different_label": 1.2222820614887488,
+        "same_features_same_label": 99.26709907041
+      },
+      "smaller_block_count": 42707,
+      "smaller_block_size": 100
+    }
+  ],
+  "provenance_status": "UNRESOLVED",
+  "source_dataset": "awid3_feature_fusion",
+  "unresolved": {
+    "original_csv_pcap": null,
+    "reason": "Release provides arrays and scenario totals without per-block original-record keys. Feature equality cannot uniquely identify a capture.",
+    "source_capture_id": null,
+    "source_end_row": null,
+    "source_sequence_id": null,
+    "source_session_id": null,
+    "source_start_row": null,
+    "source_timestamp": null
+  },
+  "verified": {
+    "block_generation": "Paper \u00a73.2 describes chronological sorting, timestamp removal, half-block stride and block-level labels",
+    "coordinates": "Release relative PKL path, zero-based block ordinal and within-block row ordinal",
+    "source_release": "Zenodo v1, DOI 10.5281/zenodo.17406710"
+  }
+}

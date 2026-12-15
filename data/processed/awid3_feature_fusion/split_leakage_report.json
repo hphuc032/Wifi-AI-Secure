@@ -1,0 +1,21 @@
+{
+  "split_status": "BLOCKED",
+  "dataset_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+  "manifest_sha256": "9893840c95f1720f754ffdb14a7a6cc2581c8f3a777312b6ea243f76048c9d63",
+  "checks": {
+    "block_identity": "BLOCKED",
+    "exact_rows": "BLOCKED",
+    "exact_sequences": "BLOCKED",
+    "overlapping_sequences": "BLOCKED",
+    "group_integrity": "BLOCKED",
+    "conflicting_labels": "BLOCKED",
+    "cross_configuration": "BLOCKED",
+    "required_provenance": "BLOCKED",
+    "unknown_lineage": "BLOCKED"
+  },
+  "limitations": [
+    "Original capture/session/PCAP identities and source row offsets are unresolved",
+    "File and overlap components do not establish independent captures",
+    "Partition-scoped checks cannot run without an admissible candidate split"
+  ]
+}

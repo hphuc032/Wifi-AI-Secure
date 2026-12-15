@@ -9,8 +9,14 @@ from src.app import mock_events
 APP_PATH = Path(__file__).resolve().parents[2] / "src" / "app" / "main.py"
 
 
+def open_mock_overview():
+    app = AppTest.from_file(str(APP_PATH), default_timeout=10)
+    app.session_state["dashboard_source"] = "MOCK / DEMO"
+    return app.run()
+
+
 def test_overview_displays_mock_summary_and_recent_events():
-    app = AppTest.from_file(str(APP_PATH), default_timeout=10).run()
+    app = open_mock_overview()
 
     assert not app.exception
     assert any("MOCK / DEMO" in notice.value for notice in app.info)
@@ -43,7 +49,7 @@ def test_overview_displays_mock_summary_and_recent_events():
 
 def test_mock_overview_handles_empty_events(monkeypatch):
     monkeypatch.setattr(mock_events, "load_mock_events", lambda: [])
-    app = AppTest.from_file(str(APP_PATH), default_timeout=10).run()
+    app = open_mock_overview()
 
     assert not app.exception
     assert [metric.value for metric in app.metric] == ["0", "0"]

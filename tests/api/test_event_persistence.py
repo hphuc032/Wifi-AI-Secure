@@ -1,11 +1,14 @@
+import json
 import sqlite3
 import sys
+from urllib.parse import quote
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import timezone
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import TypeAdapter
 
 from src.api.main import create_app
 from src.api.routes import get_event_repository
@@ -15,6 +18,7 @@ from src.database.repository import (
     EventIntegrityError,
     EventRepository,
     InvalidEventError,
+    SCHEMA_PATH,
 )
 
 
@@ -119,6 +123,90 @@ def test_legacy_and_new_timestamps_order_in_sqlite(repository, payload):
         repository.list_events(101)
 
 
+def test_reopen_legacy_database_preserves_events_and_http_reads(tmp_path, payload):
+    database = tmp_path / "legacy.sqlite3"
+    # Seed the pre-validation SQLite layout without going through today's write policy.
+    with closing(sqlite3.connect(database)) as db, db:
+        db.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        for event_id in ("normal-id", ".", ".."):
+            values = payload | {
+                "event_id": event_id,
+                "timestamp": "2026-01-01T00:00:00.000000+00:00",
+                "confidence": None,
+                "alert": int(event_id != "normal-id"),
+                "details": json.dumps(payload["details"], ensure_ascii=False),
+            }
+            db.execute(
+                """
+                INSERT INTO detection_events (
+                    event_id, timestamp, source, predicted_label, confidence,
+                    model_name, model_version, alert, details
+                ) VALUES (
+                    :event_id, :timestamp, :source, :predicted_label, :confidence,
+                    :model_name, :model_version, :alert, :details
+                )
+                """,
+                values,
+            )
+        original_rows = db.execute(
+            "SELECT * FROM detection_events ORDER BY event_id"
+        ).fetchall()
+
+    app = create_app(database)
+    with TestClient(app) as client:
+        assert app.state.database_startup_error is None
+        for query, expected_ids in (
+            ({}, ["normal-id", "..", "."]),
+            ({"predicted_label": payload["predicted_label"]}, ["normal-id", "..", "."]),
+            ({"alert": "true"}, ["..", "."]),
+            ({"alert": "false"}, ["normal-id"]),
+            ({"limit": 1, "offset": 1}, [".."]),
+            ({"limit": 1, "offset": 2}, ["."]),
+        ):
+            response = client.get("/events", params=query)
+            assert response.status_code == 200
+            events = TypeAdapter(list[DetectionEvent]).validate_python(response.json())
+            assert [event.event_id for event in events] == expected_ids
+            for event in events:
+                assert event.model_dump(mode="json") == payload | {
+                    "event_id": event.event_id,
+                    "timestamp": "2026-01-01T00:00:00Z",
+                    "confidence": None,
+                    "alert": event.event_id != "normal-id",
+                }
+        assert client.get("/events/normal-id").status_code == 200
+        # Encoded dot segments reach the detail route without client URL normalization.
+        for event_id, encoded_id in ((".", "%2E"), ("..", "%2E%2E")):
+            response = client.get(f"/events/{encoded_id}")
+            assert response.status_code == 200
+            assert response.json()["event_id"] == event_id
+            assert client.post("/events", json=payload | {"event_id": event_id}).status_code == 422
+
+    reopened = EventRepository(database)
+    reopened.initialize_database()
+    for event_id in ("normal-id", ".", ".."):
+        event = reopened.get_event(event_id)
+        assert event.event_id == event_id
+        assert event.details == payload["details"]
+    assert [event.event_id for event in reopened.list_events()] == ["normal-id", "..", "."]
+
+    with closing(sqlite3.connect(database)) as db:
+        assert db.execute(
+            "SELECT * FROM detection_events ORDER BY event_id"
+        ).fetchall() == original_rows
+
+
+@pytest.mark.parametrize(
+    "event_id", [".", "..", "a/../b", "a//b", "/leading", "trailing/", "a\\b",
+                 "a?b", "a#b", "a%2Fb", "a b", "a\nb", "a\x00b"]
+)
+def test_repository_rejects_unsafe_ids_even_on_unvalidated_instances(repository, payload, event_id):
+    event = DetectionEvent(**payload).model_copy(update={"event_id": event_id})
+    with pytest.raises(InvalidEventError):
+        repository.insert_event(event)
+    assert repository.list_events() == []
+
+
 @pytest.mark.parametrize("changes", [
     {"timestamp": "2026-01-01T00:00:00"},
     {"timestamp": "0001-01-01T00:00:00+01:00"},
@@ -167,6 +255,36 @@ def test_http_round_trip_and_isolation(tmp_path, payload, monkeypatch):
         assert other.get("/events").json() == []
     with TestClient(create_app(first)) as restarted:
         assert restarted.get("/events/event/a").json() == expected
+
+
+@pytest.mark.parametrize(
+    "event_id", [".", "..", "a/../b", "a//b", "/leading", "trailing/", "a\\b",
+                 "a?b", "a#b", "a%2Fb", "a b", "a\nb", "a\x00b"]
+)
+def test_http_rejects_unsafe_event_ids_without_persisting(tmp_path, payload, event_id):
+    database = tmp_path / "events.sqlite3"
+    with TestClient(create_app(database)) as client:
+        response = client.post("/events", json=payload | {"event_id": event_id})
+        assert response.status_code == 422
+        assert client.get("/events").json() == []
+    with closing(sqlite3.connect(database)) as db:
+        assert db.execute("SELECT COUNT(*) FROM detection_events").fetchone() == (0,)
+
+
+@pytest.mark.parametrize(
+    "event_id",
+    ["normal-id", "550e8400-e29b-41d4-a716-446655440000", "sự-kiện-01", "event/a", "fixture/1"],
+)
+def test_http_path_safe_event_ids_round_trip(tmp_path, payload, event_id):
+    with TestClient(create_app(tmp_path / "events.sqlite3")) as client:
+        created = client.post("/events", json=payload | {"event_id": event_id})
+        assert created.status_code == 201
+        for path in (event_id, quote(event_id, safe="")):
+            found = client.get(f"/events/{path}")
+            assert found.status_code == 200
+            assert found.json() == created.json()
+        assert client.get("/events").json() == [created.json()]
+        assert client.post("/events", json=payload | {"event_id": event_id}).status_code == 409
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,493 @@
+{
+  "dataset": "awid3_feature_fusion",
+  "dataset_source": "https://doi.org/10.5281/zenodo.17406710",
+  "dataset_version": "zenodo_v1",
+  "mapping_version": "1.0",
+  "feature_count": 16,
+  "label_index": 16,
+  "label_name": "axis_16",
+  "features": [
+    {
+      "index": 0,
+      "canonical_name": "feature_00",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 1,
+      "canonical_name": "feature_01",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 2,
+      "canonical_name": "feature_02",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0000000000000002,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 3,
+      "canonical_name": "feature_03",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 4,
+      "canonical_name": "feature_04",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 5,
+      "canonical_name": "feature_05",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 6,
+      "canonical_name": "feature_06",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [
+        50,
+        100,
+        200
+      ],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 7,
+      "canonical_name": "feature_07",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 8,
+      "canonical_name": "feature_08",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 9,
+      "canonical_name": "feature_09",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 10,
+      "canonical_name": "feature_10",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 11,
+      "canonical_name": "feature_11",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [
+        50,
+        100,
+        200
+      ],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 12,
+      "canonical_name": "feature_12",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 13,
+      "canonical_name": "feature_13",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [
+        50,
+        100,
+        200
+      ],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 14,
+      "canonical_name": "feature_14",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [
+        50,
+        100,
+        200
+      ],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    },
+    {
+      "index": 15,
+      "canonical_name": "feature_15",
+      "dtype": "float64",
+      "source": "Checksummed inventory and PKL profiles. Paper, page 7, §3.2 and Table 2 list the source fields without a serialized position key.",
+      "original_name": null,
+      "semantic_name": null,
+      "description": null,
+      "unit": null,
+      "verification_status": "UNVERIFIED",
+      "position_status": "VERIFIED",
+      "storage_role": "numeric",
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "missing_value_convention": null,
+      "missing_count": 0,
+      "constant": false,
+      "near_constant_block_sizes": [],
+      "observed_dtypes_by_file": [
+        "float"
+      ],
+      "file_count_by_scalar_signature": {
+        "float": 39
+      },
+      "identifier_status": "UNVERIFIED",
+      "derived_field_status": "UNVERIFIED"
+    }
+  ],
+  "label_mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13
+  },
+  "class_names": {
+    "0": "Normal",
+    "1": "Deauthentication",
+    "2": "Disassociation",
+    "3": "Reassociation",
+    "4": "Rogue access point",
+    "5": "KRACK",
+    "6": "Kr00k",
+    "7": "SSH brute force",
+    "8": "Botnet",
+    "9": "Malware",
+    "10": "SQL injection",
+    "11": "SSDP amplification",
+    "12": "Evil twin",
+    "13": "Website spoofing"
+  },
+  "label_source": "https://doi.org/10.1007/s10207-026-01224-2 §3.2 and Fig. 2",
+  "inspected_file_count": 39
+}

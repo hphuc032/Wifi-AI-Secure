@@ -1,0 +1,799 @@
+{
+  "audit_configuration": {
+    "minority_threshold_percent": 1,
+    "official_overlap_rows": 25,
+    "overlap_checks": {
+      "exact_block": "SHA-256 of canonical float64 rows with label in source position",
+      "label_categories": "Same-label and different-label matches can both occur for one smaller block",
+      "matching": "All contained starts in larger blocks; rolling filter confirmed by SHA-256 of ordered row fingerprints",
+      "near_only": "At least 90% prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "partial_only": "Half-length prefix or suffix matches somewhere in a larger block, with no full feature sequence match",
+      "row_fingerprint": "SHA-256 of canonical little-endian float64 feature rows"
+    },
+    "representative_blocks_per_file": 2,
+    "representative_examples_per_kind": 4
+  },
+  "blocks_examined": 149481,
+  "content_sha256": "89ea50229326747f37cb68de461b8fd79a151e28ff5fdb6ddfe3a7129b1c7332",
+  "created_at": "2026-12-09T17:56:25+00:00",
+  "dataset_name": "awid3_feature_fusion",
+  "dataset_version": "zenodo_v1",
+  "exact_duplicate_files": {},
+  "examples": {
+    "adjacent_relabeling": [
+      {
+        "block_indices": [
+          46,
+          47
+        ],
+        "block_labels": [
+          0.0,
+          4.0
+        ],
+        "block_size": 50,
+        "first_row_offsets": [
+          25,
+          0
+        ],
+        "identical_feature_rows": 25,
+        "source_file": "data_blocks_w_50_rows/50_4_attack.pkl"
+      },
+      {
+        "block_indices": [
+          22,
+          23
+        ],
+        "block_labels": [
+          0.0,
+          4.0
+        ],
+        "block_size": 100,
+        "first_row_offsets": [
+          50,
+          0
+        ],
+        "identical_feature_rows": 50,
+        "source_file": "data_blocks_w_100_rows/100_4_attack.pkl"
+      },
+      {
+        "block_indices": [
+          10,
+          11
+        ],
+        "block_labels": [
+          0.0,
+          4.0
+        ],
+        "block_size": 200,
+        "first_row_offsets": [
+          100,
+          0
+        ],
+        "identical_feature_rows": 100,
+        "source_file": "data_blocks_w_200_rows/200_4_attack.pkl"
+      }
+    ]
+  },
+  "feature_mapping_sha256": "8a2bf97cbde0ed447e130c9c2174d3dc3fd575f6ddab246ecc6bdf92726cd109",
+  "feature_mapping_version": "1.0",
+  "files_examined": 39,
+  "fingerprint_method": "SHA-256 of compact UTF-8 JSON with keys sorted; created_at excluded from report digest",
+  "inventory_sha256": "8ab502a462721712807ee2300f5dffd67e3d5a3b70eb4b7d1ac8525103afe8d9",
+  "limitations": [
+    "Original capture/session/PCAP and source-sequence identity are unresolved.",
+    "Row metrics use different denominators and may overlap. Block excess is per fixed length.",
+    "Examples are bounded samples; zero examples alone is not evidence of zero conflicts."
+  ],
+  "methodology": "Fresh file/block digests; complete row metrics from checksummed DATA-02 evidence.",
+  "per_configuration_blocks": [
+    {
+      "adjacent_pairs": 85414,
+      "block_size": 50,
+      "blocks": 85427,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 85414,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4271350
+    },
+    {
+      "adjacent_pairs": 42694,
+      "block_size": 100,
+      "blocks": 42707,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 42694,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4270700
+    },
+    {
+      "adjacent_pairs": 21334,
+      "block_size": 200,
+      "blocks": 21347,
+      "exact_duplicate_excess": 0,
+      "half_stride_matches": 21334,
+      "half_stride_percent": 100.0,
+      "repeated_feature_sequence_excess": 0,
+      "row_occurrences": 4269400
+    }
+  ],
+  "per_file_rows": [
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 9312,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_10_attack.pkl",
+      "row_count": 11900,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 11900,
+      "sample_count": 119,
+      "shape": [
+        119,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 576234,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_11_attack.pkl",
+      "row_count": 599900,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599900,
+      "sample_count": 5999,
+      "shape": [
+        5999,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 573433,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_12_attack.pkl",
+      "row_count": 599900,
+      "rows_shared_with_other_files_in_group": 1759,
+      "rows_shared_with_other_groups": 599900,
+      "sample_count": 5999,
+      "shape": [
+        5999,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 581200,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_13_attack.pkl",
+      "row_count": 599900,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599900,
+      "sample_count": 5999,
+      "shape": [
+        5999,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 213198,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_1_attack.pkl",
+      "row_count": 227900,
+      "rows_shared_with_other_files_in_group": 1455,
+      "rows_shared_with_other_groups": 227900,
+      "sample_count": 2279,
+      "shape": [
+        2279,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 36668,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_2_attack.pkl",
+      "row_count": 41900,
+      "rows_shared_with_other_files_in_group": 236,
+      "rows_shared_with_other_groups": 41900,
+      "sample_count": 419,
+      "shape": [
+        419,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 25722,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_3_attack.pkl",
+      "row_count": 29900,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 29900,
+      "sample_count": 299,
+      "shape": [
+        299,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 4607,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_4_attack.pkl",
+      "row_count": 5900,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 5900,
+      "sample_count": 59,
+      "shape": [
+        59,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 269776,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_5_attack.pkl",
+      "row_count": 293900,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 293900,
+      "sample_count": 2939,
+      "shape": [
+        2939,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 873643,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_6_attack.pkl",
+      "row_count": 899900,
+      "rows_shared_with_other_files_in_group": 3715,
+      "rows_shared_with_other_groups": 899897,
+      "sample_count": 8999,
+      "shape": [
+        8999,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 53271,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_7_attack.pkl",
+      "row_count": 59900,
+      "rows_shared_with_other_files_in_group": 172,
+      "rows_shared_with_other_groups": 59900,
+      "sample_count": 599,
+      "shape": [
+        599,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 285229,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_8_attack.pkl",
+      "row_count": 299900,
+      "rows_shared_with_other_files_in_group": 2,
+      "rows_shared_with_other_groups": 299900,
+      "sample_count": 2999,
+      "shape": [
+        2999,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 576979,
+      "group": "data_blocks_w_100_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_100_rows/100_9_attack.pkl",
+      "row_count": 599900,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599900,
+      "sample_count": 5999,
+      "shape": [
+        5999,
+        100,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 9194,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_10_attack.pkl",
+      "row_count": 11800,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 11733,
+      "sample_count": 59,
+      "shape": [
+        59,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 576063,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_11_attack.pkl",
+      "row_count": 599800,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599693,
+      "sample_count": 2999,
+      "shape": [
+        2999,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 574262,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_12_attack.pkl",
+      "row_count": 599800,
+      "rows_shared_with_other_files_in_group": 1502,
+      "rows_shared_with_other_groups": 599483,
+      "sample_count": 2999,
+      "shape": [
+        2999,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 580758,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_13_attack.pkl",
+      "row_count": 599800,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599241,
+      "sample_count": 2999,
+      "shape": [
+        2999,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 213092,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_1_attack.pkl",
+      "row_count": 227800,
+      "rows_shared_with_other_files_in_group": 1448,
+      "rows_shared_with_other_groups": 227793,
+      "sample_count": 1139,
+      "shape": [
+        1139,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 36530,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_2_attack.pkl",
+      "row_count": 41800,
+      "rows_shared_with_other_files_in_group": 235,
+      "rows_shared_with_other_groups": 41714,
+      "sample_count": 209,
+      "shape": [
+        209,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 25608,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_3_attack.pkl",
+      "row_count": 29800,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 29786,
+      "sample_count": 149,
+      "shape": [
+        149,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 4461,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_4_attack.pkl",
+      "row_count": 5800,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 5753,
+      "sample_count": 29,
+      "shape": [
+        29,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 269656,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_5_attack.pkl",
+      "row_count": 293800,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 293766,
+      "sample_count": 1469,
+      "shape": [
+        1469,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 873496,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_6_attack.pkl",
+      "row_count": 899800,
+      "rows_shared_with_other_files_in_group": 3688,
+      "rows_shared_with_other_groups": 899726,
+      "sample_count": 4499,
+      "shape": [
+        4499,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 53142,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_7_attack.pkl",
+      "row_count": 59800,
+      "rows_shared_with_other_files_in_group": 163,
+      "rows_shared_with_other_groups": 59722,
+      "sample_count": 299,
+      "shape": [
+        299,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 285088,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_8_attack.pkl",
+      "row_count": 299800,
+      "rows_shared_with_other_files_in_group": 2,
+      "rows_shared_with_other_groups": 299645,
+      "sample_count": 1499,
+      "shape": [
+        1499,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 576770,
+      "group": "data_blocks_w_200_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_200_rows/200_9_attack.pkl",
+      "row_count": 599800,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599372,
+      "sample_count": 2999,
+      "shape": [
+        2999,
+        200,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 9380,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_10_attack.pkl",
+      "row_count": 11950,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 11950,
+      "sample_count": 239,
+      "shape": [
+        239,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 576339,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_11_attack.pkl",
+      "row_count": 599950,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599940,
+      "sample_count": 11999,
+      "shape": [
+        11999,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 572822,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_12_attack.pkl",
+      "row_count": 599950,
+      "rows_shared_with_other_files_in_group": 2212,
+      "rows_shared_with_other_groups": 598177,
+      "sample_count": 11999,
+      "shape": [
+        11999,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 581471,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_13_attack.pkl",
+      "row_count": 599950,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599818,
+      "sample_count": 11999,
+      "shape": [
+        11999,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 213251,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_1_attack.pkl",
+      "row_count": 227950,
+      "rows_shared_with_other_files_in_group": 1456,
+      "rows_shared_with_other_groups": 227950,
+      "sample_count": 4559,
+      "shape": [
+        4559,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 36723,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_2_attack.pkl",
+      "row_count": 41950,
+      "rows_shared_with_other_files_in_group": 241,
+      "rows_shared_with_other_groups": 41909,
+      "sample_count": 839,
+      "shape": [
+        839,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 25778,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_3_attack.pkl",
+      "row_count": 29950,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 29937,
+      "sample_count": 599,
+      "shape": [
+        599,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 4675,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_4_attack.pkl",
+      "row_count": 5950,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 5950,
+      "sample_count": 119,
+      "shape": [
+        119,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 269813,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_5_attack.pkl",
+      "row_count": 293950,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 293872,
+      "sample_count": 5879,
+      "shape": [
+        5879,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 873733,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_6_attack.pkl",
+      "row_count": 899950,
+      "rows_shared_with_other_files_in_group": 3754,
+      "rows_shared_with_other_groups": 899895,
+      "sample_count": 17999,
+      "shape": [
+        17999,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 53319,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_7_attack.pkl",
+      "row_count": 59950,
+      "rows_shared_with_other_files_in_group": 176,
+      "rows_shared_with_other_groups": 59878,
+      "sample_count": 1199,
+      "shape": [
+        1199,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 285285,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_8_attack.pkl",
+      "row_count": 299950,
+      "rows_shared_with_other_files_in_group": 2,
+      "rows_shared_with_other_groups": 299871,
+      "sample_count": 5999,
+      "shape": [
+        5999,
+        50,
+        17
+      ]
+    },
+    {
+      "columns": 17,
+      "duplicate_rows_within_file": 577179,
+      "group": "data_blocks_w_50_rows",
+      "hash_algorithm": "SHA-256 over each canonical little-endian float64 row",
+      "object_type": "numpy.ndarray",
+      "path": "data_blocks_w_50_rows/50_9_attack.pkl",
+      "row_count": 599950,
+      "rows_shared_with_other_files_in_group": 0,
+      "rows_shared_with_other_groups": 599659,
+      "sample_count": 11999,
+      "shape": [
+        11999,
+        50,
+        17
+      ]
+    }
+  ],
+  "report_version": "1.0",
+  "reproduce": "python -m src.data.data08_audit <extracted-root> <input-evidence-dir> <new-output-dir>",
+  "row_metrics": {
+    "duplicate_excess_within_files": 12237160,
+    "feature_row_label_conflicts": {
+      "definition": "Rows with identical values before the final axis and a different final value. A positional comparison, not a distance threshold.",
+      "distinct_prefixes": 29508,
+      "row_occurrences": 7326790
+    },
+    "occurrences_sharing_another_configuration": 12806930,
+    "occurrences_sharing_same_configuration_other_file": 22218
+  },
+  "row_metrics_source_sha256": "6c7e03352a5128d2b069552025aa9a1ad5dd082277ccd656606b0c8ff20a9f47",
+  "status": "PARTIAL"
+}

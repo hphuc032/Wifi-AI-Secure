@@ -4,10 +4,11 @@ import json
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from src.api.schemas import DetectionEvent
+from src.api.event_summary import DailyEventCount, DistributionEntry, EventSummary
+from src.api.schemas import CreateDetectionEvent, DetectionEvent
 
 DEFAULT_LIMIT = 50
 MAX_LIMIT = 100
@@ -64,6 +65,7 @@ class EventRepository:
         try:
             with closing(sqlite3.connect(f"{self.path.as_uri()}?mode={mode}", uri=True)) as db:
                 db.row_factory = sqlite3.Row
+                db.execute("PRAGMA foreign_keys = ON")
                 with db:
                     yield db
         except sqlite3.IntegrityError as error:
@@ -102,7 +104,8 @@ class EventRepository:
 
     def insert_event(self, event: DetectionEvent) -> DetectionEvent:
         try:
-            event = DetectionEvent.model_validate(dict(event))
+            # Revalidate even constructed or mutated instances before opening SQLite.
+            event = CreateDetectionEvent.model_validate(dict(event))
             values = event.model_dump()
             values["timestamp"] = _utc_text(event.timestamp)
             values["details"] = json.dumps(event.details, ensure_ascii=False, allow_nan=False)
@@ -140,6 +143,59 @@ class EventRepository:
                 "SELECT * FROM detection_events WHERE event_id = ?", (event_id,)
             ).fetchone()
             return None if row is None else _decode(row)
+
+    def summarize_events(self, *, source: str | None = None) -> EventSummary:
+        where = "" if source is None else " WHERE source = ?"
+        parameters = () if source is None else (source,)
+        with self._connect() as db:
+            # A connection context does not start a transaction for SELECTs.
+            db.execute("BEGIN")
+            totals = db.execute(
+                "SELECT COUNT(*) AS events, COALESCE(SUM(alert), 0) AS alerts "
+                f"FROM detection_events{where}",
+                parameters,
+            ).fetchone()
+            labels = db.execute(
+                "SELECT predicted_label AS category, COUNT(*) AS count "
+                f"FROM detection_events{where} GROUP BY predicted_label "
+                "ORDER BY count DESC, category ASC",
+                parameters,
+            ).fetchall()
+            sources = db.execute(
+                "SELECT source AS category, COUNT(*) AS count "
+                f"FROM detection_events{where} GROUP BY source "
+                "ORDER BY count DESC, category ASC",
+                parameters,
+            ).fetchall()
+            # Writes and legacy normalization store UTC text. Taking the date
+            # prefix keeps the last microsecond of a day in its original bucket.
+            days = db.execute(
+                "SELECT substr(timestamp, 1, 10) AS day, COUNT(*) AS events, SUM(alert) AS alerts "
+                f"FROM detection_events{where} GROUP BY day ORDER BY day ASC",
+                parameters,
+            ).fetchall()
+
+        timeline = []
+        for row in days:
+            try:
+                day = date.fromisoformat(row["day"])
+                if day.isoformat() != row["day"]:
+                    raise ValueError("Noncanonical stored day")
+            except ValueError as error:
+                raise EventIntegrityError("Invalid stored event day") from error
+            timeline.append(DailyEventCount(
+                date=day, total_events=row["events"], total_alerts=row["alerts"]
+            ))
+        events, alerts = totals["events"], totals["alerts"]
+        return EventSummary(
+            total_events=events,
+            total_alerts=alerts,
+            non_alert_events=events - alerts,
+            alert_rate=alerts / events if events else None,
+            label_distribution=[DistributionEntry(**dict(row)) for row in labels],
+            source_distribution=[DistributionEntry(**dict(row)) for row in sources],
+            timeline=timeline,
+        )
 
     def list_events(
         self,

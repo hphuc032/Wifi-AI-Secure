@@ -1,0 +1,293 @@
+{
+  "manifest_version": "1.0",
+  "dataset_name": "awid3_feature_fusion",
+  "dataset_version": "zenodo_v1",
+  "feature_mapping_version": "1.0",
+  "feature_mapping_fingerprint": "8a2bf97cbde0ed447e130c9c2174d3dc3fd575f6ddab246ecc6bdf92726cd109",
+  "config": {
+    "ratios": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "seed": 42,
+    "strategy": "auto",
+    "block_sizes": [],
+    "minimum_overlap": 25
+  },
+  "random_seed": 42,
+  "requested_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "actual_ratios": null,
+  "dataset_fingerprint": "5874c6f0c8fa6e6f22bb4cacc5bf0f3e59afc71a9485985034e2ab901a7aa9be",
+  "dataset_fingerprint_method": "canonical JSON of relative member paths and verified SHA-256",
+  "split_status": "BLOCKED",
+  "split_strategy": null,
+  "grouping_field": null,
+  "partitions": {
+    "train": [],
+    "validation": [],
+    "test": []
+  },
+  "statistics": {},
+  "leakage_checks": {
+    "block_identity": "BLOCKED",
+    "exact_rows": "BLOCKED",
+    "exact_sequences": "BLOCKED",
+    "overlapping_sequences": "BLOCKED",
+    "group_integrity": "BLOCKED",
+    "conflicting_labels": "BLOCKED",
+    "cross_configuration": "BLOCKED",
+    "required_provenance": "BLOCKED",
+    "unknown_lineage": "BLOCKED"
+  },
+  "leakage_audit": null,
+  "known_overlap_edges": [],
+  "preprocessing_state": null,
+  "limitations": [
+    "Original capture/session/PCAP identities and source row offsets are unresolved",
+    "File and overlap components do not establish independent captures",
+    "Partition-scoped checks cannot run without an admissible candidate split"
+  ],
+  "selected_block_sizes": [
+    50,
+    100,
+    200
+  ],
+  "release_views": [
+    {
+      "block_size": 50,
+      "blocks": 85427,
+      "row_occurrences": 4271350,
+      "files": 13,
+      "verified_capture_blocks": 0,
+      "adjacent_edges": 85414,
+      "component_upper_bound_using_adjacent_edges": 13,
+      "class_distribution": {
+        "counts": {
+          "0": 36169,
+          "1": 2484,
+          "2": 432,
+          "3": 351,
+          "4": 72,
+          "5": 2276,
+          "6": 10887,
+          "7": 740,
+          "8": 4268,
+          "9": 5886,
+          "10": 146,
+          "11": 5986,
+          "12": 7553,
+          "13": 8177
+        },
+        "percentages": {
+          "0": 42.3390731267632,
+          "1": 2.9077457946550855,
+          "2": 0.5056949208095801,
+          "3": 0.41087712315778385,
+          "4": 0.08428248680159668,
+          "5": 2.6642630550060287,
+          "6": 12.744214358458098,
+          "7": 0.8662366699052992,
+          "8": 4.996078523183537,
+          "9": 6.890093296030529,
+          "10": 0.17090615379212662,
+          "11": 7.007152305477191,
+          "12": 8.841466983506386,
+          "13": 9.571915202453557
+        },
+        "missing_classes": [],
+        "majority_classes": [
+          "0"
+        ],
+        "minority_classes": [
+          "4"
+        ],
+        "imbalance_ratio": 502.34722222222223
+      }
+    },
+    {
+      "block_size": 100,
+      "blocks": 42707,
+      "row_occurrences": 4270700,
+      "files": 13,
+      "verified_capture_blocks": 0,
+      "adjacent_edges": 42694,
+      "component_upper_bound_using_adjacent_edges": 13,
+      "class_distribution": {
+        "counts": {
+          "0": 17549,
+          "1": 1242,
+          "2": 217,
+          "3": 176,
+          "4": 36,
+          "5": 1141,
+          "6": 5448,
+          "7": 376,
+          "8": 2152,
+          "9": 3035,
+          "10": 73,
+          "11": 2998,
+          "12": 4129,
+          "13": 4135
+        },
+        "percentages": {
+          "0": 41.091624323881334,
+          "1": 2.9081883531973682,
+          "2": 0.5081134240288477,
+          "3": 0.4121104268621069,
+          "4": 0.08429531458543096,
+          "5": 2.671693165054909,
+          "6": 12.756690940595218,
+          "7": 0.8804177301145011,
+          "8": 5.038986582995761,
+          "9": 7.106563326855082,
+          "10": 0.17093216568712388,
+          "11": 7.0199264757533895,
+          "12": 9.668204275645678,
+          "13": 9.68225349474325
+        },
+        "missing_classes": [],
+        "majority_classes": [
+          "0"
+        ],
+        "minority_classes": [
+          "4"
+        ],
+        "imbalance_ratio": 487.47222222222223
+      }
+    },
+    {
+      "block_size": 200,
+      "blocks": 21347,
+      "row_occurrences": 4269400,
+      "files": 13,
+      "verified_capture_blocks": 0,
+      "adjacent_edges": 21334,
+      "component_upper_bound_using_adjacent_edges": 13,
+      "class_distribution": {
+        "counts": {
+          "0": 8562,
+          "1": 621,
+          "2": 109,
+          "3": 88,
+          "4": 18,
+          "5": 571,
+          "6": 2728,
+          "7": 189,
+          "8": 1087,
+          "9": 1564,
+          "10": 37,
+          "11": 1504,
+          "12": 2161,
+          "13": 2108
+        },
+        "percentages": {
+          "0": 40.10868037663372,
+          "1": 2.909073874549117,
+          "2": 0.5106103902187661,
+          "3": 0.41223591136927906,
+          "4": 0.0843209818709889,
+          "5": 2.674848924907481,
+          "6": 12.77931325244765,
+          "7": 0.8853703096453834,
+          "8": 5.092050405209163,
+          "9": 7.326556424790368,
+          "10": 0.1733264627348105,
+          "11": 7.0454864852204055,
+          "12": 10.123202323511501,
+          "13": 9.874923876891366
+        },
+        "missing_classes": [],
+        "majority_classes": [
+          "0"
+        ],
+        "minority_classes": [
+          "4"
+        ],
+        "imbalance_ratio": 475.6666666666667
+      }
+    }
+  ],
+  "cross_view_content_evidence": [
+    {
+      "counts": {
+        "near_only": 3,
+        "partial_only": 16,
+        "same_features": 68963,
+        "same_features_different_label": 1304,
+        "same_features_same_label": 68159
+      },
+      "larger_block_size": 100,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0035117702833998617,
+        "partial_only": 0.01872944151146593,
+        "same_features": 80.72740468470155,
+        "same_features_different_label": 1.5264494831844733,
+        "same_features_same_label": 79.78625024875039
+      },
+      "smaller_block_count": 85427,
+      "smaller_block_size": 50
+    },
+    {
+      "counts": {
+        "near_only": 3,
+        "partial_only": 16,
+        "same_features": 68963,
+        "same_features_different_label": 2175,
+        "same_features_same_label": 67391
+      },
+      "larger_block_size": 200,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0035117702833998617,
+        "partial_only": 0.01872944151146593,
+        "same_features": 80.72740468470155,
+        "same_features_different_label": 2.5460334554649,
+        "same_features_same_label": 78.88723705620004
+      },
+      "smaller_block_count": 85427,
+      "smaller_block_size": 50
+    },
+    {
+      "counts": {
+        "near_only": 0,
+        "partial_only": 0,
+        "same_features": 42707,
+        "same_features_different_label": 522,
+        "same_features_same_label": 42394
+      },
+      "larger_block_size": 200,
+      "percent_of_smaller_blocks": {
+        "near_only": 0.0,
+        "partial_only": 0.0,
+        "same_features": 100.0,
+        "same_features_different_label": 1.2222820614887488,
+        "same_features_same_label": 99.26709907041
+      },
+      "smaller_block_count": 42707,
+      "smaller_block_size": 100
+    }
+  ],
+  "provenance_evidence": {
+    "verified": {
+      "block_generation": "Paper §3.2 describes chronological sorting, timestamp removal, half-block stride and block-level labels",
+      "coordinates": "Release relative PKL path, zero-based block ordinal and within-block row ordinal",
+      "source_release": "Zenodo v1, DOI 10.5281/zenodo.17406710"
+    },
+    "unresolved": {
+      "original_csv_pcap": null,
+      "reason": "Release provides arrays and scenario totals without per-block original-record keys. Feature equality cannot uniquely identify a capture.",
+      "source_capture_id": null,
+      "source_end_row": null,
+      "source_sequence_id": null,
+      "source_session_id": null,
+      "source_start_row": null,
+      "source_timestamp": null
+    }
+  },
+  "created_at": "2026-12-09T17:21:39+00:00",
+  "manifest_sha256": "9893840c95f1720f754ffdb14a7a6cc2581c8f3a777312b6ea243f76048c9d63"
+}

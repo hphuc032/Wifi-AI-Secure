@@ -22,7 +22,8 @@ def render_alerts() -> None:
 
     try:
         # The extra row indicates whether the filtered list has a next page.
-        events = fetch_history_page(page_size + 1, page * page_size, None, True)
+        with st.spinner("Đang tải cảnh báo đã lưu…"):
+            events = fetch_history_page(page_size + 1, page * page_size, None, True)
     except httpx.TimeoutException:
         _report_error("API cảnh báo phản hồi quá thời gian chờ.")
         return
@@ -50,7 +51,7 @@ def render_alerts() -> None:
         return
 
     visible = {event.event_id: event for event in events[:page_size]}
-    render_event_table(list(visible.values()))
+    render_event_table(list(visible.values()), persisted=True)
     selected = st.selectbox(
         "Chi tiết cảnh báo", list(visible), index=None, key=f"alerts_detail_{page_size}_{page}"
     )

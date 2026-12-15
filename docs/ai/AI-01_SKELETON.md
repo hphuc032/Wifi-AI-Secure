@@ -1,6 +1,6 @@
 # AI-01 Chuẩn bị skeleton train và evaluate
 
-Branch chuẩn bị Wave 0.2, xuất phát từ AI-00 tại `6b9a39d`. PR #6 đã merge vào develop. G0 và các quyết định S0 liên quan vẫn chờ nhóm xác nhận.
+AI-01 thuộc Wave 0.2. PR #6 đã merge vào develop. G0 và các quyết định S0 liên quan vẫn chờ nhóm xác nhận. Phạm vi AI-01 dùng lại các protocol trong `src/models/base.py` và validator trong `src/training/validation.py` đã tích hợp trên develop.
 
 - `src/models/base.py` định nghĩa classifier fit/predict và giao diện detector fit trên mẫu Normal rồi trả score. Adapter sau này phải khai báo chiều score và ngưỡng riêng.
 - `src/training/validation.py` kiểm tra tên/thứ tự cột, chiều, số hữu hạn và nhãn theo schema truyền vào. Tên lớp theo thứ tự canonical do bên gọi cung cấp. Ma trận nhận các hàng dưới dạng sequence và giá trị Python int/float sau transform của DATA.
@@ -12,8 +12,8 @@ Tên feature, thứ tự lớp, nhãn, ma trận và từng hàng feature hoặc
 
 Train phải có mẫu cho mọi lớp trong cấu hình. Validation có thể thiếu lớp và trường `validation_missing_classes` liệt kê chúng theo class order. Cả hai tập được kiểm tra trước khi gọi model factory. Evaluation chụp bản sao metadata dưới dạng JSON hợp lệ, yêu cầu khóa chuỗi và từ chối object không tuần tự hóa được hoặc giá trị không hữu hạn.
 
-Chạy từ thư mục gốc bằng `python -B -m unittest discover -s tests/models -v`. Bộ test gồm 6 test skeleton và 8 test hardening bao phủ các lỗi review, dữ liệu sai kiểu, độ phủ lớp, đầu ra mock, lỗi model và schema thay đổi. Cả 14 test đã chạy đạt trên Python 3.13.9 và Python 3.11.9 portable, chỉ dùng thư viện chuẩn.
+Chạy riêng AI-01 từ thư mục gốc bằng `python -B -m unittest discover -s tests/models -p "test_ai01*.py" -v`. Hai file test dùng thư viện chuẩn, gồm 6 test skeleton và 8 test hardening. Các test kiểm tra cả trường hợp đầu vào lỗi trước khi tạo model, thứ tự lớp, metadata và lỗi model.
 
-Chính sách dependency và lệnh chạy chung chờ G0. Vị trí feature names trong metadata và ranh giới transform chờ S0. Schema AWID3, model production, artifact và metrics thực nghiệm thuộc các wave sau.
+`metadata.feature_names` ghi lại thứ tự cột của lần chạy mock. Việc chốt schema và ranh giới transform chung thuộc S0. Các score đầu vào được kiểm tra theo chiều và tính hữu hạn. Bên gọi chịu trách nhiệm truyền đúng thứ tự lớp.
 
-Sau nghiệm thu AI-00 và xác nhận G0, đồng bộ branch AI chính với develop và đưa phần chuẩn bị đã review vào quy trình AI-01 chính thức. AI-02 xây fixture dùng chung sau nghiệm thu AI-01. AI-03 bổ sung adapter Random Forest sau AI-02 và S0. AI-04 hoàn thiện phần tính metric.
+PR này không bổ sung adapter, fixture dùng chung, tính metric thực nghiệm, preprocessing hoặc inference. Chỉ dùng dữ liệu synthetic với mock trong test.

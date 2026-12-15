@@ -1,12 +1,65 @@
 # APP-AI-COMPAT-02 — XGBoost synthetic handoff
 
-15/12/2026 · Windows x64 · branch `feature/app-ai-compatibility-harness`. Bản tổng hợp COMPAT-04 tách kết quả trên commit sạch khỏi các lượt lịch sử tại mục 1–7.
+15/12/2026 · Windows x64 · branch `feature/app-ai-compatibility-harness`.
+
+## COMPAT-05 — MANUAL VERIFICATION GATE
+
+[Script Windows PowerShell](../../scripts/Verify-AppAiHandoff.ps1) chạy thủ công, không phải GitHub CI. Từ gốc checkout sạch của commit cuối PR #36, dùng CPython 3.11.9 và venv XGBoost có sẵn. Đặt ZIP đã duyệt ngoài Git trong thư mục cục bộ tin cậy, không thay đổi file trong lúc chạy. Script không tải hay tạo artifact. Không truyền token.
+
+```powershell
+$zip = Join-Path $HOME 'Downloads/ai-xgboost-synthetic-app-handoff.zip'
+powershell.exe -NoProfile -File .\scripts\Verify-AppAiHandoff.ps1 -Archive $zip -Python .\.venv-xgb\Scripts\python.exe
+if ($LASTEXITCODE -ne 0) { throw 'Manual verification failed' }
+```
+
+Đối chiếu SHA với HEAD của PR. Giữ log `%TEMP%\app-ai-gate-<GUID>.txt` ngoài Git. Chỉ công nhận log kết thúc bằng `PASS committed HEAD=<SHA>` với đúng SHA cần duyệt. Log ghi UTC, HEAD và trạng thái trước/sau, executable, Python version, SHA-256 ZIP, lệnh pytest, kết quả và exit code. Không công khai đường dẫn tài khoản nếu chia sẻ log. Khi HEAD thay đổi, chạy lại và đưa kết quả vào bình luận PR. Không commit log.
+
+Gate dùng cùng _snapshot với adapter. lstat từ chối symlink ở chính file ZIP và file không thường trước open. Giữ nguyên pin, giới hạn, allowlist 14 tên và rollback. Kiểm tra này không bảo vệ thư mục cha do bên khác kiểm soát hoặc thay đường dẫn đồng thời. Mỗi suite xác thực lại snapshot trước khi xử lý gói.
+
+### Bằng chứng trước commit
+
+Baseline sạch khi bắt đầu `732fe7f2d98a092b775c2a47e9f16be5411e055e`. Đã chạy trên working tree có thay đổi COMPAT-05 bằng Windows PowerShell 5.1, Python 3.11.9 x64. **Chưa có kết quả trên commit cuối.** Chế độ -Preview luôn đánh dấu bằng chứng thử, kể cả khi test đạt. Đã kiểm chứng chế độ mặc định từ chối working tree bẩn, preview từ chối file không tồn tại và digest sai trước pytest (exit 1 từng ca).
+
+```powershell
+$env:APP_AI_ZIP = Join-Path $HOME 'Downloads/ai-xgboost-synthetic-app-handoff.zip'
+$py = '.\.venv-xgb\Scripts\python.exe'
+powershell.exe -NoProfile -File .\scripts\Verify-AppAiHandoff.ps1 -Archive $env:APP_AI_ZIP -Preview
+& $py -m pytest tests/api/check_ai_zip_security.py::test_archive_symlink_rejected_before_read -q -s
+& $py -m pytest tests --ignore=tests/api/test_replay_runtime.py -q -rs --tb=short
+& $py -m pip check
+git diff --check
+```
+
+| Lượt COMPAT-05 | Kết quả | Exit |
+|---|---|---:|
+| check_ai_metadata.py | 19 passed, 2 warnings | 0 |
+| check_ai_zip_security.py | 21 passed | 0 |
+| check_ai_zip.py | 18 passed, 2 warnings, max delta 0.0 | 0 |
+| Symlink chạy riêng (đã tính trong 21) | 1 passed, mô phỏng lstat vì Windows từ chối tạo symlink thật với WinError 1314 | 0 |
+| Regression theo phạm vi mục 5 | 680 passed, 3 skipped DATA thiếu WIFI_ZENODO_ROOT, 2 warnings | 0 |
+| pip check và git diff --check | PASS | 0 |
+
+Ba target gate chạy riêng với `-m pytest tests/api/<tên file> -q -s --tb=short -x`. Script dừng khi exit khác 0, số ca đạt khác 19/21/18 hoặc kết quả không đầy đủ. Cập nhật số kỳ vọng khi review thay đổi test. Kết quả 20 ca security trong COMPAT-04 và mục 6 thuộc revision trước.
+
+### Giới hạn nghiệm thu hiện tại
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Cross-version | NOT VERIFIED |
+| AI test_reject_real_synthetic_exports_before_decode | NOT RUN |
+| test_weight_swap_rollback_and_restore | NOT RUN |
+| Đánh giá độc lập chất lượng khoa học của model | NOT VERIFIED |
+| HTTP/UI qua trình duyệt | HISTORICAL PASS trên 4d4e847 cùng thay đổi COMPAT-02 chưa commit, trước giới hạn ZIP. Không chạy lại trong COMPAT-05. |
+
+Official inference DISABLED. G2/G3/G4 BLOCKED. G5 NOT APPROVED.
+
+## Bằng chứng lịch sử COMPAT-01 đến COMPAT-04
 
 | Phạm vi | Quyết định | Căn cứ |
 |---|---|---|
 | STATIC VERIFIED | PASS | SHA-256 ngoài gói, CRC, 13/13 checksum, metadata, dữ liệu và identity |
-| HTTP VERIFIED | PASS | Hai upload 1.024 hàng, bearer, batch, retry, restart qua loopback |
-| UI VERIFIED | PASS | Chrome thật, Overview, Detection History và Alert Management, xem chi tiết trước và sau restart |
+| HTTP VERIFIED | HISTORICAL PASS | Hai upload 1.024 hàng, bearer, batch, retry, restart qua loopback |
+| UI VERIFIED | HISTORICAL PASS | Chrome thật, Overview, Detection History và Alert Management, xem chi tiết trước và sau restart |
 | INDEPENDENT ARTIFACT ACCEPTANCE (EXPERIMENTAL) | PASS giới hạn | APP chạy độc lập trên đúng ZIP SYNTHETIC / EXPERIMENTAL và so với oracle do AI bàn giao |
 
 Chấp nhận kỹ thuật chỉ áp dụng cho đúng digest dưới đây. APP không xác minh độc lập quá trình huấn luyện hoặc tạo oracle. Không dùng làm đánh giá chất lượng, lựa chọn model hoặc chứng nhận publisher. Official inference DISABLED. G2/G3/G4 BLOCKED. G5 NOT APPROVED.

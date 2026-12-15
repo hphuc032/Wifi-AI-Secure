@@ -1,5 +1,6 @@
 """Security probes for the fixed synthetic handoff. Never substitute the trust pin."""
 from io import BytesIO
+from contextlib import nullcontext
 import os
 from pathlib import Path
 import stat
@@ -31,6 +32,28 @@ def test_reject_before_zip_parser(tmp_path, oversize):
         if oversize:
             opened.assert_not_called()
     assert list(tmp_path.iterdir()) == [archive]
+
+
+def test_archive_symlink_rejected_before_read(tmp_path):
+    target = tmp_path / "target.zip"
+    target.touch()
+    link = tmp_path / "link.zip"
+    try:
+        link.symlink_to(target)
+        metadata = nullcontext()
+    except OSError as exc:
+        if getattr(exc, "winerror", None) != 1314:
+            raise
+        # Windows without Create symbolic links privilege. Only simulate lstat.
+        print("WinError 1314: simulated symlink metadata")
+        metadata = patch.object(Path, "lstat", return_value=os.stat_result(
+            (stat.S_IFLNK | 0o777,) + (0,) * 9
+        ))
+    with metadata, patch.object(Path, "open") as opened, patch.object(adapter, "ZipFile") as parser:
+        with pytest.raises(ValueError, match="Archive symlink"):
+            adapter.receive(link, tmp_path)
+        opened.assert_not_called()
+        parser.assert_not_called()
 
 
 def test_growth_after_stat(tmp_path):

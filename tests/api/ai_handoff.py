@@ -29,7 +29,9 @@ NAMES = frozenset({
 
 
 def _snapshot(archive):
-    info = archive.stat()
+    info = archive.lstat()
+    if stat.S_ISLNK(info.st_mode):
+        raise ValueError("Archive symlink is not allowed")
     if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_ZIP:
         raise ValueError("Invalid archive size or type")
     digest = sha256()

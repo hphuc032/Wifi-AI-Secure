@@ -28,9 +28,11 @@ def dependency(root):
     """Bind one trusted local checkout per process, never an input-supplied Python path."""
     import src.data
     root = root.resolve(strict=True)
-    check(git(root, "rev-parse", "HEAD") == DATA_SHA, "Wave 2 revision")
+    from src.training.conditional_xgb import DATA_PILOT
+    revision = git(root, "rev-parse", "HEAD")
+    check(revision in (DATA_SHA, DATA_PILOT), "Wave 2 revision")
     package = "src/data/awid3_csv_derived"
-    listing = git(root, "ls-tree", "-r", DATA_SHA, package, "src/data/g2_internal.py",
+    listing = git(root, "ls-tree", "-r", revision, package, "src/data/g2_internal.py",
                   "docs/data/G2_INTERNAL_V1.json", "docs/data/awid3_csv_derived_v0_1_0")
     for entry in listing.splitlines():
         meta, path = entry.split("\t")

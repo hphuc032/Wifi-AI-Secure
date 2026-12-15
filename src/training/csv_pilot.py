@@ -19,8 +19,9 @@ from src.models.csv_handoff import export, prepare, verify_package
 from src.models.isolation_forest import IsolationForest, IsolationForestConfig
 from src.models.random_forest import RandomForest, RandomForestConfig
 from src.models.xgboost_classifier import XGBoost, XGBoostConfig
-from src.training.csv_adapter import AI, BINARY, DATA_SHA, Dataset, check, dependency, fixture, git, preflight_real
+from src.training.csv_adapter import AI, BINARY, DATA_SHA, Dataset, check, dependency, fixture, git
 from src.training.validation import Split
+from src.training.conditional_xgb import Approved, DATA_PILOT
 
 
 def peak_bytes():
@@ -41,7 +42,7 @@ def labels(y, classes):
     return [classes[int(i > 0) if classes == BINARY else i] for i in y]
 
 
-def fit_model(family, params, seed, names, classes, train, validation, policy):
+def fit_model(family, params, seed, names, classes, train, validation, policy, positive_weight=None):
     x, y = train
     if family == "if":
         check(set(y) == {"Normal"}, "Normal-only IF")
@@ -70,7 +71,10 @@ def fit_model(family, params, seed, names, classes, train, validation, policy):
         adapter, config = {"rf": (RandomForest, RandomForestConfig),
                            "xgb": (XGBoost, XGBoostConfig)}[family]
         model = adapter(names, classes, config(**params))
-        model.fit(x, y, seed=seed)
+        if positive_weight is None:
+            model.fit(x, y, seed=seed)
+        else:
+            model.fit(x, y, seed=seed, sample_weight=[1.0 if s == "Normal" else positive_weight for s in y])
     return model, None
 
 
@@ -84,13 +88,18 @@ def experiment(view, folder, cfg, family, task, ablate, code):
     check(task in ("binary", "multiclass") and (not anomaly or task == "binary"), "task")
     classes = BINARY if task == "binary" else api.CLASSES
     x, y, selection = view.sample(seed, cfg["max_per_class"], normal_only=anomaly)
-    state = fit_train([(x, y)], names=api.ORDER, split="TRAIN", scope="SYNTHETIC",
-                      selector="NORMAL_ONLY" if anomaly else "ALL", release_id=view.pin,
-                      split_digest=view.split_pin, seed=seed, code_sha=code)
+    if isinstance(view, Approved):
+        check(family == "xgb", "unapproved model")
+        state = view.state
+        check(api.sha(state) == view.state_pin, "state changed")
+    else:
+        state = fit_train([(x, y)], names=api.ORDER, split="TRAIN", scope="SYNTHETIC",
+                          selector="NORMAL_ONLY" if anomaly else "ALL", release_id=view.pin,
+                          split_digest=view.split_pin, seed=seed, code_sha=code)
     pin = api.sha(state)
     z, names = prepare(api, x, state, pin, ablate=ablate)
     state_selection = selection
-    if task == "binary" and not anomaly:
+    if task == "binary" and not anomaly and not isinstance(view, Approved):
         # Samples already sorted by deterministic hash. Balance only the TRAIN view.
         indices = [np.flatnonzero(y == 0), np.flatnonzero(y != 0)]
         n = min(map(len, indices))
@@ -104,6 +113,12 @@ def experiment(view, folder, cfg, family, task, ablate, code):
                    dependencies={p: version(p) for p in ("numpy", "scikit-learn", "torch", "xgboost")},
                    data_commit=DATA_SHA, cap_per_original_class=cfg["max_per_class"],
                    training_support=dict(Counter(labels(y, classes))))
+
+    if isinstance(view, Approved):
+        context.update(view.provenance, state_code_sha=api.decode(state)["code_sha"])
+        # Retain every capped minority example and balance aggregate target weight.
+        if task == "binary":
+            context["positive_weight"] = float((y == 0).sum() / (y != 0).sum())
 
     def batches():
         for raw, ids, _, roles in view.stream(cfg["batch_size"]):
@@ -119,7 +134,8 @@ def experiment(view, folder, cfg, family, task, ablate, code):
 
     fitted = perf_counter()
     model, calibration = fit_model(family, cfg["models"][family], seed, names, classes,
-                                   (z.tolist(), labels(y, classes)), validation, cfg["calibration"])
+                                   (z.tolist(), labels(y, classes)), validation, cfg["calibration"],
+                                   context.get("positive_weight"))
     fit_seconds = perf_counter() - fitted
     context["parameters"] = asdict(model.config)
     elapsed = 0.0
@@ -169,6 +185,10 @@ def execute(view, out, cfg, code):
     identity = dict(config=cfg, ai=code, data=DATA_SHA, dataset=view.pin, split=view.split_pin,
                     dependencies=env, python=platform.python_version(), source="SYNTHETIC",
                     mode="EXPERIMENTAL")
+    real = isinstance(view, Approved)
+    if real:
+        check(api.sha(view.state) == view.state_pin, "state drift")
+        identity.update(view.provenance, data=DATA_PILOT, state_sha256=view.state_pin)
     out.mkdir(parents=True, exist_ok=True)
     run = out / "run.json"
     if run.exists():
@@ -177,9 +197,10 @@ def execute(view, out, cfg, code):
         check(not any(out.iterdir()), "nonempty destination")
         run.write_bytes(api.canonical(identity))
     summary = {}
-    for family in ("xgb", "rf", "ff", "if"):
-        for task in (("binary",) if family == "if" else ("binary", "multiclass")):
-            for ablate in (False, True):
+    families = ("xgb",) if real else ("xgb", "rf", "ff", "if")
+    for family in families:
+        for ablate in ((False,) if real else (False, True)):
+            for task in (("binary",) if family == "if" else ("binary", "multiclass")):
                 name = f"{family}-{task}" + ("-without-type" if ablate else "")
                 dest = out / name
                 if not dest.exists():
@@ -197,8 +218,15 @@ def execute(view, out, cfg, code):
                 check(context["family"] == family and context["task"] == task and context["ablate"] == ablate
                       and context["split"] == view.split_pin and context["code_sha"] == code
                       and context["state_sha256"] == hashes["state.json"], "checkpoint metadata")
+                if real:
+                    check(context["approval_sha256"] == view.owner_pin and context["dataset"] == view.pin
+                          and hashes["state.json"] == view.state_pin and report["comparable"],
+                          "approval checkpoint")
                 if family == "xgb" and not ablate:
                     check(report["manifest_sha256"] == hashes["manifest.json"], "handoff pin")
+                    if real:
+                        verify_package(api, dest, report["manifest_sha256"])
+                        print(name, report["manifest_sha256"], flush=True)
                 if ablate:
                     base = summary[f"{family}-{task}"]
                     check(base["selection"] == context["selection"] and base["state"] == context["state_sha256"],
@@ -219,27 +247,35 @@ def main():
     parser.add_argument("--approval", type=Path)
     args = parser.parse_args()
     api = dependency(Path(os.environ["WAVE2_ROOT"]))
-    if args.mode == "real":
-        try:
-            preflight_real(api, args.approval, args.trusted_sha)
-        except (ValueError, OSError, KeyError, TypeError) as exc:
-            parser.error(f"BLOCKED: {exc}")
-        parser.error("real training disabled")
     if args.mode == "verify":
         print("max delta", verify_package(api, args.out, args.trusted_sha))
         return
+    if args.mode == "real" and not (args.approval and args.trusted_sha):
+        parser.error("BLOCKED: no reviewed DATA decision")
     check(not git(AI, "status", "--porcelain"), "clean AI checkout required")
     with TemporaryDirectory() as temp:
         root = Path(temp)
-        view = Dataset(api, *fixture(root, api), root)
-        summary = execute(view, args.out, api.decode(args.config.read_bytes()), git(AI, "rev-parse", "HEAD"))
+        cfg = api.decode(args.config.read_bytes())
+        if args.mode == "real":
+            try:
+                view = Approved(api, args.approval.parent / "raw" if args.approval else None,
+                                args.out, args.approval, args.trusted_sha, cfg)
+                check(not args.out.resolve().is_relative_to(args.approval.resolve().parent),
+                      "output must be separate from inputs")
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                parser.error(f"BLOCKED: {exc}")
+        else:
+            view = Dataset(api, *fixture(root, api), root)
+        if args.mode == "real":
+            args.out = args.out / "models"
+        summary = execute(view, args.out, cfg, git(AI, "rev-parse", "HEAD"))
         output = api.canonical(summary)
         path = args.out / "comparison.json"
         if path.exists():
             check(path.read_bytes() == output, "summary checkpoint mismatch")
         else:
             path.write_bytes(output)
-        print(api.sha(output), len(summary), "experiments", "SYNTHETIC")
+        print(api.sha(output), len(summary), "experiments", "EXPLORATORY" if args.mode == "real" else "SYNTHETIC")
 
 
 if __name__ == "__main__":

@@ -57,7 +57,7 @@ class XGBoost:
             "model_label_mapping": self.model_label_mapping,
         }
 
-    def fit(self, features, labels, *, seed):
+    def fit(self, features, labels, *, seed, sample_weight=None):
         if type(seed) is not int or not 0 <= seed < 2**32:
             raise ValueError("invalid seed")
         rows, labels = validate_split(
@@ -70,7 +70,13 @@ class XGBoost:
                      {"objective": "multi:softprob", "num_class": len(mapping)})
         model = XGBClassifier(**asdict(self.config), **objective, random_state=seed,
                               tree_method="hist", device="cpu")
-        model.fit(rows, [mapping[label] for label in labels])
+        kwargs = {}
+        if sample_weight is not None:
+            if len(sample_weight) != len(rows) or not all(
+                    type(w) in (int, float) and isfinite(w) and w > 0 for w in sample_weight):
+                raise ValueError("invalid TRAIN weights")
+            kwargs["sample_weight"] = sample_weight
+        model.fit(rows, [mapping[label] for label in labels], **kwargs)
         if tuple(model.classes_) != tuple(range(len(mapping))):
             raise ValueError("XGBoost class IDs differ from canonical model order")
         self._model = model

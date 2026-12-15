@@ -5,12 +5,19 @@ from xgboost import XGBClassifier
 from src.models.verified_replay_bundle import loaded_model_sha256
 from src.models.xgboost_classifier import XGBoost, XGBoostConfig
 from src.training.csv_adapter import BINARY, check
+from src.training import conditional_xgb as gate
 
 
 def prepare(api, raw, state, pin, *, ablate=False):
     from src.data.awid3_csv_derived.transform import transform
 
-    prepared, meta = transform(raw, names=api.ORDER, state_bytes=state, expected_sha256=pin)
+    check(api.sha(state) == pin, "state pin")
+    frozen = api.decode(state)
+    if frozen["source"] == gate.SOURCE:
+        from src.data.awid3_csv_derived.conditional import transform_frozen
+        prepared, meta = transform_frozen(raw, api.ORDER, state, pin)
+    else:
+        prepared, meta = transform(raw, names=api.ORDER, state_bytes=state, expected_sha256=pin)
     names = api.SPECIFICATION["prepared"]
     check(meta["feature_order_sha256"] == api.digest(names) and
           meta["schema"] == api.digest(api.SPECIFICATION), "projection identity")
@@ -32,7 +39,7 @@ def export(api, folder, model, state, context, raw, prepared):
              "state.json": state, "reference.json": api.canonical(reference)}
     for name, data in files.items():
         (folder / name).write_bytes(data)
-    manifest = dict(version="m2-xgb/v1", execution_mode="EXPERIMENTAL", source="SYNTHETIC",
+    manifest = dict(version="m2-xgb/v1", execution_mode="EXPERIMENTAL", source=context.get("source", "SYNTHETIC"),
                     model_name="xgboost", model_version="m2-v1", context=context,
                     raw_order=api.ORDER, feature_order=model.feature_names, feature_dtype="<f8",
                     class_order=model.class_order, mapping=api.PINS,
@@ -54,9 +61,15 @@ def verify_package(api, folder, trusted_sha):
 
     m = api.decode(read("manifest.json", trusted_sha))
     c = m["context"]
+    real = m["source"] == gate.SOURCE
+    if real:
+        from src.data.awid3_csv_derived.temporal import PIN
+        check(gate.reviewed(c["approval_sha256"]) and c["sequence_sha256"] == PIN
+              and c["capture_independent"] is False and c["evaluation"] == "EXPLORATORY",
+              "untrusted real provenance")
     order = BINARY if c["task"] == "binary" else api.CLASSES
     check(m["version"] == "m2-xgb/v1" and m["execution_mode"] == "EXPERIMENTAL"
-          and m["source"] == "SYNTHETIC" and m["model_name"] == "xgboost"
+          and m["source"] == c.get("source", "SYNTHETIC") and m["source"] in ("SYNTHETIC", gate.SOURCE) and m["model_name"] == "xgboost"
           and m["model_version"] == "m2-v1" and m["mapping"] == api.PINS
           and m["feature_dtype"] == "<f8" and m["raw_order"] == list(api.ORDER)
           and m["feature_order"] == api.SPECIFICATION["prepared"]
@@ -68,7 +81,7 @@ def verify_package(api, folder, trusted_sha):
           and payload.startswith(b"{L" + (7).to_bytes(8, "big") + b"learner{"), "UBJ identity")
     s = api.decode(state)
     check(s["release_id"] == c["dataset"] and s["split_digest"] == c["split"]
-          and s["code_sha"] == c["code_sha"] and s["seed"] == c["seed"]
+          and s["source"] == m["source"] and s["code_sha"] == (c["state_code_sha"] if real else c["code_sha"]) and s["seed"] == c["seed"]
           and s["selector"] == "ALL" and s["train_sha256"] == c["train_sha256"], "state binding")
     ref = api.decode(reference)
     x, names = prepare(api, np.array(ref["raw"], dtype="<f8"), state, c["state_sha256"])

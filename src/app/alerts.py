@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 def render_alerts() -> None:
     st.caption("`alert=true` là cờ cảnh báo của sự kiện. Trạng thái xử lý chưa được theo dõi.")
-    page_size = st.selectbox("Cảnh báo mỗi trang", PAGE_SIZES)
+    page_size = st.selectbox("Cảnh báo mỗi trang", PAGE_SIZES, width=260)
     if st.session_state.get("alerts_page_size") != page_size:
         st.session_state.alerts_page_size = page_size
         st.session_state.alerts_page = 0

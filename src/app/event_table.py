@@ -53,4 +53,16 @@ def render_event_table(events: Sequence[DetectionEvent], *, persisted: bool = Fa
                 anomaly_severity=_severity(event.details, "anomaly") if experimental else None,
             )
         rows.append(row)
-    st.dataframe(rows, hide_index=True)
+    st.dataframe(
+        rows, hide_index=True, width="stretch",
+        column_order=["timestamp", "predicted_label", "alert", "confidence", "source",
+                      "model_name", "model_version", "event_id", "anomaly_score"]
+        + (["display_mode", "classification_severity", "anomaly_severity"] if persisted else []),
+        column_config={
+            "timestamp": "Thời gian (UTC)", "predicted_label": "Nhãn dự đoán",
+            "alert": st.column_config.CheckboxColumn("Cảnh báo"),
+            "confidence": st.column_config.NumberColumn("Confidence", format="percent"),
+            "source": "Nguồn", "model_name": "Mô hình", "model_version": "Phiên bản",
+            "anomaly_score": "Anomaly score", "display_mode": "Chế độ",
+        },
+    )

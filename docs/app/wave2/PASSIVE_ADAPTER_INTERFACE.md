@@ -13,6 +13,30 @@ See the [Wave 1 architecture](../wave1/PASSIVE_CAPTURE_ARCHITECTURE.md).
 | Offline observation | Immutable synthetic header description with ordinal (nonnegative integer), wrapper and revision, original and available byte counts, integrity and completeness status, field presence and applicability masks (nine booleans each), ordered names and typed values. No payload or device identifiers. |
 | Comparison context | Separate owner-pinned reference ID and state identity. Domain-only negative probes require neither a model nor a fitted state. Missing authority for comparison blocks projection. |
 
+## Validation decision table | SPECIFIED, NOT RUN
+
+Evaluate in order on one immutable offline snapshot. Only a successful gate
+advances to the next. Stop at the first failed gate. A known violation takes
+precedence over missing review evidence at that gate. HOLD is reserved for
+pending owner evidence on an otherwise eligible observation. Missing input
+fields and missing permission to read a fixture are always REJECT.
+
+| Gate | Required check | Decision on failure |
+|---|---|---|
+| 1 | Authorized offline fixture, scope, integrity and sequence. Refuse client-supplied Prepared71, replay uploads and live sources before decoding. | REJECT unauthorized, expired, altered or wrong input |
+| 2 | Allowlisted WLAN link type, encapsulation and revision with consistent wrapper boundaries | REJECT Ethernet, USER0, unknown or malformed wrapper |
+| 3 | Original and captured lengths are positive, comparable and consistent with available bytes | REJECT missing, unverifiable or impossible counts |
+| 4 | No truncation, complete WLAN header including all required variable fields | REJECT short records, incomplete headers or out-of-bounds offsets |
+| 5 | Radiotap presence and extent, FCS presence, integrity and padding are explicit where applicable | REJECT ambiguous or inconsistent record metadata. HOLD if fully described but DATA exporter accounting awaits review |
+| 6 | Duration versus ID interpretation is unambiguous for this frame | REJECT unresolved Duration/ID or PS-Poll association ID offered as duration |
+| 7 | Type/subtype pair and flag applicability established for the supported family | REJECT reserved, unknown or non-applicable combinations |
+| 8 | All nine [Raw fields](RAW9_VALIDATION.md) present exactly once with correct dtype, domain and order | REJECT any missing, ambiguous, invalid or reordered field |
+| 9 | DATA-approved mapping and [frozen state](PREPARED71_EVIDENCE.md) identity match the scoped review record | REJECT conflicting identity or invalid scope. HOLD pending mapping approval or independent state evidence |
+
+All nine gates must pass for ACCEPT. No timer, default, successful decode or
+prior replay approval promotes HOLD. Require fresh review and revalidation
+from gate 1. The current evidence cannot establish passive ACCEPT.
+
 Validate the envelope before allocating rows. Reject duplicate ordinals or gaps
 as incomplete evidence. Repeated feature values at distinct ordinals are valid.
 
@@ -32,16 +56,20 @@ integrity, invalid FCS, malformed offsets, unsupported families, reserved or
 ambiguous values and false or unknown presence/applicability. A descriptor
 alone cannot certify the completeness of an underlying record.
 
-- **Eligible** returns a private, immutable ordered Raw 9 snapshot and ordinal
+- **ACCEPT** returns a private, immutable ordered Raw 9 snapshot and ordinal
   to the offline comparator only. Batch consecutive rows as C-contiguous
   little-endian float64. Keep provenance outside the matrix. Apply the
   [field rules](RAW9_VALIDATION.md) on the same snapshot used downstream.
-- **Rejected** returns one bounded reason (FRAME, MISSING, TYPE or DOMAIN),
-  no row. Count the rejection and invalidate the comparison window. Never
-  compact survivors into a successful comparison.
-- **Blocked** stops the run on authorization, schema, version, integrity of
-  fixture bytes, comparator or resource failure. Discard pending results.
-  No partial publication, retry with guessed data or fallback to replay.
+- **HOLD** discards the candidate and records only a bounded evidence-gap
+  counter in memory. Do not queue a row for later release.
+- **REJECT** discards the candidate and increments a bounded failure counter.
+  Stop the run on authorization, schema, version, integrity or resource failure.
+
+HOLD and REJECT invalidate the comparison window. Release no Raw 9 output,
+perform no preprocessing, prediction or persistence and discard pending rows.
+Never compact survivors, correct, clip, impute, infer defaults or substitute
+fields. ACCEPT permits only the scoped offline comparison. No outcome grants
+access to XGBoost, APP-12.2, SQLite, FastAPI or Streamlit.
 
 ## Resource, privacy and failure policy
 

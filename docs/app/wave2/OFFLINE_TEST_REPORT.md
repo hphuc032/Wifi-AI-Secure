@@ -3,11 +3,20 @@
 Documentation alignment baseline `ca8dc04fd9a2b595900de145a7409307ddd3f004`
 (Wave 1 merged via PR #41). The APP results below predate this merge.
 
-## Historical APP checks
+PR #42 review baseline `7f5b57bdbd43c022b46286b9f9581cab1f0def12`.
+The [decision table](PASSIVE_ADAPTER_INTERFACE.md) is SPECIFIED. Its adapter
+cases are NOT RUN. Historical commands below are for reproduction only.
 
-Executed on branch `feature/app-wave2-offline-feature-compatibility` at
-`3920a1239add2680c4b3c965e6232d59686772cc`, Wave 1 docs above develop
-`7c9d32d2ca4c039799fec2e529439f5f1e630bc7`. Windows, Python 3.11.9,
+## Historical APP checks | TESTED
+
+When APP reported these checks, the working HEAD on
+`feature/app-wave2-offline-feature-compatibility` was
+`3920a1239add2680c4b3c965e6232d59686772cc`. That commit added only Wave 1
+documentation above develop `7c9d32d2ca4c039799fec2e529439f5f1e630bc7`.
+It contains no Wave 2 runtime test evidence. This report records the
+historical APP commands, environment, results and warnings.
+
+Windows, Python 3.11.9,
 NumPy 2.4.6. Run from repository root with the DATA Git object available.
 
 - Static comparison **PASS** for ordered names, Raw 9 and Prepared 71,
@@ -87,11 +96,18 @@ DATA acceptance. See [required evidence](PREPARED71_EVIDENCE.md).
 | O3 | Truncation, invalid integrity, inconsistent length, unknown wrapper, ambiguous Duration/ID, reserved pair | No row or projection, bounded reason only |
 | O3a | Synthetic descriptor with caplen=24, original_length=100 and all nine fields apparently extractable | Reject as truncated before extraction. Zero rows, transforms, predictions or writes |
 | O3b | Missing counts, caplen above original, byte-count discrepancy or truncation flag with equal counts | Reject. Equal verified counts without truncation permit only the next checks |
+| O3c | Ethernet or USER0, then a separate WLAN record with equal counts but incomplete header | REJECT at gate 2 or 4 respectively |
+| O3d | Ambiguous Radiotap length, FCS inclusion or padding versus complete metadata awaiting DATA accounting | REJECT malformed/ambiguous record. HOLD only the fully described pending convention |
+| O3e | PS-Poll ID presented as duration, unresolved Duration/ID, non-applicable or absent flag | REJECT even with in-range numeric values |
+| O3f | Client Prepared71, including correctly shaped data | REJECT at source gate before decoding |
+| O3g | Otherwise valid fixture lacking mapping approval or independent state evidence, then a confirmed digest conflict | HOLD for pending evidence. REJECT the conflict on fresh evaluation |
 | O4 | Expired approval, modified bytes, changed Train hash, wrong scope, stale oracle | Deny before use, no fallback |
 | O5 | Approved frozen extrema, constants, out-of-Train-range values within domain, 1/255/256/257 rows | Match independent 71 columns, one transform per Raw batch, zero on oracle, final split 256+1 |
 | O6 | Wrong pair bit, shifted flags, one missing reference, changed tolerance | Block acceptance and report aggregate mismatches |
 | O7 | Queue bounds ±1, slow drain, crash, cancellation and restart | Loss accounted, comparison invalidated, no residue or auto-resume |
 | O8 | Sensitive sentinel and simulated replay routing attempt | No log leakage, network, prediction, database writes or dashboard changes |
 
-O1–O8 require the proposed adapter or owner evidence. No physical capture,
+For every HOLD/REJECT assert zero Raw rows released, zero transform and
+prediction calls, zero persistence and no fallback. O1 requires all nine
+gates for ACCEPT. O1–O8 require the proposed adapter or owner evidence. No physical capture,
 traffic generation, training, independent Test or inference was performed.

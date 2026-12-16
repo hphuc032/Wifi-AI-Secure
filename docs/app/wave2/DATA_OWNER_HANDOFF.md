@@ -13,6 +13,46 @@ or external delivery is claimed.
 | DATA + AI | Record both decisions against the same fixture, contract, state, procedure and allowed scope. Resolve any disagreement before execution. | BLOCKED |
 | Tiến Đạt · APP A01/A02 | [Interface](PASSIVE_ADAPTER_INTERFACE.md) and [evidence](OFFLINE_TEST_REPORT.md). Review outstanding O1–O8, failure isolation and cleanup. | Partial evidence only |
 
+## APP contribution to WAVE2 FINAL ACCEPTANCE HANDOFF
+
+Use this checklist as the APP index in the shared package. Baseline PR #42
+`7f5b57bdbd43c022b46286b9f9581cab1f0def12` plus the pending documentation
+diff. Include the four documents below and this index once. Attach the
+reviewed revision and decisions in the shared package after owner review.
+
+- TESTED historically by APP. Use [OFFLINE_TEST_REPORT.md](OFFLINE_TEST_REPORT.md)
+  for commands, environment, results and warnings. `3920a12` identifies the
+  working HEAD at reporting time. It contains only Wave 1 documentation changes.
+- OWNER-REPORTED by AI at local `bc95223`. Independent parity awaits M01.
+- SPECIFIED decision gates and fixtures O1–O8 including O3a–O3g. Adapter
+  execution NOT RUN. Review A01/A02 before any integration claim.
+- Request DATA decisions on D01/D02 and joint AI review. Project Owner
+  retains Feature Mapping Acceptance and Wave 3 decisions. Neither follows
+  automatically from an individual offline ACCEPT.
+
+### SHA-256 inventory
+
+Hashes cover the exact UTF-8 LF file bytes in this review snapshot. Compare
+before any checkout conversion or packaging. CRLF changes the digest.
+Record this index's own digest externally in the shared inventory to avoid
+self-reference. Recompute after edits. Hashes alone grant no approval.
+
+| File | SHA-256 |
+|---|---|
+| OFFLINE_TEST_REPORT.md | `7E22D4801C457B2CD094C244015BF61F9BD968F21ABB4065174172A2940BED75` |
+| PASSIVE_ADAPTER_INTERFACE.md | `E146C5AB4C07E8E24E64EF197F3A90AF3E5DF69D25EB8F7ED028644DD753EDB4` |
+| PREPARED71_EVIDENCE.md | `E9E5D276ACDAFC0B901C3223E57B91B1E747F9C5723C5304AD2D12D292694F1E` |
+| RAW9_VALIDATION.md | `8BAC55E8B0D9229B8840FFAABE8BED887EC969D672B2B44AB3A5CCB3DB22FECC` |
+
+From the repository root in PowerShell, record both HEAD and working changes.
+
+```powershell
+git rev-parse HEAD
+git status --short
+git diff --check
+Get-ChildItem docs/app/wave2/*.md | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
+```
+
 ## Review checklist
 
 - [ ] Obtain the [AI Owner report](OFFLINE_TEST_REPORT.md) and reviewable

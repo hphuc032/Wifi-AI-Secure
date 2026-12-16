@@ -53,11 +53,19 @@ class LocalM2Config(M2RuntimeConfig):
 
 class M2Execution:
     manifest_type = M2Manifest
+    source_prefix = "synthetic_m2"
+
+    def _trusted_pin(self):
+        return OWNER_PINS[self.profile.task]
+
+    def _load_profile(self, config):
+        require(type(config) is LocalM2Config, "synthetic profile required")
+        return config._validated()
 
     def __init__(self, config):
-        _, self.profile, self._model, m, state, ref = config._validated()
+        _, self.profile, self._model, m, state, ref = self._load_profile(config)
         self._lock = RLock()
-        self._source = f"synthetic_m2_{config.task}"
+        self._source = f"{self.source_prefix}_{config.task}"
         self._projection = M2Provenance(
             model_name=m["model_name"], model_version=m["model_version"],
             model_artifact_sha256=m["model_artifact_sha256"],
@@ -86,8 +94,8 @@ class M2Execution:
 
     def declaration(self, mode):
         names = RAW if mode == "raw" else PREPARED
-        return M2Manifest(**self.app_provenance(), input_source=self._source, input_mode=mode,
-                          training_source_declared="SYNTHETIC",
+        return self.manifest_type(**self.app_provenance(), input_source=self._source, input_mode=mode,
+                          training_source_declared=self._pin["source"],
                           feature_columns=[dict(name=name, dtype="float64") for name in names])
 
     def verify_csv(self, manifest, payload, count):
@@ -106,7 +114,7 @@ class M2Execution:
     def restore(self, pin):
         with self._lock:
             try:
-                require(pin == self._pin and OWNER_PINS[self.profile.task] == pin["manifest_sha256"],
+                require(pin == self._pin and self._trusted_pin() == pin["manifest_sha256"],
                         "M2 pin")
                 _, state, _ = inspect_files(self.profile)
                 require(state == self._state and loaded_model_sha256(self._model)

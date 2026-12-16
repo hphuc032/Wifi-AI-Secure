@@ -301,6 +301,7 @@ def create_experimental_replay(
             total_rows=total_rows,
             provenance=provenance | {"bundle_identity": pin},
             csv_payload=csv_payload,
+            stage_payload=not hasattr(execution, "reference_payload"),
         )
     except ReplayConflict:
         existing = repository.get_replay(replay_id)
@@ -369,7 +370,10 @@ def replay_experimental_batch(
                 next_row=int(current["next_row"]),
                 events=existing,
             )
-        csv_payload = repository.get_payload(replay_id)
+        if hasattr(execution, "reference_payload"):
+            csv_payload = execution.reference_payload(manifest.input_mode)
+        else:
+            csv_payload = repository.get_payload(replay_id)
         if hashlib.sha256(csv_payload).hexdigest() != run["csv_sha256"]:
             raise HTTPException(409, "Staged replay checksum mismatch")
         if hasattr(execution, "verify_csv"):
@@ -427,6 +431,8 @@ def replay_experimental_batch(
                 )
                 for offset, event in enumerate(produced)
             ]
+            if hasattr(execution, "validate_history"):
+                execution.validate_history(events, manifest, replay_id, payload.start_row)
     except IdentityMismatch:
         raise _identity_error() from None
     except Exception:

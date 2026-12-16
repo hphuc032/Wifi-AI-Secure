@@ -54,7 +54,7 @@ class M2RuntimeConfig:
         """Run only with a reviewed task pin. Never return a native handle."""
         return self._validated()[0]
 
-    def _validated(self):
+    def _authorized_snapshot(self):
         require(self.task in CLASSES, "unsupported M2 task")
         # Never source a pin from the package, request or regression expectations.
         pin = OWNER_PINS.get(self.task)
@@ -64,11 +64,15 @@ class M2RuntimeConfig:
         profile = M2Profile(directory, self.task, pin)
         manifest, state, ref, payload = inspect_snapshot(profile)
         validate_metadata(self.task, manifest, state)
+        return profile, manifest, state, ref, payload
+
+    def _validated(self):
+        profile, manifest, state, ref, payload = self._authorized_snapshot()
         raw, prepared = validate_reference_arrays(manifest, ref)
         projected = np.vstack([transform(raw[i:i + 256], state) for i in range(0, len(raw), 256)])
         require(np.array_equal(projected, prepared), "prepared parity")
 
-        # AI csv_handoff.verify_package at be2d1e6. Only verified snapshot bytes
+        # AI csv_handoff.verify_package at be2d1e6 and 0a2f794. Only verified snapshot bytes
         # reach the native loader, never a freshly reopened filesystem path.
         from xgboost import XGBClassifier
         from src.models.verified_replay_bundle import loaded_model_sha256

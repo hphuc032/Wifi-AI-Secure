@@ -32,7 +32,7 @@ Expand-Archive -LiteralPath "$Stage\..\p2d-source.zip" -DestinationPath $Stage -
 $design = Join-Path $Stage 'src/app/design.py'
 $ui = [IO.File]::ReadAllText($design)
 if (!$ui.Contains('WiFi-AI Secure  ·  v0.1.0')) {throw 'Check dashboard version label'}
-[IO.File]::WriteAllText($design,$ui.Replace('WiFi-AI Secure  ·  v0.1.0','WiFi-AI Secure P2D  ·  v0.2.0'),[Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($design,$ui.Replace('WiFi-AI Secure  ·  v0.1.0','WiFi-AI Secure P2D  ·  v0.3.0'),[Text.UTF8Encoding]::new($false))
 # Plotly clips multi-digit tick labels with the web chart's 8px left margin.
 $metrics = Join-Path $Stage 'src/app/dashboard_metrics.py'
 $chart = [IO.File]::ReadAllText($metrics)
@@ -45,3 +45,15 @@ $entry = [IO.File]::ReadAllText($main)
 $original = 'from src.app.csv_replay_view import render_csv_replay'
 if (!$entry.Contains($original)) {throw 'Check CSV entry point'}
 [IO.File]::WriteAllText($main,$entry.Replace($original,'from src.app.offline_csv import render_csv_replay'),[Text.UTF8Encoding]::new($false))
+Copy-Item -LiteralPath "$PSScriptRoot/pcap_review.py" -Destination "$Stage/src/app/pcap_review.py"
+$ui = [IO.File]::ReadAllText($design)
+if (!$ui.Contains('"CSV Offline")')) {throw 'Check navigation'}
+[IO.File]::WriteAllText($design,$ui.Replace('"CSV Offline")','"CSV Offline", "PCAP Offline")'),[Text.UTF8Encoding]::new($false))
+$entry = [IO.File]::ReadAllText($main).Replace('"CSV Offline": "Offline"', '"CSV Offline": "Offline", "PCAP Offline": "Offline"')
+$entry += @"
+
+elif page == "PCAP Offline":
+    from src.app.pcap_review import render
+    render()
+"@
+[IO.File]::WriteAllText($main,$entry,[Text.UTF8Encoding]::new($false))

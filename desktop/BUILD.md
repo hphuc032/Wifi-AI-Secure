@@ -51,3 +51,11 @@ Windows x64 unsigned WiFi-AI Secure P2D 0.2.0 Setup.exe, 212455465 bytes, SHA-25
 Desktop-only Raw9 experimental CSV predictions run in memory using the verified snapshot and existing transform. No changes to web, replay permissions, gates, training or capture. Keep the private archive separate.
 
 Run the packaged runtime with -B desktop/check_offline_csv.py and the pinned ZIP path. For each task the staged runtime matched all 257 reference labels and selected probabilities, rejected 14 invalid inputs and accepted 10000 rows. Installed launcher passed web, wrong ZIP rejection and both tasks. Seven Streamlit pages passed. Local Chrome upload and CSV download matched both synthetic rows per task. Invalid replacement files showed a line error. The temporary replay databases stayed at 514 events each (Binary 74 alerts, Multiclass 116), two runs and zero CSV payloads. Both sessions shut down cleanly. Existing SQLite checksum and shortcuts verified after installation. No external field accuracy or clean disconnected VM evaluation. The shared sidebar can report unknown model status. The CSV heading and output task identify the selected experiment.
+
+## P2D 0.3.0 | 2026-12-17
+
+Unsigned Windows x64 WiFi-AI Secure P2D 0.3.0 Setup.exe, 212459913 bytes, SHA-256 0C8FA493893B7F3F6CA90A105CA838FDA6E56A1C36880673F117552B426D0AEE.
+
+Desktop staging adds an offline review page. No PCAP model path, capture interface, raw export or persistent packet storage. D01 and D02 UNKNOWN. Seven mappings CONDITIONAL. No ACCEPT. Wave 3 and release gates unchanged.
+
+Run the packaged python.exe -B desktop/check_pcap.py for seven synthetic test groups. Staged and installed runs passed. All eight staged AppTest pages passed. Installed Chrome localhost checks without model ZIP verified upload, JSON export and removal of synthetic PCAP and PCAPNG samples (one HOLD and one REJECT each), rejection of an invalid file, no sentinel payload or filename in JSON, no added events or replay runs. Launcher web startup and invalid ZIP rejection passed. Silent installation preserved the user database hash and verified shortcuts. Downloads installer hash matched. No field captures, AI parity rerun or live evaluation.

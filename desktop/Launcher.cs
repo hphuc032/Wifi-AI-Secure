@@ -8,7 +8,7 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("WiFi-AI Secure P2D")]
 [assembly: AssemblyProduct("WiFi-AI Secure P2D")]
-[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
 
 class Launcher : Form {
     const string Product = "WiFi-AI Secure P2D";
@@ -77,7 +77,7 @@ class Launcher : Form {
 
     Launcher(bool test) {
         smoke = test;
-        Text = Product + " v0.2.0";
+        Text = Product + " v0.3.0";
         Font = new Font("Segoe UI",10);
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(544,416);
@@ -90,14 +90,14 @@ class Launcher : Form {
         TextAt(new Label(),Product,49,51,21,true,ink);
         TextAt(status,"Đang khởi động…",108,53,11,true,teal);
         profile.DropDownStyle = ComboBoxStyle.DropDownList;
-        profile.Items.AddRange(new object[]{"Dashboard  ·  Dữ liệu đã lưu và MOCK / DEMO",
+        profile.Items.AddRange(new object[]{"Dashboard  ·  PCAP Offline và MOCK / DEMO",
             "XGBoost Binary  ·  AWID3 Replay + CSV Offline",
             "XGBoost Multiclass  ·  AWID3 Replay + CSV Offline"});
         profile.SetBounds(28,170,485,38);
         Controls.Add(profile);
         profile.SelectedIndexChanged += delegate {
             note.Text = profile.SelectedIndex == 0 ?
-                "Chọn MOCK / DEMO trong Tổng quan để xem dữ liệu mẫu. CSV Offline chỉ kiểm tra định dạng." :
+                "Mở PCAP Offline để kiểm tra tệp Wi-Fi và tải báo cáo. Không cần ZIP. AI cho PCAP đang khóa." :
                 "Cần ZIP riêng đã được cấp quyền. Sau khi chạy mẫu, mở CSV Offline để dự đoán dữ liệu Raw 9 mới.";
         };
         TextAt(note,"",216,78,10,false,ink);

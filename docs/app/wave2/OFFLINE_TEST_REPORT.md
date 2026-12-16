@@ -1,0 +1,97 @@
+# APP Wave 2 | Offline test evidence
+
+Documentation alignment baseline `ca8dc04fd9a2b595900de145a7409307ddd3f004`
+(Wave 1 merged via PR #41). The APP results below predate this merge.
+
+## Historical APP checks
+
+Executed on branch `feature/app-wave2-offline-feature-compatibility` at
+`3920a1239add2680c4b3c965e6232d59686772cc`, Wave 1 docs above develop
+`7c9d32d2ca4c039799fec2e529439f5f1e630bc7`. Windows, Python 3.11.9,
+NumPy 2.4.6. Run from repository root with the DATA Git object available.
+
+- Static comparison **PASS** for ordered names, Raw 9 and Prepared 71,
+  against the pinned DATA model JSON. No semantic or fitted-state comparison.
+- Numeric guard **PASS** for 59 synthetic invalid matrices. Five structural
+  cases and six mutations for each of nine columns. The bounds-only dictionary
+  deliberately lacks scaling parameters. Only rejection before scaling counts.
+  The numeric seed is a test operand with no claimed frame semantics.
+- [Existing isolation suite](../../../tests/api/test_awid3_isolation.py)
+  **9 passed, 2 warnings in 2.86s**, exit 0. Covers denied approvals,
+  restart refusal, DB separation, staging suppression and nested history
+  features. Warnings concern deprecated OpenTelemetry logs and Starlette
+  httpx TestClient. No private replay, full regression or UI verification.
+
+```powershell
+.\.venv-xgb\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/api/test_awid3_isolation.py -q
+@'
+import csv, json, subprocess
+import numpy as np
+from src.api.m2_preflight import RAW, PREPARED, transform
+ref = 'db035b5d5acb90d7e75bab8d648d23b3c065e94d:docs/data/awid3_csv_derived_v0_1_0/'
+data = json.loads(subprocess.check_output(['git','show',ref+'AWID3_MODEL_FEATURE_CONTRACT_V1.json']))
+with open('docs/app/wave1/FEATURE_COMPATIBILITY_MATRIX.csv', encoding='utf-8-sig') as f:
+    rows = list(csv.DictReader(f))
+assert len(RAW)==9 and RAW==data['baseline_raw_order']==[r['feature'] for r in rows]
+assert len(PREPARED)==71 and PREPARED==data['prepared_order']
+bounds = [[int(x) for x in r['integer_domain'].split('..')] for r in rows]
+state = {'spec': {'bounds': bounds}}
+base = np.zeros((1,9), dtype='<f8')
+base[0,0] = 1
+cases = [base[:,:8], np.zeros((1,10)), base[:0], base.repeat(257,0), base.astype('f4')]
+for i,(lo,hi) in enumerate(bounds):
+    for v in (lo-1,hi+1,lo+0.5,np.nan,np.inf,-np.inf):
+        row = base.copy()
+        row[0,i] = v
+        cases.append(row)
+for case in cases:
+    try:
+        transform(case,state)
+    except ValueError as exc:
+        assert str(exc)=='raw domain'
+    else:
+        raise AssertionError('unexpected acceptance')
+print(len(RAW),len(PREPARED),len(cases))
+'@ | .\.venv-xgb\Scripts\python.exe -B -
+```
+
+The second command printed `9 71 59` and exited 0. Run without Python
+optimization so assertions execute.
+
+## AI Wave 2 | OWNER-REPORTED
+
+Quốc Đạt reports local commit `bc952239c98610e1f25ade6273e1e572e846685c`.
+The object was unavailable in this APP checkout. The handoff is unmerged
+and awaits independent review. APP did not reproduce this run.
+
+| Scope | AI Owner report |
+|---|---|
+| Frozen preprocessing, Binary and Multiclass manifests | PASS |
+| Raw 9 → Prepared 71 positive cases | 65/65 PASS |
+| Negative DATA transform cases | 97/97 PASS |
+| Offline synthetic frame fixtures | 11/11 PASS |
+| APP isolation | 9/9 PASS |
+| Maximum numerical delta | 0.0 |
+| Semantic classification | 7 CONDITIONAL, 2 UNKNOWN |
+
+Do not sum these counts with historical APP checks or infer that the 11
+fixtures cover O3a. Semantic compatibility remains **NOT VERIFIED** pending
+DATA acceptance. See [required evidence](PREPARED71_EVIDENCE.md).
+
+## Proposed offline cases only | NOT RUN
+
+| ID | Fixture or perturbation | Required observation |
+|---|---|---|
+| O1 | Approved paired descriptors, explicit zeros, duplicate values at distinct ordinals | Exact ordered rows, no inferred values, no deduplication |
+| O2 | Absent flag versus zero, null, masked cell, object, subclass, swapped names, duplicate column, wrong version | Reject before transform, schema drift stops run |
+| O3 | Truncation, invalid integrity, inconsistent length, unknown wrapper, ambiguous Duration/ID, reserved pair | No row or projection, bounded reason only |
+| O3a | Synthetic descriptor with caplen=24, original_length=100 and all nine fields apparently extractable | Reject as truncated before extraction. Zero rows, transforms, predictions or writes |
+| O3b | Missing counts, caplen above original, byte-count discrepancy or truncation flag with equal counts | Reject. Equal verified counts without truncation permit only the next checks |
+| O4 | Expired approval, modified bytes, changed Train hash, wrong scope, stale oracle | Deny before use, no fallback |
+| O5 | Approved frozen extrema, constants, out-of-Train-range values within domain, 1/255/256/257 rows | Match independent 71 columns, one transform per Raw batch, zero on oracle, final split 256+1 |
+| O6 | Wrong pair bit, shifted flags, one missing reference, changed tolerance | Block acceptance and report aggregate mismatches |
+| O7 | Queue bounds ±1, slow drain, crash, cancellation and restart | Loss accounted, comparison invalidated, no residue or auto-resume |
+| O8 | Sensitive sentinel and simulated replay routing attempt | No log leakage, network, prediction, database writes or dashboard changes |
+
+O1–O8 require the proposed adapter or owner evidence. No physical capture,
+traffic generation, training, independent Test or inference was performed.

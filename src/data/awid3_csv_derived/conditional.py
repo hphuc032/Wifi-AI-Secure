@@ -16,7 +16,10 @@ from .source import POLICY as LABEL_POLICY, RAW
 from .transform import SPECIFICATION, _validate
 
 # Only independently reviewed decision digests may be installed by DATA.
-REVIEWED = frozenset()
+REVIEWED = frozenset({
+    # 293-source temporal pilot, exploratory XGBoost binary and multiclass only.
+    "0a47f82aa6d5ab7dcaf66de8308ef6c33158666976ca174bfa3053c68acc39d3",
+})
 SOURCE = "AWID3_CSV_DERIVED"
 
 

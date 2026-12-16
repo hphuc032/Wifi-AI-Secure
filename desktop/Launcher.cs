@@ -8,7 +8,7 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("WiFi-AI Secure P2D")]
 [assembly: AssemblyProduct("WiFi-AI Secure P2D")]
-[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
 
 class Launcher : Form {
     const string Product = "WiFi-AI Secure P2D";
@@ -28,15 +28,30 @@ class Launcher : Form {
 
     [STAThread]
     static int Main(string[] args) {
+        bool test = args.Length > 0 && args[0] == "--check";
+        int mode = 0;
+        if (test && args.Length > 1) {
+            mode = Array.IndexOf(new[]{"web", "binary", "multiclass"}, args[1]);
+            if (mode < 0 || (mode > 0 && !File.Exists(Environment.GetEnvironmentVariable("P2D_ARCHIVE"))))
+                return 3;
+        }
         bool owner;
-        using (var mutex = new Mutex(true, @"Local\WiFiAISecureP2D", out owner)) {
+        using (var mutex = new Mutex(true, @"Local\WiFiAISecureP2D" + (test ? ".Check" : ""), out owner)) {
             if (!owner) {
+                if (test) return 2;
                 MessageBox.Show("Ứng dụng đang chạy. Hãy mở cửa sổ P2D trên thanh tác vụ.", Product);
                 return 2;
             }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            var form = new Launcher(args.Length == 1 && args[0] == "--check");
+            var form = new Launcher(test);
+            if (test) {
+                form.next = mode;
+                form.profile.SelectedIndex = mode;
+                form.archive = Environment.GetEnvironmentVariable("P2D_ARCHIVE");
+                form.ShowInTaskbar = false;
+                form.Opacity = 0;
+            }
             Application.Run(form);
             return form.Result;
         }

@@ -1,7 +1,8 @@
 # Run from the repository root with PowerShell 7 on Windows x64.
 param(
     [Parameter(Mandatory=$true)][string]$Stage,
-    [Parameter(Mandatory=$true)][string]$BuilderPython
+    [Parameter(Mandatory=$true)][string]$BuilderPython,
+    [string]$ApprovedArchive
 )
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
@@ -24,4 +25,8 @@ if ((Get-AuthenticodeSignature "$Stage\runtime\python.exe").Status -ne 'Valid') 
 & "$PSScriptRoot\compile.ps1" $Stage
 & $BuilderPython "$PSScriptRoot\smoke.py" $Stage
 & "$Stage\runtime\python.exe" -B "$PSScriptRoot\check_views.py"
+$checks = @($Stage)
+if ($ApprovedArchive) { $checks += @('--archive', $ApprovedArchive) }
+& $BuilderPython "$PSScriptRoot\check_launcher.py" @checks
+if ($LASTEXITCODE) {throw 'Launcher check failed'}
 & "$PSScriptRoot\package.ps1" $Stage

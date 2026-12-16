@@ -1,5 +1,7 @@
 """Local desktop supervisor. Only the existing APP owns prediction and replay."""
 import contextlib
+import ctypes
+from ctypes import wintypes
 import hashlib
 import io
 import os
@@ -10,7 +12,6 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
 import urllib.request
 import zipfile
 
@@ -24,9 +25,23 @@ def signal(message):
 
 
 def watch():
-    # The launcher owns the write end. Closing it also stops this session.
-    sys.stdin.readline()
-    stop.set()
+    # A blocking CRT read on stdin can deadlock native module initialization.
+    # Inspect only the launcher pipe, without taking a Python or CRT stream lock.
+    import msvcrt
+
+    try:
+        pipe = msvcrt.get_osfhandle(sys.stdin.fileno())
+        peek = ctypes.WinDLL("kernel32", use_last_error=True).PeekNamedPipe
+        peek.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD,
+                         ctypes.c_void_p, ctypes.POINTER(wintypes.DWORD), ctypes.c_void_p]
+        peek.restype = wintypes.BOOL
+        available = wintypes.DWORD()
+        while peek(pipe, None, 0, None, ctypes.byref(available), None):
+            if available.value or stop.wait(0.15):
+                return
+    finally:
+        # A closed pipe, lost parent or invalid handle ends the session.
+        stop.set()
 
 
 def bound_socket():

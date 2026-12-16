@@ -20,4 +20,4 @@ foreach ($name in 'runtime','src','scripts') { $paths.Add('RMDir "$INSTDIR\'+$na
 [IO.File]::WriteAllLines("$Stage\installed.nsh",$paths,[Text.Encoding]::UTF8)
 & "$Stage\nsis\makensis.exe" /V2 /INPUTCHARSET UTF8 "/DSTAGE=$Stage" "$PSScriptRoot\P2D.nsi"
 if ($LASTEXITCODE) {throw 'Installer build failed'}
-Get-FileHash "$Stage\WiFi-AI Secure P2D Setup.exe" -Algorithm SHA256
+Get-FileHash "$Stage\WiFi-AI Secure P2D 0.1.1 Setup.exe" -Algorithm SHA256

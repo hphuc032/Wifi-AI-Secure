@@ -1,7 +1,10 @@
 # Conditional CSV pilot · EXPERIMENTAL only
 
-Use the clean DATA revision 256d03b749e47ce0f085831e21af72b0c41bbe42 as WAVE2_ROOT.
-From DATA with Python 3.11.9, run in a private single-writer workspace.
+Use the clean DATA revision db035b5d5acb90d7e75bab8d648d23b3c065e94d as WAVE2_ROOT.
+Use Python 3.11.9. For exact reproduction and checkpoint identity use AI
+0a2f794f8a1715d0792c10c0906421c8e8ce5f6c with the DATA revision above.
+Keep the existing candidate, raw release, state and artifacts. The following
+DATA command documents the original audit only. It is unnecessary for handoff.
 
     python -B -m src.data.awid3_csv_derived.expanded ROOT INVENTORY LEDGER SEQUENCE candidate.json --jobs 8 --cache PRIVATE_CACHE
 
@@ -18,17 +21,17 @@ csv_approval path still pins the original sequence inventory and cannot issue
 expanded approvals. The new path is conditional_xgb.Approved and DATA.review.
 A candidate hash alone never authorizes model fitting.
 
-Only for a future passing decision, DATA independently reviews leakage and source
+DATA independently reviews leakage and source
 continuity, verifies the immutable Wave 2 raw/ release against the pilot, and pins
 the SHA-256 of the owner decision via reviewed DATA revision and AI dependency update.
-The decision is compact UTF-8 sorted-key JSON, no trailing newline. Fields:
+The decision uses compact sorted UTF-8 JSON without a trailing newline and binds
 scope EXPLORATORY_XGB_BINARY_MULTICLASS, candidate (candidate.json SHA-256), release
 (raw/manifest.json SHA-256), sequence (sequence.json SHA-256), config (canonical
 m2.json SHA-256), rule (candidate policy digest), per_file_floor_confirmed and
-leakage_cleared true. Never install the failed candidate. No new release or approval
-was generated for this run. After a policy change the gates must be reviewed again.
+leakage_cleared true. The reviewed decision SHA-256 for this scope is
+0a47f82aa6d5ab7dcaf66de8308ef6c33158666976ca174bfa3053c68acc39d3.
 
-From the clean AI checkout, with decision.json beside candidate.json and raw/:
+From the clean AI checkout, with OWNER_DECISION beside candidate.json and raw/:
 
     python -B -m src.training.csv_pilot real --approval OWNER_DECISION --trusted-sha OWNER_PIN --out PRIVATE_OUTPUT
 
@@ -41,3 +44,19 @@ fit. m2-xgb/v1 carries AWID3_CSV_DERIVED provenance and independent pre-export
 probabilities. Verify both model folders against separately trusted pins. Review-only
 APP adapter required. Local checkpoints assume a private workspace, never untrusted uploads.
 No automatic deployment or official gate promotion.
+
+## Local APP integration
+
+Use separate AWID3_CSV_DERIVED and synthetic profiles. Accept each manifest
+pin through the authenticated AI Owner channel. The command below loads the
+native UBJ and evaluates private reference vectors. Run only within the
+authorized reference-use scope, once per task. It returns a verification delta.
+
+    python -B -m src.training.csv_pilot verify --out TASK_FOLDER --trusted-sha TASK_PIN
+
+Training approval does not authorize APP replay, persistence or redistribution
+of real reference vectors. Confirm permitted use with DATA first. Keep the
+original TRAIN_ONLY state and the verified model together. Transform Raw9
+once and verify Prepared71 without transforming again. Preserve class order
+and take the first maximum probability. Confidence stays null without
+calibration. Fail closed on identity changes, including retries across profiles.

@@ -9,6 +9,7 @@ from pydantic import TypeAdapter
 
 from src.api.schemas import DetectionEvent
 from src.app.api_config import API_TIMEOUT_SECONDS, api_url
+from src.app.design import alert_breakdown, recent_snapshot
 from src.app.event_table import newest_first, render_event_table
 
 
@@ -61,16 +62,22 @@ def _load_page(
     return None
 
 
-def render_recent_events() -> None:
-    st.subheader("Sự kiện đã lưu gần đây")
-    st.caption("Tối đa 10 sự kiện gần nhất. Xem Detection History để duyệt thêm.")
+def render_recent_events(alert_panel=None) -> None:
     events = _load_page(10, 0, None, None)
+    if alert_panel is not None:
+        with alert_panel:
+            if events is None:
+                st.warning("Không tải được phân bố cảnh báo.")
+            else:
+                alert_breakdown(events)
     if events is None:
         return
     if not events:
         st.info("Chưa có sự kiện nào trong cơ sở dữ liệu.")
         return
-    render_event_table(events, persisted=True)
+    recent_snapshot(events)
+    with st.expander("Sự kiện đã lưu gần đây · tối đa 10 bản ghi", icon=":material/table_rows:"):
+        render_event_table(events, persisted=True)
 
 
 def render_history(*, view_key: str = "history", heading: str | None = None) -> None:
@@ -80,7 +87,7 @@ def render_history(*, view_key: str = "history", heading: str | None = None) -> 
         "Dữ liệu đã lưu qua API · Có thể bao gồm sự kiện MOCK / DEMO hoặc tổng hợp. "
         "Xem trường source để biết nguồn được khai báo."
     )
-    label_column, alert_column, size_column = st.columns(3)
+    label_column, alert_column, size_column = st.container(key="filters").columns(3)
     label = label_column.text_input("Nhãn dự đoán (khớp chính xác)", key=f"{view_key}_label")
     label = label if label.strip() else None
     alert = ALERT_OPTIONS[alert_column.selectbox(
@@ -119,7 +126,8 @@ def render_history(*, view_key: str = "history", heading: str | None = None) -> 
     visible = {event.event_id: event for event in events[:page_size]}
     render_event_table(list(visible.values()), persisted=True)
     selected = st.selectbox(
-        "Chi tiết sự kiện", list(visible), index=None, key=f"{view_key}_detail_{filters!r}_{page}"
+        "Chi tiết sự kiện", list(visible), index=None, placeholder="Chọn mã sự kiện…",
+        key=f"{view_key}_detail_{filters!r}_{page}"
     )
     if selected is not None:
         st.json(visible[selected].model_dump(mode="json"))

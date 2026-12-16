@@ -4,6 +4,7 @@ import streamlit as st
 from src.app.alerts import render_alerts
 from src.app.csv_replay_view import render_csv_replay
 from src.app.dashboard_metrics import render_persisted_metrics
+from src.app.design import PAGES, brand, system_panel, toolbar
 from src.app.dashboard_views import render_attack_history, render_detection, render_evaluation
 from src.app.history import render_history, render_recent_events
 from src.app.mock_dashboard import render_mock_overview
@@ -15,24 +16,17 @@ st.set_page_config(
     layout="wide",
 )
 
-st.sidebar.title("🛡️ Wifi-AI Secure")
+brand()
 
 page = st.sidebar.radio(
     "Điều hướng",
-    [
-        "Tổng quan",
-        "AI Detection",
-        "Model Evaluation",
-        "Attack History",
-        "Detection History",
-        "Alert Management",
-        "CSV Offline",
-    ],
+    PAGES,
     key="dashboard_page",
+    label_visibility="collapsed",
 )
 
 st.sidebar.divider()
-st.sidebar.caption("Version 0.1.0")
+mode = {"Model Evaluation": "Chờ báo cáo", "CSV Offline": "Offline"}.get(page, "Dữ liệu đã lưu")
 if page in ("Tổng quan", "AI Detection", "Attack History"):
     sources = ("Dữ liệu đã lưu", "MOCK / DEMO")
     mode = st.sidebar.radio(
@@ -42,21 +36,15 @@ if page in ("Tổng quan", "AI Detection", "Attack History"):
         key="dashboard_source_widget",
     )
     st.session_state["dashboard_source"] = mode
-if page == "Detection History":
-    st.sidebar.caption("APP-05 · Dữ liệu đã lưu")
-elif page == "Alert Management":
-    st.sidebar.caption("APP-06 · Cảnh báo đã lưu")
-elif page == "Model Evaluation":
-    st.sidebar.caption("Đang chờ báo cáo AI")
-
-st.title(page)
+system_panel()
+toolbar(page, mode)
 
 if page == "Tổng quan":
     if mode == "MOCK / DEMO":
         render_mock_overview(load_mock_events())
     else:
-        render_persisted_metrics()
-        render_recent_events()
+        recent_alerts = render_persisted_metrics()
+        render_recent_events(recent_alerts)
 
 elif page == "AI Detection":
     if mode == "MOCK / DEMO":
@@ -65,7 +53,8 @@ elif page == "AI Detection":
         render_history(view_key="detection", heading="Kết quả dự đoán đã lưu")
 
 elif page == "Model Evaluation":
-    render_evaluation()
+    with st.container(key="evaluation"):
+        render_evaluation()
 
 elif page == "Attack History":
     if mode == "MOCK / DEMO":
@@ -80,4 +69,5 @@ elif page == "Alert Management":
     render_alerts()
 
 elif page == "CSV Offline":
-    render_csv_replay()
+    with st.container(key="upload"):
+        render_csv_replay()

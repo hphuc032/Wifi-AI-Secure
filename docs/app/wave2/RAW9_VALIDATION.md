@@ -4,10 +4,11 @@
 CSV positions. These zero-based indices identify DATA columns, never offsets
 into a header. Every passive semantic match remains **NOT VERIFIED**.
 
-AI's [owner-reported assessment](OFFLINE_TEST_REPORT.md) counts seven
-CONDITIONAL and two UNKNOWN. No reviewed per-field allocation accompanies
-that summary. Keep the Wave 1 observability categories separate from DATA
-semantic acceptance. Do not infer which fields passed from the aggregate.
+The AI matrix at bundle revision `d8e9d31` identifies frame.len (D01)
+and wlan.duration (D02) as UNKNOWN. Type, subtype, More Fragments,
+More Data, Protected, Power Management and Retry are CONDITIONAL.
+These are semantic classifications pending DATA acceptance. The earlier
+observability categories describe decoder fields only.
 
 | Raw | CSV | Exact name | Inclusive domain | Evidence required from DATA |
 |---:|---:|---|---|---|

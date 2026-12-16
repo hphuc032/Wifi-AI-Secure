@@ -1,6 +1,6 @@
 # Wave 2 handoff to Hoàng Phúc | APP owner Tiến Đạt
 
-**Project Owner decision · Wave 2 conditionally accepted for offline work.**
+**Documentation closeout for offline work only. Joint acceptance pending.**
 **Wave 3: NOT APPROVED.** Hardware validation and live capture remain unauthorized. Feature
 mapping still requires DATA acceptance. Semantic compatibility is **NOT VERIFIED**.
 Independent APP transform parity remains BLOCKED pending an agreed procedure,
@@ -40,7 +40,7 @@ lead, APP and lab custodian, including scope, privacy, retention and revocation.
   retains Feature Mapping Acceptance and Wave 3 decisions. Neither follows
   automatically from an individual offline ACCEPT.
 
-### APP independent offline verification at `5a64433`
+### Historical APP-reported independent offline verification at `5a64433`
 
 | Check | Evidence |
 |---|---|
@@ -66,10 +66,10 @@ self-reference. Recompute after edits. Hashes alone grant no approval.
 
 | File | SHA-256 |
 |---|---|
-| OFFLINE_TEST_REPORT.md | `7E22D4801C457B2CD094C244015BF61F9BD968F21ABB4065174172A2940BED75` |
+| OFFLINE_TEST_REPORT.md | `F7ECC406C147463EEE4BC649350355F5C825722A1F3E2994B5774860D67438CA` |
 | PASSIVE_ADAPTER_INTERFACE.md | `E146C5AB4C07E8E24E64EF197F3A90AF3E5DF69D25EB8F7ED028644DD753EDB4` |
-| PREPARED71_EVIDENCE.md | `E9E5D276ACDAFC0B901C3223E57B91B1E747F9C5723C5304AD2D12D292694F1E` |
-| RAW9_VALIDATION.md | `8BAC55E8B0D9229B8840FFAABE8BED887EC969D672B2B44AB3A5CCB3DB22FECC` |
+| PREPARED71_EVIDENCE.md | `21DC18D58DFD7347EB55C81BD97FCB8A2BFC8DE9427C1BEC27875C9AE5B01A32` |
+| RAW9_VALIDATION.md | `2345BF40EAE88A18FC662B0023067A256A4BE26423FFFFF1C911D86E505A58DE` |
 
 From the repository root in PowerShell, record both HEAD and working changes.
 
@@ -77,12 +77,14 @@ From the repository root in PowerShell, record both HEAD and working changes.
 git rev-parse HEAD
 git status --short
 git diff --check
-Get-ChildItem docs/app/wave2/*.md | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
+# Hash blob bytes even on a CRLF checkout. Check working changes separately.
+python -c "import hashlib,subprocess,pathlib; print([(f.name,hashlib.sha256(subprocess.check_output(['git','show','HEAD:'+f.as_posix()])).hexdigest()) for f in pathlib.Path('docs/app/wave2').glob('*.md')])"
 ```
 
 ## Review checklist
 
-- [ ] Obtain the missing AI harness and review it against the supplied inventory.
+- [x] Verify the later AI harness against the [private inventories](OFFLINE_TEST_REPORT.md).
+- [ ] Review the procedure before APP execution.
       Confirm the seven CONDITIONAL and two UNKNOWN assignments
       field by field with DATA. Require explicit O3a truncation evidence.
 

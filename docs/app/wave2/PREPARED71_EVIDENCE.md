@@ -8,7 +8,9 @@ Reference replay does not transfer to a new fixture or passive source.
 ## Handoff required for independent APP verification
 
 AI reports frozen preprocessing and both manifests passed its checks.
-[Owner results](OFFLINE_TEST_REPORT.md) remain pending independent review.
+[DATA closeout](OFFLINE_TEST_REPORT.md) verified one original state and
+the synthetic DATA projection. APP-side parity remains unmeasured.
+An independently approved oracle and M01 domain review remain outstanding.
 Before reproducing the projection, request the following through an approved
 offline channel, keeping private fixtures outside Git.
 

@@ -1,7 +1,7 @@
 # APP Wave 2 | Offline test evidence
 
 Documentation alignment baseline `ca8dc04fd9a2b595900de145a7409307ddd3f004`
-(Wave 1 merged via PR #41). The APP results below predate this merge.
+(Wave 1 merged via PR #41). Historical APP results predate this merge.
 
 PR #42 review baseline `7f5b57bdbd43c022b46286b9f9581cab1f0def12`.
 The [decision table](PASSIVE_ADAPTER_INTERFACE.md) is SPECIFIED. Its adapter
@@ -70,8 +70,8 @@ optimization so assertions execute.
 ## AI Wave 2 | OWNER-REPORTED
 
 Quốc Đạt reports local commit `bc952239c98610e1f25ade6273e1e572e846685c`.
-The object was unavailable in this APP checkout. The handoff is unmerged
-and awaits independent review. APP did not reproduce this run.
+The historical APP checkout lacked that object. The later private bundle
+contains it as an ancestor of AI closeout. APP did not reproduce this run.
 
 | Scope | AI Owner report |
 |---|---|
@@ -111,3 +111,36 @@ For every HOLD/REJECT assert zero Raw rows released, zero transform and
 prediction calls, zero persistence and no fallback. O1 requires all nine
 gates for ACCEPT. O1–O8 require the proposed adapter or owner evidence. No physical capture,
 traffic generation, training, independent Test or inference was performed.
+
+## DATA closeout check on 16 December 2026
+
+The separate private WAVE2-INDEPENDENT-REPRODUCTION.zip measured
+`3b7a0706334b8aa4169b4e5f6af03ad6c2ca03e65f8769234f1ac6554301d764`.
+This is a local measurement without a separate publisher ZIP pin.
+CRC passed. Both inventories matched the original bytes (11/11 outer
+entries and 7/7 nested entries, overlapping). Git bundle verification
+passed against the PR #40 base. All seven nested files including the
+harness matched Git blobs at `d8e9d3102c68146edffbf5b35c52051038ad7e54`.
+
+DATA rechecked the original state digest and ran transform_frozen at
+the DATA revision above using Python 3.11.18 and NumPy 2.4.6. The checker
+at `514e870d35d98ae1a3d7edced5be4ddd539dc9bc` read the packaged results
+and state directly from ZIP members in memory instead of file paths.
+Exit 0. All 65 synthetic rows matched byte for byte across 71 positions
+(delta 0). Output SHA-256 in little-endian float64 C order was
+`e07df10d5bf4ec4e041ebc684a7e0551940a71b1ce66016f536f0c0bc5a9bf95`.
+The 96 reconstructed invalid matrices and one digest conflict were
+rejected. This checks DATA arithmetic against supplied fixtures. It
+does not establish an independent exporter oracle or APP execution.
+
+TShark executable and independent source oracle were NOT AVAILABLE.
+Eleven recorded frame results were inspected. Original AI runner,
+dissector regeneration, adapter runtime and private APP E2E were NOT RUN.
+The APP isolation module alone ran again on a clean archive of
+`26a710ba882bfaa8f8f61dbcab691cc09614a3d8` with Python 3.11.18.
+The command below returned 0 with 9 passes and 2 deprecation warnings.
+Use a fresh temporary path outside the archive.
+
+```powershell
+python -B -m pytest -q -p no:cacheprovider tests/api/test_awid3_isolation.py --basetemp=../pr42tmp
+```

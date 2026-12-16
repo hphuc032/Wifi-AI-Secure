@@ -1,34 +1,61 @@
 # Wave 2 handoff to Hoàng Phúc | APP owner Tiến Đạt
 
-**Decision requested jointly from DATA and AI.** Offline fixture work is
-authorized. Semantic compatibility remains **NOT VERIFIED** until DATA
-acceptance. Independent APP verification of frozen parity remains BLOCKED.
-This checklist records requests for review. No additional owner sign-off
-or external delivery is claimed.
+**Project Owner decision · Wave 2 conditionally accepted for offline work.**
+**Wave 3: NOT APPROVED.** Hardware validation and live capture remain unauthorized. Feature
+mapping still requires DATA acceptance. Semantic compatibility is **NOT VERIFIED**.
+Independent APP transform parity remains BLOCKED pending an agreed procedure,
+tolerance and execution approval. No new security permissions follow from closeout.
 
 | Review | Evidence to return | Status |
 |---|---|---|
-| Hoàng Phúc · DATA D01/D02 | [Nine fields](RAW9_VALIDATION.md), eligible families, length and Duration/ID conventions, flag presence, exporter versions, fixture hashes, paired ordinals, coverage and exclusions | BLOCKED |
+| Hoàng Phúc · DATA D01 | `frame.len` semantics, original length basis and exporter accounting for Radiotap, FCS and padding | UNKNOWN · BLOCKED |
+| Hoàng Phúc · DATA D02 | `wlan.duration` semantics, Duration/ID interpretation and PS-Poll association ID handling | UNKNOWN · BLOCKED |
+| DATA + APP · separate mapping review | [Seven frame-control fields](RAW9_VALIDATION.md), type/subtype applicability, eligible families, flag presence, exporter versions, fixture hashes, paired ordinals, coverage and exclusions | CONDITIONAL |
 | Quốc Đạt · AI M01 | [Frozen projection](PREPARED71_EVIDENCE.md), trusted state and mapping hashes, Train linkage, independent expected rows, numeric tolerance, approved offline invocation | BLOCKED |
 | DATA + AI | Record both decisions against the same fixture, contract, state, procedure and allowed scope. Resolve any disagreement before execution. | BLOCKED |
 | Tiến Đạt · APP A01/A02 | [Interface](PASSIVE_ADAPTER_INTERFACE.md) and [evidence](OFFLINE_TEST_REPORT.md). Review outstanding O1–O8, failure isolation and cleanup. | Partial evidence only |
 
 ## APP contribution to WAVE2 FINAL ACCEPTANCE HANDOFF
 
-Use this checklist as the APP index in the shared package. Baseline PR #42
-`7f5b57bdbd43c022b46286b9f9581cab1f0def12` plus the pending documentation
-diff. Include the four documents below and this index once. Attach the
-reviewed revision and decisions in the shared package after owner review.
+Use this index once with the four documents below. APP reviewed the nine
+gates at local `5a64433791806a9f2bb55b089d2ebcfec8b6eb07`, which supersedes
+the PR #42 snapshot `7f5b57b` referenced in the AI handoff.
+
+All gates must pass before ACCEPT releases an immutable snapshot for approved
+offline comparison only. No inference or persistence is authorized. HOLD
+requires missing owner evidence to be supplied and all gates rechecked.
+REJECT applies to invalid inputs and identity conflicts. Neither releases
+Raw 9 or permits preprocessing. G01/H01/H02/P01 remain open for the project
+lead, APP and lab custodian, including scope, privacy, retention and revocation.
 
 - TESTED historically by APP. Use [OFFLINE_TEST_REPORT.md](OFFLINE_TEST_REPORT.md)
   for commands, environment, results and warnings. `3920a12` identifies the
   working HEAD at reporting time. It contains only Wave 1 documentation changes.
-- OWNER-REPORTED by AI at local `bc95223`. Independent parity awaits M01.
-- SPECIFIED decision gates and fixtures O1–O8 including O3a–O3g. Adapter
-  execution NOT RUN. Review A01/A02 before any integration claim.
+- OWNER-REPORTED by AI at `bc95223`, carried into reported closeout `d8e9d31`.
+  Semantic compatibility **2 UNKNOWN, 7 CONDITIONAL**. The D01/D02 labels
+  above follow the Wave 2 closeout. The Wave 1 register used an earlier grouping.
+- SPECIFIED decision gates and fixtures O1–O8 including O3a–O3g.
+  **Adapter runtime tests: NOT RUN.** Review A01/A02 before any integration claim.
 - Request DATA decisions on D01/D02 and joint AI review. Project Owner
   retains Feature Mapping Acceptance and Wave 3 decisions. Neither follows
   automatically from an individual offline ACCEPT.
+
+### APP independent offline verification at `5a64433`
+
+| Check | Evidence |
+|---|---|
+| Ordered names | Raw 9/9 and Prepared 71/71 matched the APP definitions. |
+| Oracle inventory | 65/65 fixture IDs in original order (`pair-00` through `pair-63`, then `repeat-05`). The decoded 65 × 71 oracle matched its C-order little-endian float64 digest. |
+| Frozen state | Both task copies matched the original frozen-state SHA-256 below and their respective pinned Binary and Multiclass manifest bindings. |
+| Metadata conflict | APP rejected 2/2 in-memory state digest conflicts, one per task. |
+| AI transfer | Six files matched the supplied Git blob LF hashes after CRLF normalization. The original transferred bytes differed. The seventh file, `tests/ai/passive_monitoring/offline_wave2.py`, was unavailable. |
+
+Frozen-state SHA-256 `19c6b235cf5f9a01f8983371e61a99f887d6810767fa2e86228572276def21d5`.
+
+**APP transform execution: BLOCKED.** APP-produced Prepared71 rows: **0**.
+APP independent numerical delta: **NOT MEASURED**. The oracle digest verifies
+the reference only. DATA, AI and the Project Owner must confirm the scope,
+state identity, procedure and tolerance before an APP comparison.
 
 ### SHA-256 inventory
 
@@ -55,8 +82,8 @@ Get-ChildItem docs/app/wave2/*.md | Get-FileHash -Algorithm SHA256 | Format-List
 
 ## Review checklist
 
-- [ ] Obtain the [AI Owner report](OFFLINE_TEST_REPORT.md) and reviewable
-      source. Confirm the seven CONDITIONAL and two UNKNOWN assignments
+- [ ] Obtain the missing AI harness and review it against the supplied inventory.
+      Confirm the seven CONDITIONAL and two UNKNOWN assignments
       field by field with DATA. Require explicit O3a truncation evidence.
 
 - [ ] Confirm scope and revocation contact. Record reviewer, date, decision,
@@ -76,6 +103,9 @@ Get-ChildItem docs/app/wave2/*.md | Get-FileHash -Algorithm SHA256 | Format-List
 | Tiến Đạt (APP) | MediaTek RZ616 Wi-Fi 6E, tested Windows configuration | [Npcap WlanHelper reported managed only](../wave1/HARDWARE_COMPATIBILITY.md). Raw monitor-mode capture BLOCKED on that configuration. |
 | Hoàng Phúc (DATA) | Killer AX1650i | NOT VERIFIED. Request separate OS, driver, provider, supported modes and link-format evidence. No capability inferred from the APP machine. |
 
-Neither profile gains hardware qualification from offline synthetic cases.
+The RZ616 report concerns the available mode list. The Windows build,
+Wi-Fi driver and firmware versions, Npcap version and installation options,
+dated transcript and test date are unavailable. Preserve this as an owner
+observation. Neither profile gains qualification from offline synthetic cases.
 No hardware purchase or radio operation is authorized. [Project sequencing](../../PARALLEL_WORK_MATRIX.md)
 remains unchanged. G2/G3/G4 BLOCKED, G5 NOT READY, official inference DISABLED.

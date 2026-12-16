@@ -44,6 +44,7 @@ class ReplayRepository(EventRepository):
         total_rows: int,
         provenance: Mapping[str, object],
         csv_payload: bytes,
+        stage_payload: bool = True,
     ) -> dict[str, object]:
         if not _REPLAY_ID.fullmatch(replay_id):
             raise ValueError("Invalid replay ID")
@@ -84,7 +85,7 @@ class ReplayRepository(EventRepository):
                 """,
                 (
                     replay_id, input_source, input_mode, csv_sha256, total_rows,
-                    provenance_json, sqlite3.Binary(csv_payload), now, now,
+                    provenance_json, sqlite3.Binary(csv_payload) if stage_payload else None, now, now,
                 ),
             )
         result = self.get_replay(replay_id)

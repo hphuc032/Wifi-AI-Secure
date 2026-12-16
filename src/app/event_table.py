@@ -27,6 +27,9 @@ def _finite_score(value: object) -> int | float | None:
 
 
 def render_event_table(events: Sequence[DetectionEvent], *, persisted: bool = False) -> None:
+    if persisted and any(event.source in {"AWID3_CSV_DERIVED_binary", "AWID3_CSV_DERIVED_multiclass"}
+                         for event in events):
+        st.caption("AWID3 Validation Reference · EXPERIMENTAL · Dữ liệu phát lại, không phải Test độc lập hay giám sát trực tiếp.")
     if persisted and any(event.source in {"synthetic_m2_binary", "synthetic_m2_multiclass"}
                          for event in events):
         st.caption("M2 · SYNTHETIC / EXPERIMENTAL (khai báo) · Dữ liệu mô phỏng, không phải lưu lượng thực.")

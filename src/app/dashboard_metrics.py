@@ -36,6 +36,10 @@ def render_persisted_metrics() -> None:
         st.error("API thống kê trả dữ liệu không hợp lệ.")
         return
 
+    if any(item.category in {"AWID3_CSV_DERIVED_binary", "AWID3_CSV_DERIVED_multiclass"}
+           for item in summary.source_distribution):
+        st.info("AWID3 Validation Reference · EXPERIMENTAL · Raw và Prepared có thể lặp lại "
+                "cùng mẫu. Đây là số sự kiện phát lại, không phải Test độc lập hay giám sát trực tiếp.")
     events, alerts, non_alerts, rate = st.columns(4)
     events.metric("Total Events", summary.total_events)
     alerts.metric("Total Alerts", summary.total_alerts)

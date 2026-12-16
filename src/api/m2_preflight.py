@@ -102,7 +102,7 @@ def inspect_snapshot(profile):
 
 
 def validate_metadata(task, m, state):
-    ctx, spec = m["context"], state["spec"]
+    ctx = m["context"]
     require(task in CLASSES and set(m["files"]) == FILES
             and m["mapping"] == DATA_CONTRACTS
             and all(isinstance(d, str) and re.fullmatch("[a-f0-9]{64}", d)
@@ -126,6 +126,13 @@ def validate_metadata(task, m, state):
             and ctx["train_sha256"] == state["train_sha256"] and ctx["seed"] == state["seed"] == 42
             and state["selector"] == "ALL" and state["fit_scope"] == "TRAIN_ONLY"
             and state["count"] == 448, "provenance")
+    require(state["python"] == "3.11.9", "runtime versions")
+    validate_projection_contract(task, m, state)
+
+
+def validate_projection_contract(task, m, state):
+    """Common projection/v1 schema and CPU environment, independent of trust policy."""
+    ctx, spec = m["context"], state["spec"]
     require(m["class_order"] == CLASSES[task] and state["class_order"] == MULTI
             and m["raw_order"] == spec["raw"] == RAW
             and m["feature_order"] == spec["prepared"] == PREPARED
@@ -136,7 +143,7 @@ def validate_metadata(task, m, state):
             and spec["encoding"] == "16*type+subtype" and m["mapping"] == spec["hashes"], "schema")
     require(ctx["dependencies"] == {"numpy": "2.4.6", "xgboost": "3.1.3",
                                     "scikit-learn": "1.7.2", "torch": "2.10.0+cpu"}
-            and platform.python_version() == state["python"] == "3.11.9"
+            and platform.python_version() == "3.11.9"
             and state["numpy"] == np.__version__ and all(
                 version(k) == ctx["dependencies"][k] for k in ("numpy", "xgboost", "scikit-learn")
             ), "runtime versions")

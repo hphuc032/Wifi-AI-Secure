@@ -1,0 +1,29 @@
+param([Parameter(Mandatory=$true)][string]$Stage)
+$ErrorActionPreference='Stop'
+$Stage=(Resolve-Path -LiteralPath $Stage).Path
+Add-Type -AssemblyName System.Drawing
+$bmp=New-Object Drawing.Bitmap 128,128
+$g=[Drawing.Graphics]::FromImage($bmp)
+$g.SmoothingMode='AntiAlias'
+$g.Clear([Drawing.Color]::FromArgb(17,43,66))
+$pen=New-Object Drawing.Pen ([Drawing.Color]::FromArgb(91,231,205)),10
+$pen.StartCap='Round'
+$pen.EndCap='Round'
+foreach ($size in 52,84,116) {
+    $g.DrawArc($pen,[int](64-$size/2),[int](86-$size/2),$size,$size,224,92)
+}
+$g.FillEllipse([Drawing.Brushes]::White,56,82,16,16)
+$g.Dispose()
+$ico=[Drawing.Icon]::FromHandle($bmp.GetHicon())
+$stream=[IO.File]::Create("$Stage\p2d.ico")
+$ico.Save($stream)
+$stream.Dispose()
+$ico.Dispose()
+$bmp.Dispose()
+& "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:x64 /codepage:65001 /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/win32icon:$Stage\p2d.ico" "/out:$Stage\WiFi-AI Secure P2D.exe" "$PSScriptRoot\Launcher.cs"
+if ($LASTEXITCODE) {throw "Launcher compilation failed"}
+Copy-Item -LiteralPath "$PSScriptRoot\p2d.py" -Destination $Stage
+@("python311.zip",".","Lib\site-packages","..","import site") | Set-Content "$Stage\runtime\python311._pth" -Encoding ascii
+git archive -o "$Stage\..\p2d-source.zip" HEAD src scripts/awid3_demo.py
+if ($LASTEXITCODE) {throw "Source snapshot failed"}
+Expand-Archive -LiteralPath "$Stage\..\p2d-source.zip" -DestinationPath $Stage -Force

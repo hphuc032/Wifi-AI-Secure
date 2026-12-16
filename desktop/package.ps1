@@ -2,7 +2,7 @@ param([Parameter(Mandatory=$true)][string]$Stage)
 $ErrorActionPreference='Stop'
 $Stage=(Resolve-Path -LiteralPath $Stage).Path
 Copy-Item -LiteralPath "$PSScriptRoot\README.md" -Destination "$Stage\README.txt"
-foreach ($asset in '.streamlit/config.toml','src/app/dashboard.css','src/app/design.py') {
+foreach ($asset in '.streamlit/config.toml','src/app/dashboard.css','src/app/design.py','src/app/offline_csv.py') {
     if (!(Test-Path -LiteralPath (Join-Path $Stage $asset) -PathType Leaf)) {throw "Missing dashboard asset $asset"}
 }
 $items=Get-ChildItem -LiteralPath "$Stage\runtime","$Stage\scripts","$Stage\src" -Recurse -Force
@@ -23,4 +23,4 @@ foreach ($name in 'runtime','src','scripts','.streamlit') { $paths.Add('RMDir "$
 [IO.File]::WriteAllLines("$Stage\installed.nsh",$paths,[Text.Encoding]::UTF8)
 & "$Stage\nsis\makensis.exe" /V2 /INPUTCHARSET UTF8 "/DSTAGE=$Stage" "$PSScriptRoot\P2D.nsi"
 if ($LASTEXITCODE) {throw 'Installer build failed'}
-Get-FileHash "$Stage\WiFi-AI Secure P2D 0.1.2 Setup.exe" -Algorithm SHA256
+Get-FileHash "$Stage\WiFi-AI Secure P2D 0.2.0 Setup.exe" -Algorithm SHA256

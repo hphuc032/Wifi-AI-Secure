@@ -1,4 +1,4 @@
-"""Local desktop supervisor. Only the existing APP owns prediction and replay."""
+"""Local desktop supervisor. Keep reference replay separate from desktop CSV experiments."""
 import contextlib
 import ctypes
 from ctypes import wintypes
@@ -113,9 +113,11 @@ def serve(app, session, task, token):
                 ui_port = reservation.getsockname()[1]
             address = f"http://{HOST}:{ui_port}"
             env = {k: v for k, v in os.environ.items()
-                   if not k.startswith(("AWID3_", "WIFI_AI_", "STREAMLIT_"))}
+                   if not k.startswith(("AWID3_", "WIFI_AI_", "STREAMLIT_", "P2D_"))}
             env.update(WIFI_AI_API_BASE_URL=api, NO_PROXY=HOST + ",localhost",
                        STREAMLIT_BROWSER_GATHER_USAGE_STATS="false")
+            if task != "web":
+                env.update(P2D_OFFLINE_TASK=task, P2D_OFFLINE_ROOT=str(session / "export"))
             ui = subprocess.Popen([
                 sys.executable, "-B", "-m", "streamlit", "run", str(ROOT / "src/app/main.py"),
                 "--server.address=" + HOST, "--server.port=" + str(ui_port),

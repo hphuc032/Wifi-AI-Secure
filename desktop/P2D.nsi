@@ -6,7 +6,7 @@ RequestExecutionLevel user
 !define PRODUCT "WiFi-AI Secure P2D"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\WiFiAISecureP2D"
 Name "${PRODUCT}"
-OutFile "${STAGE}\WiFi-AI Secure P2D 0.1.2 Setup.exe"
+OutFile "${STAGE}\WiFi-AI Secure P2D 0.2.0 Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\WiFi-AI Secure P2D"
 SetCompressor /FINAL zlib
 BrandingText "P2D  |  EXPERIMENTAL"
@@ -56,7 +56,7 @@ fresh:
     CreateShortcut "$SMPROGRAMS\WiFi-AI Secure P2D.lnk" "$INSTDIR\WiFi-AI Secure P2D.exe"
     WriteRegStr HKCU "${KEY}" "DisplayName" "WiFi-AI Secure P2D"
     WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\WiFi-AI Secure P2D.exe"
-    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.1.2"
+    WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.2.0"
     WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 

@@ -43,3 +43,11 @@ PR #45 dashboard from aed6a4ce581865b4d4fd4f05dd99e5791bbeb737 with Streamlit co
 Unsigned WiFi-AI Secure P2D 0.1.2 Setup.exe, 212452849 bytes, SHA-256 4C646155891F228188717110EB9D97B167D7665DE74B67D95DB70A71D2ECC15E. Private model ZIP stays external.
 
 APP and targeted API regression tests passed (116 tests, two warnings). Staged startup checks covered web, invalid ZIP and both model tasks. Silent install verified shortcuts and unchanged SQLite hash. Installed runtime passed seven AppTest pages and browser checks at 1440, 1280 and 820 px. In isolated sessions, 257 Raw and 257 Prepared rows per task yielded 74 Binary and 116 Multiclass alerts respectively across 514 events each. Both matched reference probabilities with maximum absolute delta 0.0. Dashboard counts matched SQLite. Both sessions closed cleanly with zero retained CSV payloads. Experimental replay only.
+
+## P2D 0.2.0 | 2026-12-16
+
+Windows x64 unsigned WiFi-AI Secure P2D 0.2.0 Setup.exe, 212455465 bytes, SHA-256 14CCF60977D523275BF42EAFA8441A2525222BF28ADAFBA2B326C1C9FC29F763.
+
+Desktop-only Raw9 experimental CSV predictions run in memory using the verified snapshot and existing transform. No changes to web, replay permissions, gates, training or capture. Keep the private archive separate.
+
+Run the packaged runtime with -B desktop/check_offline_csv.py and the pinned ZIP path. For each task the staged runtime matched all 257 reference labels and selected probabilities, rejected 14 invalid inputs and accepted 10000 rows. Installed launcher passed web, wrong ZIP rejection and both tasks. Seven Streamlit pages passed. Local Chrome upload and CSV download matched both synthetic rows per task. Invalid replacement files showed a line error. The temporary replay databases stayed at 514 events each (Binary 74 alerts, Multiclass 116), two runs and zero CSV payloads. Both sessions shut down cleanly. Existing SQLite checksum and shortcuts verified after installation. No external field accuracy or clean disconnected VM evaluation. The shared sidebar can report unknown model status. The CSV heading and output task identify the selected experiment.

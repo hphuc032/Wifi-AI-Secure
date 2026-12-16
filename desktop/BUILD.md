@@ -35,3 +35,11 @@ The patched installed supervisor started both profiles without manual imports. I
 
 Unsigned WiFi-AI Secure P2D 0.1.1 Setup.exe, 212446456 bytes, SHA-256 020424E841AA368588FF5DEA30FF2AF6B9745389969A1EBFA496EA4FD7D60D59. Existing Windows installation received the supervisor fix only, with a backup. Installer payload verification is separate from a full interactive reinstall.
 Both the staging directory and the extracted installer payload passed the launcher checks for web, invalid ZIP, Binary and Multiclass. The extracted runtime also passed all seven Streamlit AppTest pages. No private artifacts were bundled.
+
+## P2D 0.1.2 | 2026-12-16
+
+PR #45 dashboard from aed6a4ce581865b4d4fd4f05dd99e5791bbeb737 with Streamlit configuration and CSS. Desktop staging adjusts the version caption and Plotly tick margins. The 0.1.1 supervisor remains unchanged.
+
+Unsigned WiFi-AI Secure P2D 0.1.2 Setup.exe, 212452849 bytes, SHA-256 4C646155891F228188717110EB9D97B167D7665DE74B67D95DB70A71D2ECC15E. Private model ZIP stays external.
+
+APP and targeted API regression tests passed (116 tests, two warnings). Staged startup checks covered web, invalid ZIP and both model tasks. Silent install verified shortcuts and unchanged SQLite hash. Installed runtime passed seven AppTest pages and browser checks at 1440, 1280 and 820 px. In isolated sessions, 257 Raw and 257 Prepared rows per task yielded 74 Binary and 116 Multiclass alerts respectively across 514 events each. Both matched reference probabilities with maximum absolute delta 0.0. Dashboard counts matched SQLite. Both sessions closed cleanly with zero retained CSV payloads. Experimental replay only.

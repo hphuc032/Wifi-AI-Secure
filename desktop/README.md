@@ -1,8 +1,12 @@
 # WiFi-AI Secure P2D | Windows x64 · Experimental MVP
 
-Chạy WiFi-AI Secure P2D 0.1.1 Setup.exe, chọn cài đặt và mở ứng dụng. Lần sau nhấn biểu tượng P2D trên Desktop hoặc trong Start. Không cần cài Python, pip hoặc đăng nhập. Yêu cầu Windows 10/11 x64, .NET Framework 4.8, trình duyệt hiện đại và thư viện Microsoft Visual C++ x64 cho các gói native. Dành khoảng 2 GB dung lượng trống. Bộ cài thử nghiệm chưa ký số. Đối chiếu SHA-256 trước khi chạy.
+Chạy WiFi-AI Secure P2D 0.1.2 Setup.exe, chọn cài đặt và mở ứng dụng. Lần sau nhấn biểu tượng P2D trên Desktop hoặc trong Start. Không cần cài Python, pip hoặc đăng nhập. Yêu cầu Windows 10/11 x64, .NET Framework 4.8, trình duyệt hiện đại và thư viện Microsoft Visual C++ x64 cho các gói native. Dành khoảng 2 GB dung lượng trống. Bộ cài thử nghiệm chưa ký số. Đối chiếu SHA-256 trước khi chạy.
 
 Cửa sổ P2D quản lý dịch vụ. Đợi trình duyệt mở địa chỉ 127.0.0.1 với cổng riêng. Nếu đóng tab, nhấn Mở Dashboard. Đóng cửa sổ P2D để dừng dịch vụ. Đừng đóng cưỡng bức khi đang ghi dữ liệu. Nếu ứng dụng đang chạy, mở cửa sổ trên thanh tác vụ.
+
+## Dashboard v0.1.2
+
+Giao diện tối từ PR #45. Ở Tổng quan, nhập nhãn chính xác rồi nhấn Enter để lọc lịch sử. Biểu đồ cảnh báo phân loại tối đa 10 sự kiện gần nhất. KPI tính trên toàn bộ dữ liệu đã lưu của phiên. Non-alert không đồng nghĩa với an toàn.
 
 ## Các chế độ
 

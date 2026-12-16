@@ -8,7 +8,7 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("WiFi-AI Secure P2D")]
 [assembly: AssemblyProduct("WiFi-AI Secure P2D")]
-[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyVersion("0.1.2.0")]
 
 class Launcher : Form {
     const string Product = "WiFi-AI Secure P2D";
@@ -77,7 +77,7 @@ class Launcher : Form {
 
     Launcher(bool test) {
         smoke = test;
-        Text = Product;
+        Text = Product + " v0.1.2";
         Font = new Font("Segoe UI",10);
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(544,416);

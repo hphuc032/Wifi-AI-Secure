@@ -24,6 +24,18 @@ $bmp.Dispose()
 if ($LASTEXITCODE) {throw "Launcher compilation failed"}
 Copy-Item -LiteralPath "$PSScriptRoot\p2d.py" -Destination $Stage
 @("python311.zip",".","Lib\site-packages","..","import site") | Set-Content "$Stage\runtime\python311._pth" -Encoding ascii
-git archive -o "$Stage\..\p2d-source.zip" HEAD src scripts/awid3_demo.py
+git archive -o "$Stage\..\p2d-source.zip" HEAD src scripts/awid3_demo.py .streamlit/config.toml
 if ($LASTEXITCODE) {throw "Source snapshot failed"}
 Expand-Archive -LiteralPath "$Stage\..\p2d-source.zip" -DestinationPath $Stage -Force
+
+# Only the packaged sidebar identifies the desktop release.
+$design = Join-Path $Stage 'src/app/design.py'
+$ui = [IO.File]::ReadAllText($design)
+if (!$ui.Contains('WiFi-AI Secure  ·  v0.1.0')) {throw 'Check dashboard version label'}
+[IO.File]::WriteAllText($design,$ui.Replace('WiFi-AI Secure  ·  v0.1.0','WiFi-AI Secure P2D  ·  v0.1.2'),[Text.UTF8Encoding]::new($false))
+# Plotly clips multi-digit tick labels with the web chart's 8px left margin.
+$metrics = Join-Path $Stage 'src/app/dashboard_metrics.py'
+$chart = [IO.File]::ReadAllText($metrics)
+if (!$chart.Contains('margin=dict(l=8,')) {throw 'Review Plotly layout before packaging'}
+$chart = $chart.Replace('margin=dict(l=8,','margin=dict(l=48,').Replace('update_yaxes(rangemode=', 'update_yaxes(automargin=True, rangemode=')
+[IO.File]::WriteAllText($metrics,$chart,[Text.UTF8Encoding]::new($false))

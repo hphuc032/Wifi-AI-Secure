@@ -3,6 +3,7 @@ import os
 import tempfile
 import threading
 import time
+import tomllib
 from pathlib import Path
 
 import uvicorn
@@ -12,6 +13,11 @@ from p2d import ROOT, bound_socket
 
 
 def check():
+    theme = tomllib.loads((ROOT / ".streamlit/config.toml").read_text(encoding="utf-8"))["theme"]
+    assert theme["base"] == "dark" and theme["backgroundColor"] == "#0B1120"
+    assert theme["sidebar"]["backgroundColor"] == "#101A2B"
+    assert (ROOT / "src/app/dashboard.css").stat().st_size > 0
+    assert "WiFi-AI Secure P2D  ·  v0.1.2" in (ROOT / "src/app/design.py").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as folder, bound_socket() as sock:
         port = sock.getsockname()[1]
         os.environ["WIFI_AI_API_BASE_URL"] = f"http://127.0.0.1:{port}"

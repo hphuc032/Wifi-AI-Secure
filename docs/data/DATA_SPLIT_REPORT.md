@@ -65,3 +65,7 @@ không sinh state chính thức.
 Xem `data/processed/awid3_feature_fusion/split_manifest.json` và
 `split_leakage_report.json`. State 50 dòng ghi `EXPERIMENTAL` được giữ
 lại cho kiểm thử tích hợp.
+
+## Bổ sung G2-01 ngày 14/12/2026
+
+[Ba chuỗi Deauth](G2_01_EVIDENCE.json) trùng toàn bộ 114.000 vị trí feature sau ghép. Không chia ba kích thước thành các partition độc lập. Kết quả này không xác định capture. Giữ nguyên seed, tỷ lệ và quyết định BLOCKED. Chưa có audit partition chính thức mới.

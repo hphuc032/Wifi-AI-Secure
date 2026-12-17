@@ -90,3 +90,13 @@ phương án này. Kiểm tra phát hiện một block lặp chính xác và ba 
 xung đột do overlap. Cả năm assignment đều thiếu capture/session gốc.
 Các đếm theo phép kiểm có thể cùng áp dụng cho một assignment.
 Xem `data/processed/awid3_feature_fusion/leakage_audit.json`.
+
+## G2-01 Deauth, bổ sung 14/12/2026
+
+[Phép đo ba PKL](G2_01_EVIDENCE.json) xác nhận nội dung và tọa độ cục bộ. VERIFIED áp dụng cho hash và cấu trúc đã đối chiếu. INFERRED áp dụng cho quan hệ kịch bản với INFO.pdf và giả thuyết bước nhảy. UNRESOLVED áp dụng cho lineage của mọi block và record. Năm trường source_capture_id, source_session_id, source_sequence_id, source_start_row, source_end_row giữ null. Không dùng frame, epoch, tên file hay vector làm khóa capture.
+
+blocks.jsonl có dataset_id, dataset_version, source_file tương đối, pkl_sha256, block_size, block_index từ 0 và feature_mapping_version. Khi cung cấp CSV, records.jsonl.gz giữ source_file, csv_sha256, record_index logic từ 1 sau header, header_id, label và provenance_status. Hai danh sách độc lập. Chỉ lưu tại máy chạy, không đưa vào manifest nhóm.
+
+## G2 · 2026-12-14
+
+[Đối chiếu G2-02 đến G2-07](DATA_G2_AUDIT_REPORT.md) xác nhận một thành phần overlap Deauth, 0 nhóm nguồn độc lập đã xác minh. G2 BLOCKED. AI chỉ dùng Zenodo v1 ở chế độ EXPERIMENTAL. Chưa có manifest phát hành, thứ tự feature/class chính thức hoặc state TRAIN_ONLY để huấn luyện.

@@ -65,3 +65,11 @@ không sinh state chính thức.
 Xem `data/processed/awid3_feature_fusion/split_manifest.json` và
 `split_leakage_report.json`. State 50 dòng ghi `EXPERIMENTAL` được giữ
 lại cho kiểm thử tích hợp.
+
+## Bổ sung G2-01 ngày 14/12/2026
+
+[Ba chuỗi Deauth](G2_01_EVIDENCE.json) trùng toàn bộ 114.000 vị trí feature sau ghép. Không chia ba kích thước thành các partition độc lập. Kết quả này không xác định capture. Giữ nguyên seed, tỷ lệ và quyết định BLOCKED. Chưa có audit partition chính thức mới.
+
+## G2 · 2026-12-14
+
+[Đối chiếu G2-02 đến G2-07](DATA_G2_AUDIT_REPORT.md) xác nhận một thành phần overlap Deauth, 0 nhóm nguồn độc lập đã xác minh. G2 BLOCKED. AI chỉ dùng Zenodo v1 ở chế độ EXPERIMENTAL. Chưa có manifest phát hành, thứ tự feature/class chính thức hoặc state TRAIN_ONLY để huấn luyện.

@@ -1,0 +1,96 @@
+{
+  "matching_status": "UNRESOLVED",
+  "missing_evidence": [
+    "axis_order",
+    "author_parser",
+    "missing_tokens",
+    "multi_value",
+    "encoding",
+    "conversion_dtype",
+    "transform",
+    "min_max_clipping",
+    "constant_policy",
+    "sampling_order",
+    "tie_break",
+    "window_boundaries",
+    "tail",
+    "label_propagation_rules"
+  ],
+  "g2": "BLOCKED",
+  "lineage": "UNRESOLVED",
+  "handoff_sha256": {
+    "AWID3_CSV_INVENTORY": "015371cb5cc81131d9a1bc862047ad103333cff9077126b0f22d85ce979f81cf",
+    "AWID3_CSV_HEADERS": "62c86f7ad2c3982e6b1747ffac7959b194b73b6d5a64826baef1295746e474c4",
+    "AWID3_CAPTURE_PROVENANCE": "7c751244245814e13d377be0de145a0847942c5bb43deec347412d63219167c7",
+    "CSV_TO_PKL_EVIDENCE_MATRIX": "c4827f4370b505f164fa32eb55fc9f2a8b5e7bebb1c07743839b56262c210516"
+  },
+  "tool_sha256": "52c94f543265e72f486957bf6de2851d9381e9328e94d1880748638fa462dc1b",
+  "error": null,
+  "candidate_count": null,
+  "rejected_rows": null,
+  "csv_local": "NOT_RUN",
+  "structural": "PASS",
+  "matching": {
+    "exact": "NOT_RUN",
+    "partial": "NOT_RUN",
+    "label": "NOT_RUN",
+    "row": "NOT_RUN",
+    "sequence": "NOT_RUN",
+    "block": "NOT_RUN"
+  },
+  "mapping_sha256": "eb5f6d9095ab56f5c6a8308bd27c42b60727ad2e028238b2a63814ee0459ad6c",
+  "inventory_sha256": "a415c08b1602b000bcd0d58204a4293097f909c244599357aa7876823b347193",
+  "windows": {
+    "50": {
+      "blocks": 4559,
+      "stride": 25,
+      "adjacent_matches": 4558,
+      "labels": {
+        "0": 2075,
+        "1": 2484
+      },
+      "label_change_indices": [
+        2075
+      ],
+      "sha256": "b8e3c6b231a0870325783104cc84f649a2e5274ed904a6b41cb8264945915b61",
+      "path": "data_blocks_w_50_rows/50_1_attack.pkl"
+    },
+    "100": {
+      "blocks": 2279,
+      "stride": 50,
+      "adjacent_matches": 2278,
+      "labels": {
+        "0": 1037,
+        "1": 1242
+      },
+      "label_change_indices": [
+        1037
+      ],
+      "sha256": "722f93e3afdb2053754f2b661b6d8d1d685019627736d98a4f45cf111f05f90a",
+      "path": "data_blocks_w_100_rows/100_1_attack.pkl"
+    },
+    "200": {
+      "blocks": 1139,
+      "stride": 100,
+      "adjacent_matches": 1138,
+      "labels": {
+        "0": 518,
+        "1": 621
+      },
+      "label_change_indices": [
+        518
+      ],
+      "sha256": "5a967fcb24c42c728af601729eb654bbe40bc5105eddfc7991afc34f6290bbb2",
+      "path": "data_blocks_w_200_rows/200_1_attack.pkl"
+    }
+  },
+  "aligned_feature_rows": 114000,
+  "outputs_sha256": {
+    "blocks.jsonl": "11fa4d6486f99dc4e44a79e5af43fa9cc96df377eb40147aa826b26cd6b1a7d5"
+  },
+  "scope": "Deauth pilot, metadata and three PKLs only",
+  "csv_metadata_files": 33,
+  "csv_metadata_records": 1626469,
+  "runtime": "Linux CPython 3.12.14",
+  "tool_commit": "8701cd4ca701606264db0794ba9a9e3e9e354195"
+}

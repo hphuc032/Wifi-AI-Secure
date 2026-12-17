@@ -156,3 +156,17 @@ python -m src.data.cli pipeline --config configs/data/pipeline.example.json --dr
 `experimental` với schema và state đã fit cùng SHA-256. Output phải là
 thư mục mới ngoài nguồn.
 [Hướng dẫn DATA-12](../../docs/data/DATA12_REPRODUCIBLE_PIPELINE.md)
+
+## G2-01 Deauth
+
+Python 3.11+, chạy từ gốc repo với thư mục output mới ngoài repo.
+
+```bash
+python -m src.data.g2_pilot --handoff /path/handoff --pkl-root /path/zenodo --out /tmp/deauth-review
+```
+
+Thêm --csv-root trỏ đến cha của CSV để đối chiếu 33 file Deauth và xuất records.jsonl.gz. Đọc [hợp đồng](../../docs/data/G2_01_RECONSTRUCTION.md). Chỉ nhận output nếu exit 0, structural PASS và hash khớp outputs_sha256 trong report.json. Kiểm csv_local riêng. Không dùng kết quả làm split hoặc huấn luyện.
+
+## G2 · 2026-12-14
+
+[Đối chiếu G2-02 đến G2-07](../../docs/data/DATA_G2_AUDIT_REPORT.md) xác nhận một thành phần overlap Deauth, 0 nhóm nguồn độc lập đã xác minh. G2 BLOCKED. AI chỉ dùng Zenodo v1 ở chế độ EXPERIMENTAL. Chưa có manifest phát hành, thứ tự feature/class chính thức hoặc state TRAIN_ONLY để huấn luyện.
